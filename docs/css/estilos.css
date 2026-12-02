@@ -563,3 +563,7 @@ figure.paso-captura img { width: 100%; height: auto; border-radius: var(--radio)
 .tarjeta-proximo .prox-ev[hidden] { display: none; }
 .tarjeta-proximo .prox-ev h3 { margin-top: 10px; }
 .tarjeta-proximo .prox-coches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.nota-boton { margin: 12px 0 0; font-size: 0.875rem; color: var(--gris-claro); }
+.nota-boton a { color: inherit; text-decoration: underline; }
+.nota-boton a:hover { color: #fff; }

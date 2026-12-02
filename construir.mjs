@@ -398,6 +398,7 @@ pagina({
   ruta: "garaje.html", pagina: "garaje", titulo: "Aplicación Garaje",
   contenido: usar("garaje", {
     videos_garaje: esc(club.redes.youtube.url.replace(/\/$/, "") + "/search?query=Garaje"),
+    descarga_tienda: esc(club.garaje.descarga_tienda),
     descarga_windows: esc(club.garaje.descarga_windows),
     descarga_android: esc(club.garaje.descarga_android),
     capturas_garaje: [
