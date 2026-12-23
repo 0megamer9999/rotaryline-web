@@ -403,8 +403,8 @@ pagina({
     descarga_android: esc(club.garaje.descarga_android),
     capturas_garaje: [
       figura("img/garaje-1-mi-garaje.webp", "Mi garaje: tus vehículos y lo próximo que toca"),
-      figura("img/garaje-2-recordatorios.webp", "Recordatorios por kilómetros y por fecha"),
-      figura("img/garaje-3-registro.webp", "Registro de cada trabajo realizado"),
+      figura("img/garaje-2-recordatorios.webp", "Avisos por kilómetros y por fecha"),
+      figura("img/garaje-3-registro.webp", "Historial: qué se ha hecho y qué toca en cada coche"),
       figura("img/garaje-4-documentos.webp", "Documentos del vehículo"),
     ].join("\n"),
     cap_w1: capturaPaso("windows-1-descarga", "Botón «Descargar para Windows» en esta página"),
