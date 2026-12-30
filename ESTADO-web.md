@@ -46,6 +46,13 @@
 
 - **13 nov (subido):** vídeo de fondo en Filosofía (`estatico/video/filosofia.mp4`, clip de dron del 2:59 al 4:42, 960 px, 4,4 MB, oscurecido; se reproduce solo a la vista; `filosofia_fondo` en `datos/club.json`). En Eventos: coche «preparándose» a la derecha de los eventos futuros, animación de «cuadrando el calendario» cuando el filtro no tiene eventos, y el trazado del circuito de Navarra en la Volrace Ice (de OpenStreetMap, con su crédito; campo `trazado` del evento). Logos de eventos: solo con permiso del organizador.
 
+## Idiomas (30 dic 2026, sin publicar)
+- **En la rama local `idiomas`**; `main` sigue siendo lo que está en rotaryline.es. Para publicarla, con orden de Pepe: pasarla a `main` y subir.
+- 200 páginas en diez idiomas (es, can, ca, val, mll, gl, eu, pt, pl, en), con el globo en la cabecera de todas. `idiomas.mjs` saca cada copia de la página española y de `idiomas/<idioma>.json`; val y mll parten del catalán, y can del español.
+- Al cambiar un texto en español hay que traducirlo: `node construir.mjs --publicar --faltan` escribe `idiomas/faltan-<idioma>.json`, y `node idiomas/comprobar.mjs <idioma>` revisa lo traducido.
+- Comprobado: 0 textos sin traducir, 0 enlaces rotos y nada cortado en cinco anchos.
+- De paso: tres tarjetas de la portada llevaban a páginas que ya no existen (sigue así en la publicada), y los tutoriales nombran los botones de ahora. Las capturas de los tutoriales son de una versión anterior.
+- Falta que un hablante de cada idioma lo lea.
 ## Pendiente
 1. **Respuestas de los miembros:** `cuestionario-miembros.md`. La excusa es el contenido del canal, porque **la web es una sorpresa**. Con ellas se rellenan los textos de cada persona y las fichas de los coches.
 2. **Aplicación Garaje:** capturas reales del programa con datos de ejemplo y textos. Es lo siguiente que propuso Claude.
