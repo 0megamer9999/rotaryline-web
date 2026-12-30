@@ -18,7 +18,7 @@
       "titulo": "Añadir tu coche o tu moto",
       "resumen": "Elegir marca, modelo, generación y motor.",
       "pasos": [
-        { "texto": "En «Mi garaje», pulsa <b>Añadir vehículo</b>.", "captura": "t2-1-anadir-vehiculo", "alt": "Mi garaje vacío: pulsar «Añadir vehículo»" },
+        { "texto": "En «Mi garaje», pulsa la plaza libre: <b>Añadir coche o moto</b>.", "captura": "t2-1-anadir-vehiculo", "alt": "Mi garaje vacío: pulsar «Añadir coche o moto»" },
         { "texto": "Elige <b>Coche</b> o <b>Moto</b>. Aquí vamos con un coche; con una moto es igual.", "captura": "t2-2-clase", "alt": "Elegir entre coche y moto" },
         { "texto": "Elige la <b>marca</b>.", "captura": "t2-3-marca", "alt": "Lista de marcas" },
         { "texto": "Elige el <b>modelo</b>.", "captura": "t2-4-modelo", "alt": "Lista de modelos" },
@@ -27,7 +27,7 @@
         { "texto": "Pulsa <b>Siguiente: tus datos</b>.", "captura": "t2-7-siguiente", "alt": "Pulsar «Siguiente: tus datos»" },
         { "texto": "Ponle un nombre (el <b>alias</b>) y apunta los <b>kilómetros</b> que marca ahora. Si quieres, pon también la matrícula y la fecha de la primera matriculación: con ella el programa calcula la ITV.", "captura": "t2-8-datos", "alt": "Datos del vehículo: alias y kilómetros" },
         { "texto": "Pulsa <b>Añadir al garaje</b>.", "captura": "t2-9-anadir-garaje", "alt": "Pulsar «Añadir al garaje»" },
-        { "texto": "Listo: esta es la ficha de tu coche, con sus datos de taller (aceite, filtros, intervalos…). Lo que ponga <b>«Pendiente de verificar»</b> es orientativo: contrástalo con el manual de tu coche antes de usarlo.", "captura": "t2-10-ficha", "alt": "Ficha del vehículo recién añadido" }
+        { "texto": "Listo: esta es la ficha de tu coche, con sus datos de taller (aceite, filtros, intervalos…). Lo que ponga <b>«Sin verificar»</b> es orientativo: contrástalo con el manual de tu coche antes de usarlo.", "captura": "t2-10-ficha", "alt": "Ficha del vehículo recién añadido" }
       ]
     },
     {
@@ -35,7 +35,7 @@
       "titulo": "Anotar los kilómetros",
       "resumen": "Mantener al día lo que marca el cuentakilómetros.",
       "pasos": [
-        { "texto": "Entra en tu coche y pulsa <b>Editar datos</b>.", "captura": "t3-1-editar-datos", "alt": "Ficha del vehículo: pulsar «Editar datos»" },
+        { "texto": "Entra en tu coche y pulsa <b>Editar</b>.", "captura": "t3-1-editar-datos", "alt": "Ficha del vehículo: pulsar «Editar»" },
         { "texto": "Cambia los <b>kilómetros actuales</b> por los que marca ahora el cuentakilómetros y pulsa <b>Guardar</b>.", "captura": "t3-2-km", "alt": "Editar los kilómetros actuales y guardar" },
         { "texto": "Los kilómetros nuevos ya salen en la ficha. Cuanto más al día los tengas, mejor sabe el programa lo que te toca.", "captura": "t3-3-resultado", "alt": "Ficha con los kilómetros actualizados" }
       ]
@@ -46,9 +46,9 @@
       "resumen": "Los avisos y el próximo mantenimiento.",
       "pasos": [
         { "texto": "En «Mi garaje» ves cada vehículo con lo próximo que le toca y, debajo, la lista de <b>Próximos trabajos</b>.", "captura": "t4-1-mi-garaje", "alt": "Mi garaje con la lista de próximos trabajos" },
-        { "texto": "Para ver todos los avisos, pulsa <b>Recordatorios</b> en el menú de la izquierda.", "captura": "t4-2-pulsa-recordatorios", "alt": "Pulsar «Recordatorios» en el menú" },
-        { "texto": "Los avisos van por colores: <b>rojo</b>, ya toca o casi; <b>amarillo</b>, se acerca; <b>verde</b>, aún hay margen.", "captura": "t4-3-recordatorios", "alt": "Recordatorios agrupados por colores" },
-        { "texto": "Si un aviso dice <b>«Sin primera anotación»</b>, el programa no sabe cuándo se hizo por última vez y no puede calcular el siguiente. Anótalo en el registro del vehículo, como se explica en el tutorial <a href=\"#anotar-trabajo\">Anotar un trabajo hecho</a>." }
+        { "texto": "Para ver todos los avisos, pulsa <b>Avisos</b> en el menú de la izquierda.", "captura": "t4-2-pulsa-recordatorios", "alt": "Pulsar «Avisos» en el menú" },
+        { "texto": "Los avisos van por colores: <b>rojo</b>, ya toca o casi; <b>amarillo</b>, se acerca; <b>verde</b>, aún hay margen.", "captura": "t4-3-recordatorios", "alt": "Avisos agrupados por colores" },
+        { "texto": "Si un aviso dice <b>«Sin primera anotación»</b>, el programa no sabe cuándo se hizo por última vez y no puede calcular el siguiente. Anótalo en el historial del vehículo, como se explica en el tutorial <a href=\"#anotar-trabajo\">Anotar un trabajo hecho</a>." }
       ]
     },
     {
@@ -56,12 +56,12 @@
       "titulo": "Anotar un trabajo hecho",
       "resumen": "Con su fecha, sus kilómetros y la factura.",
       "pasos": [
-        { "texto": "Entra en tu coche y pulsa <b>Registro</b> en el menú de la izquierda.", "captura": "t5-1-registro", "alt": "Pulsar «Registro» en el menú" },
+        { "texto": "Entra en tu coche y pulsa <b>Historial</b> en el menú de la izquierda.", "captura": "t5-1-registro", "alt": "Pulsar «Historial» en el menú" },
         { "texto": "Pon la <b>fecha</b> del trabajo y los <b>kilómetros</b> que tenía el coche ese día. Arriba eliges si fue un mantenimiento o una reparación.", "captura": "t5-2-fecha-km", "alt": "Fecha y kilómetros del trabajo" },
         { "texto": "Marca qué trabajo hiciste. Puedes marcar varios si fueron en el mismo día.", "captura": "t5-3-trabajo", "alt": "Elegir el tipo de trabajo" },
         { "texto": "Si quieres, escribe lo que costó y quién lo hizo. Para guardar la factura, pulsa <b>Adjuntar</b> y elige la foto o el PDF.", "captura": "t5-4-coste-factura", "alt": "Coste y botón para adjuntar la factura" },
-        { "texto": "Pulsa <b>Guardar entrada</b>.", "captura": "t5-5-guardar", "alt": "Pulsar «Guardar entrada»" },
-        { "texto": "Ya está en tu historial. Cada entrada actualiza lo que toca a partir de ahora.", "captura": "t5-6-resultado", "alt": "El trabajo aparece en el historial" }
+        { "texto": "Pulsa <b>Guardar trabajo</b>.", "captura": "t5-5-guardar", "alt": "Pulsar «Guardar trabajo»" },
+        { "texto": "Ya está en tu historial. Cada trabajo actualiza lo que toca a partir de ahora.", "captura": "t5-6-resultado", "alt": "El trabajo aparece en el historial" }
       ]
     },
     {
@@ -73,16 +73,16 @@
         { "texto": "Pulsa <b>Añadir documento</b>.", "captura": "t6-2-anadir", "alt": "Pulsar «Añadir documento»" },
         { "texto": "Elige qué papel es (seguro, ITV, permiso de circulación, ficha técnica, factura u otro), ponle un nombre y, si caduca, la fecha de caducidad.", "captura": "t6-3-tipo-fecha", "alt": "Tipo de documento y fecha de caducidad" },
         { "texto": "Si tienes una foto o un PDF del papel, pulsa <b>Adjuntar foto o PDF</b> y elígelo. Después pulsa <b>Guardar</b>.", "captura": "t6-4-guardar", "alt": "Adjuntar el archivo y guardar" },
-        { "texto": "Ya está guardado. Lo que caduca, como el seguro o la ITV, aparece en los recordatorios: el programa te avisa antes de que venza.", "captura": "t6-5-resultado", "alt": "Documento guardado en la lista" }
+        { "texto": "Ya está guardado. Lo que caduca, como el seguro o la ITV, aparece en Avisos: el programa te avisa antes de que venza.", "captura": "t6-5-resultado", "alt": "Documento guardado en la lista" }
       ]
     },
     {
       "id": "otro-vehiculo",
       "titulo": "Crear un vehículo que no está en el catálogo",
-      "resumen": "Con «+ Otra marca», «+ Otro modelo»…",
+      "resumen": "Con «Otra marca», «+ Otro modelo»…",
       "pasos": [
-        { "texto": "En «Mi garaje», pulsa <b>Añadir vehículo</b>.", "captura": "t7-1-anadir-otro", "alt": "Mi garaje: pulsar «Añadir vehículo»" },
-        { "texto": "Elige <b>Coche</b> o <b>Moto</b>. Si tu marca no sale en la lista, pulsa <b>+ Otra marca</b>.", "captura": "t7-2-otra-marca", "alt": "Pulsar «+ Otra marca» al final de la lista" },
+        { "texto": "En «Mi garaje», pulsa la plaza libre: <b>Añadir coche o moto</b>.", "captura": "t7-1-anadir-otro", "alt": "Mi garaje: pulsar «Añadir coche o moto»" },
+        { "texto": "Elige <b>Coche</b> o <b>Moto</b>. Si tu marca no sale en la lista, pulsa <b>Otra marca</b>.", "captura": "t7-2-otra-marca", "alt": "Pulsar «Otra marca» al final de la lista" },
         { "texto": "Escribe la marca y pulsa <b>Siguiente</b>.", "captura": "t7-3-marca", "alt": "Escribir la marca" },
         { "texto": "Escribe el modelo y pulsa <b>Siguiente</b>.", "captura": "t7-4-modelo", "alt": "Escribir el modelo" },
         { "texto": "Escribe la versión del modelo y los años en que se fabricó, y pulsa <b>Siguiente: motor</b>.", "captura": "t7-5-generacion", "alt": "Escribir la generación y los años" },
@@ -90,7 +90,7 @@
         { "texto": "Ponle un nombre a tu vehículo y pulsa <b>Añadir al garaje</b>.", "captura": "t7-7-datos", "alt": "Alias y botón «Añadir al garaje»" },
         { "texto": "Ya está en tu garaje. Como no viene del catálogo, el programa le pone intervalos de mantenimiento orientativos que puedes cambiar; mira siempre el manual de tu vehículo.", "captura": "t7-8-resultado", "alt": "El vehículo nuevo aparece en el garaje" }
       ],
-      "cierre": "Si quieres que lo añadamos al catálogo, en cualquier paso puedes pulsar <b>Pedirlo por correo</b>: el programa prepara un informe que ves antes de enviarlo, y tú decides si se manda."
+      "cierre": "Si quieres que lo añadamos al catálogo, en cualquier paso puedes pulsar <b>Pedirlo</b>: el programa prepara un informe que ves antes de enviarlo, y tú decides si se manda."
     },
     {
       "id": "copia-seguridad",
@@ -98,8 +98,8 @@
       "resumen": "Para no perder nada y para cambiar de ordenador.",
       "pasos": [
         { "texto": "Pulsa <b>Ajustes</b> en el menú de la izquierda.", "captura": "t8-1-ajustes", "alt": "Pulsar «Ajustes» en el menú" },
-        { "texto": "En «Copias y cambio de ordenador», pulsa <b>Exportar el garaje (copia)</b>. Elige dónde guardar el archivo, por ejemplo un pendrive o una carpeta de Drive. Será un archivo con el nombre acabado en <b>.rlgaraje</b>, con todos tus perfiles, vehículos y registros.", "captura": "t8-2-exportar", "alt": "Pulsar «Exportar el garaje (copia)»" },
-        { "texto": "Para recuperarla (o para pasar tu garaje a otro ordenador), pulsa <b>Importar un garaje (restaurar)</b> y elige el archivo <b>.rlgaraje</b>. El programa te enseña un aviso: se sustituye <b>todo</b> lo que hay en este ordenador por lo de la copia. Si estás de acuerdo, pulsa <b>Restaurar y reiniciar</b>.", "captura": "t8-3-importar", "alt": "Pulsar «Importar un garaje (restaurar)»" },
+        { "texto": "En «Copias y cambio de ordenador», pulsa <b>Exportar copia</b>. Elige dónde guardar el archivo, por ejemplo un pendrive o una carpeta de Drive. Será un archivo con el nombre acabado en <b>.rlgaraje</b>, con todos tus perfiles, vehículos y registros.", "captura": "t8-2-exportar", "alt": "Pulsar «Exportar copia»" },
+        { "texto": "Para recuperarla (o para pasar tu garaje a otro ordenador), pulsa <b>Restaurar copia</b> y elige el archivo <b>.rlgaraje</b>. El programa te enseña un aviso: se sustituye <b>todo</b> lo que hay en este ordenador por lo de la copia. Si estás de acuerdo, pulsa <b>Restaurar y reiniciar</b>.", "captura": "t8-3-importar", "alt": "Pulsar «Restaurar copia»" },
         { "texto": "Si quieres olvidarte, pulsa <b>Elegir carpeta</b> en «Copia automática semanal». Al abrir el programa, si la última copia tiene más de 7 días, se hace otra en esa carpeta. Con una carpeta de Google Drive u OneDrive, la copia queda también en la nube.", "captura": "t8-4-automatica", "alt": "Elegir la carpeta de la copia automática" }
       ]
     },

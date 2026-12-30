@@ -6,7 +6,7 @@
     "texto": "Programa gratuito para Windows y app de móvil para llevar el mantenimiento de tus coches y motos: recordatorios, registro de trabajos y documentos.",
     "enlace": {
       "texto": "Ver Garaje",
-      "url": "aplicaciones.html#garaje"
+      "url": "garaje.html"
     },
     "tipo": "proyecto"
   },
@@ -17,7 +17,7 @@
     "texto": "La versión de Garaje pensada para talleres. Todavía en desarrollo.",
     "enlace": {
       "texto": "Ver Talleres",
-      "url": "aplicaciones.html#talleres"
+      "url": "taller.html"
     },
     "tipo": "proyecto"
   },
@@ -28,7 +28,7 @@
     "texto": "Un vídeo largo de YouTube y varios clips cortos en Instagram, TikTok y Shorts. Mantenimiento, viajes, circuito y los coches del club.",
     "enlace": {
       "texto": "Ver los vídeos",
-      "url": "videos.html"
+      "url": "redes.html"
     },
     "tipo": "proyecto"
   },

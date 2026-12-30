@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { escribirIdiomas } from "./idiomas.mjs";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const PUBLICAR = process.argv.includes("--publicar");
@@ -422,7 +423,7 @@ pagina({
     cap_android_5: capturaPaso("android-5-instalar", "«¿Instalar esta aplicación?»: pulsar «Instalar»", "movil"),
     cap_android_6: capturaPaso("android-6-mas-detalles", "Aviso de Google Play Protect: pulsar «Más detalles»", "movil"),
     cap_android_7: capturaPaso("android-7-instalar-sin-analizar", "Pulsar «Instalar sin analizar»", "movil"),
-    cap_android_8: capturaPaso("android-8-permitir-y-qr", "La app abierta: permitir dispositivos cercanos y pulsar «Leer el QR con la cámara»", "movil"),
+    cap_android_8: capturaPaso("android-8-permitir-y-qr", "La app abierta: permitir dispositivos cercanos y pulsar «Leer el QR»", "movil"),
   }),
 });
 // Tutoriales de Garaje: datos/tutoriales.json + capturas anotadas de estatico/img/tutoriales/ (las hace capturar-tutoriales.mjs + anotar.py)
@@ -492,6 +493,16 @@ pagina({ ruta: "404.html", pagina: "", titulo: "Página no encontrada", contenid
 // Tienda (solo si está activada en club.json)
 if (club.menu.some((m) => m.pagina === "tienda" && m.activo !== false)) {
   pagina({ ruta: "tienda.html", pagina: "tienda", titulo: "Tienda", contenido: plantilla("tienda") });
+}
+
+// ---------------------------------------------------------------- los demás idiomas (idiomas.mjs)
+{
+  const { faltan, escritas } = escribirIdiomas({ aqui: AQUI, salida: DOCS, paginas: [...paginasEscritas], dominio: club.dominio });
+  paginasEscritas.push(...escritas);
+  for (const [i, f] of Object.entries(faltan)) {
+    if (f.size) console.log(`Idioma ${i}: ${f.size} textos sin traducir (salen en español).`);
+    if (process.argv.includes("--faltan")) { mkdirSync(join(AQUI, "idiomas"), { recursive: true }); writeFileSync(join(AQUI, "idiomas", `faltan-${i}.json`), JSON.stringify([...f], null, 1) + "\n", "utf8"); }
+  }
 }
 
 // ---------------------------------------------------------------- resumen
