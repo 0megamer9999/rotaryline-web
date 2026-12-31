@@ -1,87 +1,108 @@
 [
   {
     "id": "pepe",
-    "nombre": "Pepe «Omega»",
-    "rol": "Cofundador del club",
-    "texto": "Pepe, Omega para el club. Persona de mucho pensar, de muchos proyectos y mucha ambición, y piloto de drones. En los coches encontró el silencio de la mente: poder apagar la cabeza un rato conduciendo a fuego un coche que conoce bien, llevando al límite tanto el coche como a sí mismo.",
+    "nombre": "Pepe",
+    "apodo": "Omega",
+    "foto": "img/fotos/pepe-retrato.webp",
+    "alt": "Pepe apoyado en su BMW E39",
+    "enfoque": "50% 46%",
+    "tira": "33% 50%",
+    "texto": "Omega para el club, que empezó con Mario. En los coches encontró el silencio de la mente: poder apagar la cabeza un rato conduciendo a fuego un coche que conoce bien, llevando al límite tanto el coche como a sí mismo. También es piloto de drones.",
+    "cita": "Me ha intentado matar varias veces.",
     "instagram": "https://www.instagram.com/rotaryinline/",
     "coches": [
       "bmw-e39"
-    ],
-    "foto": "img/fotos/pepe-e39.webp",
-    "foto_enfoque": "40% 60%"
+    ]
   },
   {
     "id": "mario",
-    "nombre": "Mario «Terri»",
-    "rol": "Cofundador del club",
-    "texto": "Mario, Terri para el club. Apasionado del motor desde que tiene memoria, gran fan de la mecánica y de las sensaciones que transmite un coche.",
+    "nombre": "Mario",
+    "apodo": "Terri",
+    "foto": "img/fotos/mario-rx8.webp",
+    "alt": "Mario agachado junto a su Mazda RX-8 negro",
+    "enfoque": "50% 62%",
+    "tira": "6% 50%",
+    "texto": "Terri para el club, que empezó con Pepe. Gran fan de la mecánica.",
+    "cita": "Casi me quedo tirado sin gasolina de camino a la playa.",
+    "foto_cita": {
+      "archivo": "img/fotos/mario-surtidor.webp",
+      "alt": "Mario echando gasolina al RX-8"
+    },
     "instagram": "https://www.instagram.com/terrizamario/",
     "coches": [
       "mazda-rx8"
-    ],
-    "foto": "img/fotos/mario-rx8.webp",
-    "foto_enfoque": "64% 60%"
-  },
-  {
-    "id": "anna",
-    "nombre": "Anna",
-    "rol": "Miembro del club",
-    "texto": "No es especialmente aficionada al mundo del motor, aunque se ha ido interesando un poco más acompañando a Pepe a eventos y concentraciones. Le gusta conducir, sin que sea un hobby ni una pasión.",
-    "instagram": "",
-    "coches": [
-      "opel-astra-tt"
-    ],
-    "foto": "img/fotos/anna-astra.webp",
-    "foto_enfoque": "28% 60%"
+    ]
   },
   {
     "id": "dani",
     "nombre": "Dani",
-    "rol": "Miembro del club",
-    "texto": "Daniel, Dani para el club. Un chaval de Madrid apasionado del diseño, el deporte y, por supuesto, del mundo del motor. La afición le viene desde que tiene uso de razón: pasó de jugar e imaginar historias con coches a escala a disfrutar de las sensaciones de conducir su propio coche en el día a día.",
+    "foto": "img/fotos/dani-i20n.webp",
+    "alt": "Dani de noche en una gasolinera, delante de su Hyundai i20 azul",
+    "enfoque": "50% 50%",
+    "tira": "62% 50%",
+    "texto": "De Madrid. Le gustan el diseño, el deporte y los coches: de pequeño jugaba e imaginaba historias con coches a escala.",
+    "cita": "Fue una experiencia de diez rodar en grupo.",
     "instagram": "https://www.instagram.com/d_de_anyy/",
     "coches": [
       "hyundai-i20n-dani"
-    ],
-    "foto": "img/fotos/dani-i20n.webp",
-    "foto_enfoque": "50% 50%"
+    ]
+  },
+  {
+    "id": "anna",
+    "nombre": "Anna",
+    "foto": "img/fotos/anna-retrato.webp",
+    "alt": "Anna con una llave dinamométrica en la mano, cambiando las bobinas del E39",
+    "enfoque": "50% 30%",
+    "tira": "28% 50%",
+    "texto": "No es especialmente aficionada al mundo del motor, aunque se ha ido interesando un poco más acompañando a Pepe a eventos y concentraciones. Le gusta conducir, sin que sea un hobby ni una pasión.",
+    "cita": "Lo que más disfruto es cuando hace buen tiempo y voy con Pepe descapotada.",
+    "instagram": "",
+    "coches": [
+      "opel-astra-tt"
+    ]
+  },
+  {
+    "id": "barbas",
+    "nombre": "El Barbas",
+    "nombre_propio": "Alejandro",
+    "foto": "img/fotos/barbas-fiesta.webp",
+    "alt": "El Ford Fiesta blanco del Barbas en un mirador de montaña",
+    "enfoque": "50% 62%",
+    "tira": "36% 50%",
+    "texto": "Su afición por el motor empezó a crecer hacia los 15 años, cuando pidió a sus padres sacarse el carnet de moto y no le dejaron. Es de los que no pueden evitar quedarse mirando cuando pasa un coche llamativo o se oye un buen motor.",
+    "cita": "Nunca olvidaré la sensación de conducirlo por primera vez.",
+    "instagram": "https://www.instagram.com/alerf2002/",
+    "coches": [
+      "ford-fiesta-st-line"
+    ]
   },
   {
     "id": "obed",
     "nombre": "Obed",
-    "rol": "Miembro del club",
-    "texto": "[Por completar: quién es y qué le gusta de los coches]",
+    "foto": "img/fotos/obed-i20n.webp",
+    "alt": "El Hyundai i20 rojo de Obed aparcado, visto desde arriba",
+    "enfoque": "50% 50%",
+    "tira": "42% 50%",
+    "texto": "",
+    "cita": "",
     "instagram": "",
     "coches": [
       "hyundai-i20n-obed",
       "honda-civic"
-    ],
-    "foto": "img/fotos/obed-i20n.webp",
-    "foto_enfoque": "30% 60%"
-  },
-  {
-    "id": "barbas",
-    "nombre": "Alejandro «El Barbas»",
-    "rol": "Miembro del club",
-    "texto": "Su afición por el motor empezó a crecer hacia los 15 años, cuando pidió a sus padres sacarse el carnet de moto y no le dejaron. Desde entonces le interesan cada vez más las motos y también los coches. Las motos siempre le han llamado especialmente la atención, pero los coches le apasionan igual: es de los que no pueden evitar quedarse mirando cuando pasa un coche llamativo o se oye un buen motor.",
-    "instagram": "https://www.instagram.com/alerf2002/",
-    "coches": [
-      "ford-fiesta-st-line"
-    ],
-    "foto": "img/fotos/barbas-fiesta.webp",
-    "foto_enfoque": "28% 65%"
+    ]
   },
   {
     "id": "javi",
     "nombre": "Javi",
-    "rol": "Miembro del club",
-    "texto": "[Por completar: quién es y qué le gusta de los coches]",
+    "foto": "img/fotos/javi-s2000.webp",
+    "alt": "El Honda S2000 azul de Javi en un evento",
+    "enfoque": "50% 60%",
+    "tira": "74% 50%",
+    "texto": "",
+    "cita": "",
     "instagram": "",
     "coches": [
       "honda-s2000"
-    ],
-    "foto": "img/fotos/javi-s2000.webp",
-    "foto_enfoque": "78% 60%"
+    ]
   }
 ]

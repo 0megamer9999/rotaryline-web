@@ -1,524 +1,338 @@
-// Genera la web estática en docs/ a partir de datos/*.json y plantillas/*.html.
-// Sin dependencias: solo Node (>= 18).
-//   node construir.mjs             -> local/  (versión de trabajo: huecos y ejemplos a la vista)
-//   node construir.mjs --publicar  -> docs/   (versión publicable: sin rastro de lo que falta)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
+// Genera la web estática a partir de datos/*.json y plantillas/*.html. Sin dependencias: solo Node (>= 18).
+//   node construir.mjs             -> vista/  (para revisarla: solo en español; se abre con doble clic en vista/index.html)
+//   node construir.mjs --publicar  -> docs/   (la que se sube, con sus diez idiomas; borra y rehace docs/)
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { escribirIdiomas } from "./idiomas.mjs";
+import { escribirIdiomas, GLOBO } from "./idiomas.mjs";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const PUBLICAR = process.argv.includes("--publicar");
-const DOCS = join(AQUI, PUBLICAR ? "docs" : "local");
-const DIR_SALIDA = PUBLICAR ? "docs" : "local";
-// Lo que se quita al publicar (para el resumen final)
-const quitado = { huecos: 0, bloques: 0, ejemplos: {}, omitidas: [], otros: [] };
-const contarEj = (tipo, n) => { if (n) quitado.ejemplos[tipo] = (quitado.ejemplos[tipo] ?? 0) + n; };
-const leerJson = (n) => JSON.parse(readFileSync(join(AQUI, "datos", n), "utf8"));
-/** Los bloques <!--solo-local-->…<!--/solo-local--> de las plantillas solo salen en la versión local. */
-const RE_SOLO_LOCAL = /[ \t]*<!--solo-local-->[\s\S]*?<!--\/solo-local-->[ \t]*\n?/g;
-const _cachePlantillas = new Map();
-const plantilla = (n) => {
-  if (_cachePlantillas.has(n)) return _cachePlantillas.get(n);
-  const txt = readFileSync(join(AQUI, "plantillas", n + ".html"), "utf8");
-  const res = PUBLICAR ? txt.replace(RE_SOLO_LOCAL, () => { quitado.bloques++; return ""; }) : txt.replace(/<!--\/?solo-local-->\n?/g, "");
-  _cachePlantillas.set(n, res);
-  return res;
-};
-/** HTML que solo existe en la versión local (huecos, avisos). */
-const soloLocal = (html) => { if (PUBLICAR) { quitado.bloques++; return ""; } return html; };
+const DIR_SALIDA = PUBLICAR ? "docs" : "vista";
+const SALIDA = join(AQUI, DIR_SALIDA);
+const leerJson = (n) => JSON.parse(readFileSync(join(AQUI, "datos", `${n}.json`), "utf8"));
+const _plantillas = new Map();
+const plantilla = (n) => _plantillas.get(n) ?? _plantillas.set(n, readFileSync(join(AQUI, "plantillas", `${n}.html`), "utf8")).get(n);
 
-const club = leerJson("club.json");
-/** En la versión publicable desaparecen los elementos de ejemplo. */
-const sinEjemplos = (tipo, lista) => {
-  if (!PUBLICAR) return lista;
-  const reales = lista.filter((x) => !x.ejemplo);
-  contarEj(tipo, lista.length - reales.length);
-  return reales;
-};
-const miembros = sinEjemplos("miembros", leerJson("miembros.json"));
-const coches = sinEjemplos("coches", leerJson("coches.json")).filter((c) => !PUBLICAR || !c.dueno || miembros.some((m) => m.id === c.dueno));
-const eventos = sinEjemplos("eventos", leerJson("eventos.json")).map((e) => PUBLICAR ? { ...e, asistentes: e.asistentes.filter((x) => coches.some((c) => c.id === x.coche) && miembros.some((m) => m.id === x.miembro)) } : e);
-const redes = leerJson("redes.json");
-const proyectos = sinEjemplos("proyectos", leerJson("proyectos.json"));
-const historias = sinEjemplos("historias", leerJson("historias.json"));
-const siluetas = leerJson("siluetas.json");
+const club = leerJson("club"), gente = leerJson("miembros"), coches = leerJson("coches"), tutoriales = leerJson("tutoriales");
+const eventos = leerJson("eventos").sort((a, b) => a.fecha.localeCompare(b.fecha));
+const HOY = new Date().toISOString().slice(0, 10);
+// Un vídeo con fecha futura (ya programado en YouTube) no sale hasta que se genera la web ese día o después.
+const videos = leerJson("videos").filter((v) => v.fecha <= HOY).sort((a, b) => b.fecha.localeCompare(a.fecha));
 
 // ---------------------------------------------------------------- utilidades
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Texto seguro; los «[Por completar...]» salen resaltados para que no se pasen por alto. */
-const RE_HUECO = /\[Por completar[^\]]*\]/g;
-/** ¿Es un texto que solo era un hueco (o está vacío)? */
-const esHueco = (s) => !String(s ?? "").replace(RE_HUECO, "").replace(/[\s.,:;()\-—]+/g, "");
-/** Versión publicable: quita los «[Por completar…]» (y el paréntesis que los envuelve). Si todo era hueco, devuelve "". */
-function sinHuecos(s) {
-  s = String(s ?? "");
-  const n = (s.match(RE_HUECO) || []).length;
-  if (!n) return s;
-  quitado.huecos += n;
-  if (esHueco(s)) return "";
-  return s.replace(/\s*\([^()]*\[Por completar[^\]]*\][^()]*\)/g, "").replace(RE_HUECO, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
+/** El «&» de Rotary&Line es lo único rojo dentro de un texto. */
+const conMarca = (s) => esc(s).replace(/Rotary&amp;Line/g, 'Rotary<span class="et">&amp;</span>Line');
+const parrafos = (lista) => lista.map((p) => `<p>${esc(p)}</p>`).join("\n");
+const rellenar = (texto, valores, origen) => texto.replace(/\{\{(\w+)\}\}/g, (_, k) => {
+  if (!(k in valores)) throw new Error(`Falta el valor «${k}» en la plantilla ${origen}`);
+  return valores[k];
+});
+const usar = (nombre, valores = {}) => rellenar(plantilla(nombre), valores, nombre);
+/** <!--si:nombre-->…<!--/si:nombre-->: el trozo solo se queda si hay algo que enseñar. */
+const quitar = (html, vacias) => html.replace(/<!--si:([\w-]+)-->([\s\S]*?)<!--\/si:\1-->\n?/g, (_, n, dentro) => (vacias.includes(n) ? "" : dentro));
+
+/** Ancho y alto de un .webp de estatico/, para que la página no salte al cargar. */
+const _medidas = new Map();
+function medidas(ruta) {
+  if (_medidas.has(ruta)) return _medidas.get(ruta);
+  const b = readFileSync(join(AQUI, "estatico", ruta)), tipo = b.toString("latin1", 12, 16);
+  const m = tipo === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]
+    : tipo === "VP8L" ? [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >> 14) & 0x3fff) + 1]
+    : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  _medidas.set(ruta, m);
+  return m;
 }
-const t = (s) => PUBLICAR ? esc(sinHuecos(s)) : esc(s).replace(RE_HUECO, (m) => `<span class="hueco">${m}</span>`);
-const insigniaEjemplo = (o) => (o.ejemplo && !PUBLICAR ? ' <span class="ejemplo">Ejemplo</span>' : "");
+const imagen = (raiz, ruta, alt, { enfoque, prisa = false, clase = "" } = {}) => {
+  const [w, h] = medidas(ruta);
+  return `<img src="${raiz}${esc(ruta)}" alt="${esc(alt)}" width="${w}" height="${h}"${clase ? ` class="${clase}"` : ""}${enfoque ? ` style="object-position:${esc(enfoque)}"` : ""}${prisa ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+};
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const partir = (f) => f.split("-").map(Number);
+const fechaTexto = (f) => { const [a, m, d] = partir(f); return `${d} de ${MESES[m - 1]} de ${a}`; };
+
+// ---------------------------------------------------------------- personas y coches
 const cocheDe = (id) => coches.find((c) => c.id === id);
-const nombreCoche = (c) => PUBLICAR ? sinHuecos(`${c.marca} ${c.modelo}`) : `${c.marca} ${c.modelo}`;
-
-function rellenar(texto, valores, origen) {
-  return texto.replace(/\{\{(\w+)\}\}/g, (_, k) => {
-    if (!(k in valores)) throw new Error(`Falta el valor «${k}» en la plantilla ${origen}`);
-    return valores[k];
-  });
+const personaDe = (id) => gente.find((p) => p.id === id);
+const nombreCoche = (c) => `${c.marca} ${c.modelo}`;
+const susCoches = (p) => p.coches.map(cocheDe).filter(Boolean);
+const juntar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} y ${l.at(-1)}` : l[0] ?? "");
+const dato = (c, campo) => { const f = c.ficha.find((x) => x.campo === campo); return typeof f?.valor === "string" ? f.valor : ""; };
+/** «Mazda RX-8 de 2006 · 149.200 km» */
+function rotuloCoche(c) {
+  const ano = /\d{4}/.exec(dato(c, "Año"))?.[0], km = dato(c, "Kilómetros");
+  return [nombreCoche(c) + (ano ? ` de ${ano}` : ""), km && (/aprox/.test(km) ? `unos ${km.split(",")[0]} km` : `${km} km`)].filter(Boolean).join(" · ");
 }
-
-function silueta(forma, clase = "silueta") {
-  const d = siluetas[forma] ?? siluetas.berlina;
-  const trazos = d.trazos.map((p) => `<path d="${p.d}"${p.fino ? ' stroke-width="1.6"' : ""}/>`).join("");
-  const ruedas = d.ruedas
-    .map((w) => `<g><circle class="rueda-fondo" cx="${w.cx}" cy="${w.cy}" r="${w.r}"/>${w.llanta ? `<circle cx="${w.cx}" cy="${w.cy}" r="${w.llanta}" stroke-width="1.6"/>` : ""}<circle cx="${w.cx}" cy="${w.cy}" r="${w.cubo}" stroke-width="1.6"/></g>`)
-    .join("");
-  const encima = d.encima.map((p) => `<path class="rueda-fondo" d="${p}"/>`).join("");
-  return `<svg class="${clase}" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Silueta del coche">${trazos}${ruedas}${encima}</svg>`;
+/** La firma de motor: un círculo por cilindro o un rotor por cámara. */
+const NUMEROS = ["", "un", "dos", "tres", "cuatro", "cinco", "seis"];
+function firma(c) {
+  if (!c?.cilindros) return "";
+  const rotor = String(c.cilindros).endsWith("r"), n = parseInt(c.cilindros, 10), paso = rotor ? 33 : 24;
+  const dibujo = Array.from({ length: n }, (_, i) => {
+    const x = (rotor ? 16 : 12) + i * paso;
+    if (!rotor) return `<circle cx="${x}" cy="12" r="9.5"/>`;
+    const camara = Array.from({ length: 49 }, (_, k) => { const t = (k / 48) * 2 * Math.PI; return `${(x + 12.2 * Math.cos(t) + 1.9 * Math.cos(3 * t)).toFixed(1)} ${(12 + 9.2 * Math.sin(t) + 1.2 * Math.sin(3 * t)).toFixed(1)}`; }).join("L");
+    const v = [0, 1, 2].map((k) => { const t = (i ? Math.PI : 0) + (k * 2 * Math.PI) / 3; return `${(x + 8.2 * Math.cos(t)).toFixed(1)} ${(12 + 8.2 * Math.sin(t)).toFixed(1)}`; });
+    return `<path d="M${camara}Z"/><path class="macizo" d="M${v[0]}A14.2 14.2 0 0 1 ${v[1]}A14.2 14.2 0 0 1 ${v[2]}A14.2 14.2 0 0 1 ${v[0]}Z"/>`;
+  }).join("");
+  const w = rotor ? n * paso - 1 : n * paso;
+  return `<svg class="firma" viewBox="0 0 ${w} 24" width="${w}" height="24" role="img" aria-label="Motor de ${NUMEROS[n]} ${rotor ? "rotores" : "cilindros en línea"}">${dibujo}</svg>`;
 }
-
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 // ---------------------------------------------------------------- piezas comunes
-const paginasActivas = club.menu.filter((m) => m.activo !== false);
-// Páginas legales: en la versión publicable solo salen si ya no les queda ningún hueco por rellenar.
-const LEGALES = { "aviso-legal": "Aviso legal", privacidad: "Privacidad", cookies: "Cookies" };
-const legalLista = (n) => !PUBLICAR || !/hueco|Por completar/.test(plantilla(n));
-const legalesPublicadas = Object.keys(LEGALES).filter(legalLista);
-if (PUBLICAR) for (const n of Object.keys(LEGALES)) if (!legalLista(n)) quitado.omitidas.push(`${n}.html (texto legal sin redactar)`);
 const NOMBRE_RED = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
-const redesConEnlace = Object.keys(NOMBRE_RED).filter((k) => club.redes[k]?.url && !esHueco(club.redes[k].url));
-
-/** <!--sec:nombre-->…<!--/sec:nombre-->: si la sección está vacía se quita entera; si no, solo los marcadores. */
-function secciones(html, vacias = []) {
-  return html.replace(/<!--sec:([\w-]+)-->([\s\S]*?)<!--\/sec:\1-->\n?/g, (_, n, cuerpo) => {
-    if (!vacias.includes(n)) return cuerpo;
-    quitado.otros.push(`sección «${n}» vacía`);
-    return "";
-  });
-}
+const LEGALES = { "aviso-legal": "Aviso legal", privacidad: "Privacidad", cookies: "Cookies" };
 
 function menuHtml(raiz, actual) {
-  return paginasActivas
-    .map((m) => {
-      if (!m.desplegable) return `        <li><a href="${raiz}${m.pagina}.html"${m.pagina === actual ? ' aria-current="page"' : ""}>${esc(m.texto)}</a></li>`;
-      // [href, texto, ¿separador antes?]
-      const partes = m.desplegable === "club"
-        ? [["index.html#quienes-somos", "Quiénes somos"], ["index.html#filosofia", "Filosofía"],
-           ...coches.map((c, i) => [`coches/${c.id}.html`, `${nombreCoche(c)} – ${miembros.find((p) => p.id === c.dueno)?.nombre ?? ""}`, i === 0]),
-           ...(proyectos.length ? [["index.html#trabajos", "Trabajos", true]] : []),
-           ...(historias.length ? [["index.html#historias", "Historias", !proyectos.length]] : [])]
-        : m.desplegable === "garaje"
-        ? [["garaje.html#que-trae", "Qué trae"], ["garaje.html#instalar", "Cómo instalarlo"], ["tutoriales.html", "Tutoriales"]]
-        : redesConEnlace.map((k) => [`redes.html#${k}`, NOMBRE_RED[k]]);
-      const sub = partes.map(([href, txt, sep]) => `            <li${sep ? ' class="sep"' : ""}><a href="${raiz}${href}">${esc(txt)}</a></li>`).join("\n");
-      return `        <li class="con-sub"><a href="${raiz}${m.pagina}.html"${m.pagina === actual ? ' aria-current="page"' : ""}>${esc(m.texto)}</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar: ${esc(m.texto)}">&#9662;</button>
-          <ul class="submenu">
-${sub}
-          </ul></li>`;
-    })
-    .join("\n");
+  return club.menu.map((m) => {
+    const aqui = m.pagina === actual ? ' aria-current="page"' : "";
+    const href = `${raiz}${m.pagina}.html${m.ancla ? `#${m.ancla}` : ""}`;
+    if (!m.desplegable) return `<li><a href="${href}"${aqui}>${esc(m.texto)}</a></li>`;
+    const partes = m.desplegable === "gente"
+      ? [...gente.map((p) => [`gente/${p.id}.html`, p.nombre, juntar(susCoches(p).map(nombreCoche))]), ["como-conducimos.html", "Cómo conducimos", ""]]
+      : [["garaje.html", "Qué trae", ""], ["instalar.html", "Cómo instalarlo", ""], ["tutoriales.html", "Tutoriales", ""]];
+    return `<li class="con-sub"><a href="${href}"${aqui}>${esc(m.texto)}</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar ${esc(m.texto)}"><svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+<ul class="submenu">${partes.map(([h, a, b]) => `<li><a href="${raiz}${h}">${esc(a)}${b ? ` <span>${esc(b)}</span>` : ""}</a></li>`).join("")}</ul></li>`;
+  }).join("\n");
 }
-const redesPie = redesConEnlace.map((k) => `          <li><a href="${esc(club.redes[k].url)}" rel="noopener">${NOMBRE_RED[k]}</a></li>`).join("\n");
 
-const base = plantilla("base");
 const VERSION = Date.now().toString(36);
-const paginasEscritas = [];
-function pagina({ ruta, pagina: clave, titulo, descripcion, contenido, raiz = "" }) {
-  const html = rellenar(base, {
-    titulo: esc(titulo === club.nombre ? `${club.nombre} · Club de coches` : `${titulo} · ${club.nombre}`),
-    descripcion: esc(descripcion ?? club.descripcion),
-    raiz,
+const escritas = [];
+function pagina({ ruta, clave = "", titulo, descripcion = club.descripcion, og = "club", contenido, raiz = "", cuerpo = "" }) {
+  const completo = titulo === club.nombre ? `${club.nombre}, siete amigos y ocho coches` : `${titulo} · ${club.nombre}`;
+  const html = rellenar(plantilla("base"), {
+    titulo: esc(completo), descripcion: esc(descripcion), raiz, version: VERSION, contenido, cuerpo,
+    og_imagen: `https://${club.dominio}/img/og/${og}.jpg`,
     menu: menuHtml(raiz, clave),
-    version: VERSION,
-    menu_pie: paginasActivas.map((m) => `          <li><a href="${raiz}${m.pagina}.html">${esc(m.texto)}</a></li>`).join("\n"),
-    redes_pie: redesPie,
-    legal_pie: legalesPublicadas.map((n) => ` &middot; <a href="${raiz}${n}.html">${LEGALES[n]}</a>`).join(""),
-    lema: esc(club.lema),
-    contenido,
+    menu_pie: club.menu.map((m) => `<li><a href="${raiz}${m.pagina}.html${m.ancla ? `#${m.ancla}` : ""}">${esc(m.texto)}</a></li>`).join("\n"),
+    redes_pie: Object.keys(NOMBRE_RED).map((k) => `<li><a href="${esc(club.redes[k].url)}" rel="noopener">${NOMBRE_RED[k]}</a></li>`).join("\n"),
+    legal_pie: Object.entries(LEGALES).map(([n, t]) => `<a href="${raiz}${n}.html">${t}</a>`).join(" "),
+    correo: esc(club.correo),
   }, "base");
-  const destino = join(DOCS, ruta);
+  escribir(ruta, html);
+}
+function escribir(ruta, html) {
+  const destino = join(SALIDA, ruta), limpio = html.replace(/\r\n/g, "\n");
   mkdirSync(dirname(destino), { recursive: true });
-  const limpio = html.replace(/\r\n/g, "\n");
-  writeFileSync(destino, limpio, "utf8");
-  paginasEscritas.push([ruta, limpio]);
+  // En la vista de repaso el planetita avisa de que los idiomas vienen después; al publicar lo pone idiomas.mjs.
+  const final = PUBLICAR ? limpio : limpio.replace("<!--idiomas-->", `<details class="idiomas"><summary aria-label="Idioma">${GLOBO}<span>Español</span></summary><ul><li class="aviso-vista">Los otros nueve idiomas se traducen cuando des por buenos los textos.</li></ul></details>`);
+  writeFileSync(destino, final, "utf8");
+  escritas.push([ruta, limpio]);
 }
-const usar = (nombre, valores, vacias = []) => secciones(rellenar(plantilla(nombre), valores, nombre), vacias);
 
-// ---------------------------------------------------------------- fragmentos
-/** Párrafo con texto; en la versión publicable, si solo era un hueco no se pinta. */
-const parrafo = (s, cls = "", sangria = "      ") => {
-  const x = t(s);
-  return x ? `${sangria}<p${cls ? ` class="${cls}"` : ""}>${x}</p>` : "";
+rmSync(SALIDA, { recursive: true, force: true });
+mkdirSync(SALIDA, { recursive: true });
+cpSync(join(AQUI, "estatico"), SALIDA, { recursive: true });
+if (PUBLICAR && existsSync(join(AQUI, "CNAME"))) cpSync(join(AQUI, "CNAME"), join(SALIDA, "CNAME"));
+writeFileSync(join(SALIDA, ".nojekyll"), "");
+
+// ---------------------------------------------------------------- vídeos
+const enlaceVideo = (v) => `https://youtu.be/${v.id}`;
+const pieVideo = (v) => `${fechaTexto(v.fecha)} · ${v.dura}`;
+/** Una ficha de vídeo: fotograma, título y fecha. Lleva a YouTube. */
+const fichaVideo = (v, raiz = "") => `<a class="video" href="${enlaceVideo(v)}" rel="noopener">${v.foto ? `<span class="marco">${imagen(raiz, v.foto, v.alt)}</span>` : ""}<b>${esc(v.titulo)}</b><small>${pieVideo(v)}</small></a>`;
+const filaVideo = (v) => `<li><a href="${enlaceVideo(v)}" rel="noopener"><b>${esc(v.titulo)}</b><small>${pieVideo(v)}</small></a></li>`;
+/** El último, grande: el reproductor de YouTube solo se carga al pulsar. */
+const videoGrande = (v) => `<button class="fachada" type="button" data-marco="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&amp;rel=0" data-titulo="${esc(v.titulo)}" aria-label="Ver el vídeo: ${esc(v.titulo)}">${imagen("", v.foto, v.alt, { prisa: true })}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></button>`;
+const ultimo = videos.find((v) => v.foto);
+
+// ---------------------------------------------------------------- eventos
+const trazado = (e) => (e.trazado?.d ? `<svg class="trazado" viewBox="${esc(e.trazado.caja)}" fill="none" role="img" aria-label="Trazado del ${esc(e.trazado.nombre)}"><path d="${esc(e.trazado.d)}"/></svg>` : "");
+function diasEvento(e) {
+  const [a, m, d] = partir(e.fecha), [, m2, d2] = partir(e.fecha_fin ?? e.fecha);
+  return { dias: d === d2 && m === m2 ? `${d}` : m === m2 ? `${d}–${d2}` : `${d}`, mes: MESES[m - 1], ano: a };
+}
+const vigentes = eventos.filter((e) => (e.fecha_fin ?? e.fecha) >= HOY);
+const cartel = (e) => {
+  const { dias, mes, ano } = diasEvento(e);
+  const van = e.asistentes.map((x) => [personaDe(x.miembro), cocheDe(x.coche)]).filter(([p, c]) => p && c);
+  return `<article class="cartel" data-hasta="${esc(e.fecha_fin ?? e.fecha)}">
+<div class="cartel-texto">
+<p class="cartel-fecha"><b>${dias}</b> <span>${mes} ${ano}</span></p>
+<h2>${esc(e.nombre)}</h2>
+<p class="grande">${esc(e.trazado?.nombre ?? e.lugar)}</p>
+<p>${esc(e.nota)}</p>
+${e.enlace ? `<p><a href="${esc(e.enlace)}" rel="noopener">La web del evento</a></p>` : ""}
+</div>
+${trazado(e)}
+<div class="van"><h3>Vamos ${NUMEROS[van.length] ?? van.length}</h3><ul>${van.map(([p, c]) => `<li><a href="gente/${p.id}.html">${imagen("", p.foto, "", { enfoque: p.tira })}<b>${esc(p.nombre)}</b><small>${esc(nombreCoche(c))}</small></a></li>`).join("")}</ul></div>
+${e.trazado?.credito ? `<p class="credito">${esc(e.trazado.credito)}</p>` : ""}
+</article>`;
 };
-const parrafos = (arr) => arr.map((p) => parrafo(p)).filter(Boolean).join("\n");
-const FECHA_SIN_CERRAR = "9999-12-31";
-const sinCorchetes = (s) => String(s ?? "").replace(/\[.*?\]/g, "").trim();
 
-/** Un evento = una tarjeta: fecha grande, nombre, lugar y quién va con qué coche (con su insignia de expo).
- *  Con \`soloCoche\` (página de un coche) solo salen quienes llevan ese coche. */
-function tarjetaEvento(e, raiz = "", soloCoche = null) {
-  const [a, m, d] = (e.fecha || "").split("-");
-  // Sin fecha cerrada (fecha vacía): «Fecha por confirmar», y cuenta como futuro.
-  const bloqueFecha = e.fecha
-    ? '<div class="ev-fecha"><b>' + Number(d) + '</b><span>' + MESES[Number(m) - 1].toUpperCase() + '</span><small>' + a + '</small></div>'
-    : '<div class="ev-fecha sin-fecha"><span>Fecha</span><small>por confirmar</small></div>';
-  let van = soloCoche ? e.asistentes.filter((x) => x.coche === soloCoche.id) : e.asistentes;
-  if (soloCoche && !van.length && e.ejemplo) van = [{ miembro: soloCoche.dueno, coche: soloCoche.id, expo: true }]; // solo para el ejemplo local
-  const insigniaExpo = (x) => !e.hay_expo ? '<span class="expo sin">Sin expo</span>' : x.expo === "por-confirmar" ? '<span class="expo sin">Expo por confirmar</span>' : x.expo ? '<span class="expo si">En la expo</span>' : '<span class="expo no">No va a la expo</span>';
-  const quien = van.map((x) => {
-    const c = cocheDe(x.coche); const p = miembros.find((q) => q.id === x.miembro);
-    return '<li><span class="ev-persona">' + (p ? t(p.nombre) : "Por confirmar") + '</span>' + (!soloCoche && c ? ' <a class="ev-coche" href="' + raiz + 'coches/' + c.id + '.html">' + t(nombreCoche(c)) + '</a>' : "") + insigniaExpo(x) + '</li>';
-  }).join("");
-  const enlace = e.enlace ? '<p><a href="' + esc(e.enlace) + '" rel="noopener">Más información &rarr;</a></p>' : "";
-  const lugar = t(e.lugar), fechaTxt = t(e.fecha_texto);
-  // Trazado del circuito, de adorno (datos/eventos.json → trazado: { d, meta: [x, y], nombre }). Dibujo propio y esquemático: ni el gráfico ni el logo del circuito.
-  const trazado = e.trazado?.d
-    ? '<svg class="ev-trazado" viewBox="' + esc(e.trazado.caja || "0 0 200 120") + '" fill="none" aria-hidden="true"><path class="borde" d="' + esc(e.trazado.d) + '"/><path class="pista" d="' + esc(e.trazado.d) + '"/>' +
-      (e.trazado.meta ? '<rect class="meta" x="' + (e.trazado.meta[0] - 1.5) + '" y="' + (e.trazado.meta[1] - 6) + '" width="3" height="12"/>' : "") + '</svg>'
-    : "";
-  // A la derecha de un evento que aún no ha pasado: un coche «preparándose» (llave arriba, esponja abajo). Solo adorno.
-  const HOY = new Date().toISOString().slice(0, 10);
-  const prep = !soloCoche && (e.fecha || FECHA_SIN_CERRAR) >= HOY
-    ? '      <div class="ev-prep" aria-hidden="true">' +
-      '<svg class="ev-prep-llave" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M31 6a9 9 0 0 0-8.6 11.6L7.5 32.5a4 4 0 0 0 0 5.7l2.3 2.3a4 4 0 0 0 5.7 0l14.9-14.9A9 9 0 0 0 42 17l-6 6-6-1.5L28.5 15.5l6-6A9 9 0 0 0 31 6z"/></svg>' +
-      silueta("berlina", "ev-prep-coche") +
-      '<svg class="ev-prep-esponja" viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="12" width="26" height="13" rx="4"/><circle class="b1" cx="40" cy="14" r="3.2"/><circle class="b2" cx="48" cy="9" r="2.2"/><circle class="b3" cx="44" cy="22" r="1.8"/></svg>' +
-      '<span>Preparando los coches</span></div>'
-    : "";
-  return '    <article class="ev-card' + (prep ? " con-prep" : "") + '" data-fecha="' + esc(e.fecha || FECHA_SIN_CERRAR) + '" data-coches="' + esc(e.asistentes.map((x) => x.coche).join(" ")) + '">\n' +
-    '      ' + bloqueFecha + '\n' +
-    '      <div class="ev-info' + (trazado ? " con-trazado" : "") + '">' + trazado + '<h3>' + t(e.nombre) + insigniaEjemplo(e) + '</h3>' +
-    (fechaTxt ? '<p class="nota">' + fechaTxt + '</p>' : "") + (lugar ? '<p class="ev-lugar">' + lugar + '</p>' : "") + (e.nota ? '<p class="ev-nota">' + t(e.nota) + '</p>' : "") + enlace +
-    (quien ? '<ul class="ev-quien">' + quien + '</ul>' : "") + (e.trazado?.credito ? '<p class="ev-credito">' + t(e.trazado.credito) + '</p>' : "") + '</div>\n' + prep + '    </article>';
-}
-const listaEventos = (lista, raiz = "", soloCoche = null) => '<div class="ev-lista">\n' + lista.map((e) => tarjetaEvento(e, raiz, soloCoche)).join("\n") + '\n  </div>';
-
-/** Fachada de una red: no carga nada de fuera hasta que se pulsa. */
-function fachadaRed(tipo, dato) {
-  const play = `<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>`;
-  const marcos = {
-    youtube: dato.id && `https://www.youtube-nocookie.com/embed/${encodeURIComponent(dato.id)}?autoplay=1&rel=0`,
-    instagram: dato.codigo && `https://www.instagram.com/reel/${encodeURIComponent(dato.codigo)}/embed`,
-    tiktok: dato.id && `https://www.tiktok.com/embed/v2/${encodeURIComponent(dato.id)}`,
-  };
-  const nombre = NOMBRE_RED[tipo];
-  const perfil = club.redes[tipo].url;
-  if (!marcos[tipo] && PUBLICAR) {
-    quitado.huecos++;
-    return `<article class="red red-perfil" id="${tipo}"><p class="etiqueta">${nombre}</p><h3>${esc(club.redes[tipo].texto)}</h3><p><a class="boton primario" href="${esc(perfil)}" rel="noopener">Ver el perfil en ${nombre} &rarr;</a></p></article>`;
-  }
-  const cuerpo = marcos[tipo]
-    ? `<button class="fachada ${tipo}" type="button" data-marco="${esc(marcos[tipo])}" data-titulo="${esc(dato.titulo)}" aria-label="Ver en ${nombre}: ${esc(dato.titulo)}">${play}<span class="aviso-red">Al pulsar se carga ${nombre}</span></button>`
-    : `<a class="fachada ${tipo}" href="${esc(perfil)}" rel="noopener" aria-label="Ir a ${nombre}">${play}<span class="aviso-hueco">[Por completar: ${esc(dato.titulo.replace(/^\[Por completar: |\]$/g, ""))}]</span></a>`;
-  const titulo = t(dato.titulo);
-  return `<article class="red" id="${tipo}"><p class="etiqueta">${nombre}</p>${cuerpo}
-      ${titulo ? `<h3>${titulo}</h3>` : ""}<p><a href="${esc(perfil)}" rel="noopener">${esc(club.redes[tipo].texto)} en ${nombre} &rarr;</a></p></article>`;
-}
-
-/** Captura de un paso de instalación: estatico/img/instalar/<nombre>.webp. Si no existe: hueco en local, nada al publicar. */
-function capturaPaso(nombre, alt, clase = "") {
-  if (existsSync(join(AQUI, "estatico", "img", "instalar", `${nombre}.webp`))) {
-    return `<figure class="paso-captura${clase ? " " + clase : ""}"><img src="img/instalar/${nombre}.webp" alt="${esc(alt)}" loading="lazy"></figure>`;
-  }
-  if (PUBLICAR) { quitado.otros.push("capturas de instalación sin subir (se ven solo al existir el archivo)"); return ""; }
-  return `<div class="hueco-foto paso-captura">[Por completar: captura «${esc(alt)}»<br><b>estatico/img/instalar/${nombre}.webp</b>]</div>`;
-}
-
-// ---------------------------------------------------------------- limpiar y copiar estáticos
-rmSync(DOCS, { recursive: true, force: true });
-mkdirSync(DOCS, { recursive: true });
-cpSync(join(AQUI, "estatico"), DOCS, { recursive: true });
-if (PUBLICAR && existsSync(join(AQUI, "CNAME"))) cpSync(join(AQUI, "CNAME"), join(DOCS, "CNAME"));
-writeFileSync(join(DOCS, ".nojekyll"), "");
-
-// ---------------------------------------------------------------- páginas
-const eventosOrdenados = [...eventos].sort((a, b) => (a.fecha || FECHA_SIN_CERRAR).localeCompare(b.fecha || FECHA_SIN_CERRAR));
-
-// Inicio: el club entero, desplegado en secciones
-const reales = coches.filter((c) => !c.ejemplo);
-const bloqueMiembro = (m) => {
-  const suyos = m.coches.map(cocheDe).filter(Boolean);
-  const ig = m.instagram ? `<p class="pp-ig"><a href="${esc(m.instagram)}" rel="noopener">Instagram</a></p>` : "";
-  const ini = esc([...(m.nombre.replace(/^\[.*?\]\s*/, "") || "?")][0] ?? "?").toUpperCase();
-  const foto = m.foto
-    ? `<div class="pp-foto" style="background-image:url('${esc(m.foto)}')${m.foto_enfoque ? `;background-position:${esc(m.foto_enfoque)}` : ""}" role="img" aria-label="${esc(m.nombre)}"></div>`
-    : `<div class="pp-foto sin-foto"><span class="inicial" aria-hidden="true">${ini}</span>${soloLocal(`<span class="falta">[Por completar: foto de ${esc(m.nombre)}]</span>`)}</div>`;
-  const chips = suyos.length
-    ? `<p class="subtitulo">${suyos.length > 1 ? "Sus coches" : "Su coche"}</p>
-      <div class="chips-coche">${suyos.map((c) => `<a class="chip-coche" href="coches/${c.id}.html">${t(nombreCoche(c))}<span aria-hidden="true"> &rarr;</span></a>`).join("")}</div>`
-    : "";
-  return `  <article class="persona-pila" id="${esc(m.id)}">
-    ${foto}
-    <div class="pp-velo" aria-hidden="true"></div>
-    <div class="pp-sombra" aria-hidden="true"></div>
-    <div class="contenedor pp-cuerpo"><div class="pp-contenido" data-anim="arriba">
-      <p class="etiqueta">${t(m.rol)}</p><h3 class="gigante">${t(m.nombre)}${insigniaEjemplo(m)}</h3>
-${parrafo(m.texto, "texto", "      ")}
-      ${ig}
-      ${chips}
-    </div></div></article>`;
-};
-/**
- * Tarjeta «Próximo evento» (13 nov): lleva todos los eventos futuros (sin ejemplos) y el navegador enseña el primero que no ha pasado
- * (estatico/js/sitio.js). Sin JavaScript se ve el primero según la fecha de construcción. Sin ninguno, «cuadrando el calendario».
- */
-function proximoEventoHtml(i) {
-  const hoy = new Date().toISOString().slice(0, 10);
-  const futuros = eventosOrdenados.filter((e) => !e.ejemplo && (e.fecha || FECHA_SIN_CERRAR) >= hoy);
-  const items = futuros.map((e, n) => {
-    const coches = e.asistentes.map((x) => cocheDe(x.coche)).filter(Boolean).map((c) => '<span class="insignia">' + t(nombreCoche(c)) + '</span>').join(" ");
-    const cuando = [t(e.fecha_texto) || (e.fecha ? "" : "Fecha por confirmar"), t(e.lugar)].filter(Boolean).join(" · ");
-    return '<div class="prox-ev" data-fecha="' + esc(e.fecha || FECHA_SIN_CERRAR) + '"' + (n ? " hidden" : "") + '><h3>' + t(e.nombre) + '</h3>' +
-      (cuando ? '<p class="nota">' + cuando + '</p>' : "") + (coches ? '<p class="prox-coches">' + coches + '</p>' : "") + '</div>';
-  }).join("");
-  const vacio = '<div class="prox-ev prox-vacio"' + (futuros.length ? " hidden" : "") + '><h3>Cuadrando el calendario</h3><p>En cuanto cerremos el siguiente, sale aquí.</p></div>';
-  const anim = ` data-anim="difumina" style="--d:${(i % 3) * 0.18}s"`;
-  return `      <a class="tarjeta tarjeta-proximo" data-proximo-evento${anim} href="eventos.html"><div class="cuerpo"><span class="insignia rojo">Próximo evento</span>${items}${vacio}<span class="mas">Ver todos los eventos &rarr;</span></div></a>`;
-}
-
-const trabajoHtml = (p, i = 0) => {
-  if (p.tipo === "proximo-evento") return proximoEventoHtml(i);
-  const c = p.coche ? cocheDe(p.coche) : null;
-  const estado = t(p.estado);
-  const cuerpo = `<div class="cuerpo">${estado ? `<span class="insignia ${/desarrollo/i.test(p.estado) ? "dorado" : "rojo"}">${estado}</span>` : ""}${p.ejemplo && !PUBLICAR ? '<span class="ejemplo" style="align-self:flex-start">Ejemplo</span>' : ""}<h3>${t(p.titulo)}</h3>${c ? `<p class="nota">En el ${t(nombreCoche(c))}</p>` : ""}${parrafo(p.texto, "", "")}${p.enlace ? `<span class="mas">${esc(p.enlace.texto)} &rarr;</span>` : ""}</div>`;
-  const anim = ` data-anim="difumina" style="--d:${(i % 3) * 0.18}s"`;
-  return p.enlace ? `      <a class="tarjeta"${anim} href="${esc(p.enlace.url)}">${cuerpo}</a>` : `      <article class="tarjeta"${anim}>${cuerpo}</article>`;
-};
-const historiaHtml = (h) => {
-  const cs = h.coches.map(cocheDe).filter(Boolean).map((c) => `<a class="insignia" href="coches/${c.id}.html">${t(nombreCoche(c))}</a>`).join(" ");
-  const fecha = t(h.fecha);
-  const cab = fecha || (h.ejemplo && !PUBLICAR) ? `<p class="nota">${fecha}${h.ejemplo && !PUBLICAR ? ' <span class="ejemplo">Ejemplo</span>' : ""}</p>` : "";
-  const foto = soloLocal(`<div class="historia-foto" aria-hidden="true"><span>[Por completar: foto]</span></div>`);
-  return `      <article class="historia">${foto}<div class="historia-cuerpo">${cab}<h3>${t(h.titulo)}</h3>${parrafo(h.texto, "", "")}${cs}</div></article>`;
-};
-const textosAcceso = { redes: "YouTube, Instagram y TikTok", eventos: "Quién va a cada evento y con qué coche", garaje: "El mantenimiento de tus vehículos", taller: "Para talleres, en desarrollo", contacto: "Correo e Instagram", tienda: "Los productos del club" };
-
-// Fondo de la portada: en local, el hueco de la foto de grupo; al publicar, un mosaico tenue con los coches
-const enfoque = (c) => (c.foto_enfoque ? ` style="object-position:${esc(c.foto_enfoque)}"` : "");
-const conFoto = reales.filter((c) => c.foto);
-const fondoHero = `<div class="foto-fondo fondo-mosaico" aria-hidden="true">${conFoto.map((c) => `<img src="${esc(c.foto)}" alt=""${enfoque(c)}>`).join("")}</div>` +
-  soloLocal(`<span class="hueco hero-hueco">[Por completar: foto de grupo con todos los coches del club]</span>`);
-// Vídeo o GIF de fondo de Filosofía (datos/club.json → filosofia_video); vacío: hueco pequeño en local y nada al publicar
-const filosofiaVideo = !esHueco(club.filosofia_video)
-  ? (/.gif$|.webp$|.png$|.jpe?g$/i.test(club.filosofia_video)
-    ? `<div class="filosofia-video"><img src="${esc(club.filosofia_video)}" alt="" loading="lazy"></div>`
-    : `<div class="filosofia-video"><video src="${esc(club.filosofia_video)}" autoplay muted loop playsinline aria-hidden="true"></video></div>`)
-  : soloLocal(`<div class="filosofia-video-hueco"><span class="hueco">[Por completar: vídeo o GIF para Nuestra filosofía; ruta en «filosofia_video» de datos/club.json]</span></div>`);
-const filosofiaConVideo = !esHueco(club.filosofia_video);
-
-pagina({
-  ruta: "index.html", pagina: "index", titulo: club.nombre,
-  contenido: usar("inicio", {
-    lema: esc(club.lema),
-    fondo_hero: fondoHero,
-    filosofia_video: filosofiaVideo,
-    // Vídeo de fondo de toda la sección (datos/club.json → filosofia_fondo): sin sonido, en bucle y oscurecido. Alojado aquí, sin YouTube.
-    filosofia_fondo: club.filosofia_fondo
-      ? `<video class="filosofia-fondo" src="${esc(club.filosofia_fondo)}" poster="${esc(club.filosofia_fondo.replace(/.mp4$/, ".jpg"))}" muted loop playsinline preload="none" aria-hidden="true" data-fondo></video><div class="filosofia-velo" aria-hidden="true"></div>`
-      : "",
-    clase_fondo: club.filosofia_fondo ? " con-fondo" : "",
-    clase_filosofia: filosofiaConVideo ? " con-video" : "",
-    texto_club: parrafos(club.quienes_somos),
-    filosofia: club.filosofia.map((f, i) => `      <div class="filosofia-parte" data-anim="izq" data-pronto style="--d:${i * 0.1}s"><h3>${esc(f.titulo)}</h3>\n${parrafos(f.parrafos)}\n      </div>`).join("\n"),
-    filas_fotos: String(Math.max(1, Math.ceil(conFoto.length / 2))),
-    portada_coches: conFoto.map((c) => `      <a href="coches/${c.id}.html"><img src="${esc(c.foto)}" alt="${esc(nombreCoche(c))}" loading="lazy"${enfoque(c)}><span>${esc(nombreCoche(c))}</span></a>`).join("\n"),
-    miembros: miembros.map((m) => bloqueMiembro(m) + '\n  <div class="pp-pausa" aria-hidden="true"></div>').join("\n"),
-    trabajos: proyectos.map((p, i) => trabajoHtml(p, i)).join("\n"),
-    historias: historias.map(historiaHtml).join("\n"),
-    accesos: paginasActivas.filter((m) => m.desplegable !== "club").map((m) => `  <a href="${m.pagina}.html"><b>${esc(m.texto)}</b><span>${esc(textosAcceso[m.pagina] ?? "")}</span></a>`).join("\n"),
-  }, [!miembros.length && "personas", !proyectos.length && "trabajos", !historias.length && "historias"].filter(Boolean)),
-});
-
-// Una página por coche
-for (const c of coches) {
-  const dueno = miembros.find((m) => m.id === c.dueno);
-  const suyosReales = eventosOrdenados.filter((e) => e.asistentes.some((x) => x.coche === c.id));
-  // En local, sin eventos reales del coche, se enseña el ejemplo; al publicar la sección no sale
-  const suyos = suyosReales.length || PUBLICAR ? suyosReales : eventosOrdenados.filter((e) => e.ejemplo);
-  const galeria = c.galeria.length
-    ? c.galeria.map((g, i) => `      <figure data-anim="izq" style="--d:${(i % 4) * 0.22}s"><img src="../${esc(g.archivo)}" alt="${esc(g.alt)}" loading="lazy"><figcaption class="nota">${t(g.alt)}</figcaption></figure>`).join("\n")
-    : PUBLICAR ? "" : [1, 2, 3].map(() => `      <div class="hueco-foto">[Por completar: foto del coche]</div>`).join("\n");
-  const descripcion = parrafos(c.descripcion);
-  // Ficha: en la versión publicable, las filas que eran solo un hueco no se pintan
-  const filas = c.ficha.map((f) => {
-    if (Array.isArray(f.valor)) {
-      const items = f.valor.map((v) => t(v)).filter(Boolean);
-      return items.length ? `        <div><dt>${esc(f.campo)}</dt><dd><ul>${items.map((v) => `<li>${v}</li>`).join("")}</ul></dd></div>` : "";
-    }
-    const v = t(f.valor);
-    return v ? `        <div><dt>${esc(f.campo)}</dt><dd>${v}</dd></div>` : "";
-  }).filter(Boolean);
-  const resumen = parrafo(c.resumen, "texto", "        ");
-  const vacias = [!descripcion && "descripcion", !filas.length && "ficha", (!descripcion && !filas.length) && "detalle", !galeria && "galeria", (!suyos.length && PUBLICAR) && "eventos"].filter(Boolean);
+// ---------------------------------------------------------------- inicio
+{
+  const p = club.portada, sig = vigentes[0];
   pagina({
-    ruta: `coches/${c.id}.html`, pagina: "index", raiz: "../",
-    titulo: sinCorchetes(nombreCoche(c)) || "Coche",
-    descripcion: sinCorchetes(c.resumen) || club.descripcion,
-    contenido: usar("coche", {
-      marca: t(c.marca), modelo: t(c.modelo),
-      subtitulo: `${esc(c.motor_tipo)}${dueno ? " · de " + esc(dueno.nombre) : ""}${c.ejemplo && !PUBLICAR ? ' · <span class="ejemplo">Ejemplo</span>' : ""}`,
-      resumen,
-      clase_hero: c.foto ? "" : " sin-foto",
-      silueta: c.foto ? `<img src="../${esc(c.foto)}" alt="${esc(nombreCoche(c))}"${enfoque(c)}>` : silueta(c.silueta),
-      descripcion,
-      ficha: filas.join("\n"),
-      galeria,
-      eventos: suyos.length ? listaEventos(suyos, "../", c) : '    <p class="texto">Todavía no hay eventos para este coche.</p>',
-    }, vacias),
+    ruta: "index.html", clave: "index", titulo: club.nombre,
+    contenido: quitar(usar("inicio", {
+      portada: imagen("", p.foto, p.alt, { prisa: true }),
+      enfoque: esc(p.enfoque), enfoque_movil: esc(p.enfoque_movil),
+      titulo: esc(p.titulo), texto: esc(p.texto),
+      gente: gente.map((m) => `<li><a href="gente/${m.id}.html"><span class="marco">${imagen("", m.foto, m.alt, { enfoque: m.tira })}</span><b>${esc(m.nombre)}</b><small>${esc(juntar(susCoches(m).map(nombreCoche)))}</small>${susCoches(m).every((c) => c.cilindros) ? susCoches(m).map(firma).join("") : ""}</a></li>`).join("\n"),
+      video: fichaVideo(ultimo),
+      evento: sig ? (() => { const { dias, mes, ano } = diasEvento(sig); return `<a class="prox" href="eventos.html" data-hasta="${esc(sig.fecha_fin ?? sig.fecha)}">${trazado(sig)}<span><b class="prox-fecha">${dias} ${mes}</b><b class="prox-nombre">${esc(sig.nombre)}</b><small>${esc(sig.trazado?.nombre ?? sig.lugar)}, ${ano}. Vamos ${esc(juntar(sig.asistentes.map((x) => personaDe(x.miembro)?.nombre).filter(Boolean)))}.</small></span></a>`; })() : "",
+      quienes: club.quienes_somos.map((x) => `<p>${conMarca(x)}</p>`).join("\n"),
+      quienes_foto: imagen("", club.quienes_foto.archivo, club.quienes_foto.alt),
+      captura: imagen("", "img/programa/avisos.webp", "La pantalla de avisos de Garaje, ordenada por lo que antes toca"),
+      tienda: esc(club.garaje.descarga_tienda),
+    }), [!sig && "evento"].filter(Boolean)),
   });
 }
 
-// Redes sociales: lo último de cada red, con fachada
-const hayEmbed = redesConEnlace.some((k) => redes[k].id || redes[k].codigo);
-pagina({
-  ruta: "redes.html", pagina: "redes", titulo: "Redes sociales",
-  contenido: usar("redes", {
-    texto: parrafos(redes.texto),
-    redes: redesConEnlace.map((k) => fachadaRed(k, redes[k])).join("\n"),
-  }, [(!hayEmbed && PUBLICAR) && "nota-carga", !parrafos(redes.texto) && "texto-redes"].filter(Boolean)),
-});
-
-// Eventos: quién va, con qué coche y si está en la expo
-pagina({
-  ruta: "eventos.html", pagina: "eventos", titulo: "Eventos",
-  contenido: usar("eventos", {
-    chips: `      <button class="chip" type="button" data-filtro-coche="" aria-pressed="true">Todos</button>\n` +
-      coches.map((c) => `      <button class="chip" type="button" data-filtro-coche="${c.id}" aria-pressed="false">${esc(nombreCoche(c))}</button>`).join("\n"),
-    eventos: listaEventos(eventosOrdenados),
-  }, eventosOrdenados.length ? ["proximamente"] : ["lista"]),
-});
-
-// Aplicación Garaje y Programa Taller, cada uno en su página
-const figura = (archivo, pie) => `      <figure><img src="${archivo}" alt="${esc(pie)}" width="1640" height="860" loading="lazy"><figcaption>${esc(pie)}</figcaption></figure>`;
-pagina({
-  ruta: "garaje.html", pagina: "garaje", titulo: "Aplicación Garaje",
-  contenido: usar("garaje", {
-    videos_garaje: esc(club.redes.youtube.url.replace(/\/$/, "") + "/search?query=Garaje"),
-    descarga_tienda: esc(club.garaje.descarga_tienda),
-    descarga_windows: esc(club.garaje.descarga_windows),
-    descarga_android: esc(club.garaje.descarga_android),
-    capturas_garaje: [
-      figura("img/garaje-1-mi-garaje.webp", "Mi garaje: tus vehículos y lo próximo que toca"),
-      figura("img/garaje-2-recordatorios.webp", "Avisos por kilómetros y por fecha"),
-      figura("img/garaje-3-registro.webp", "Historial: qué se ha hecho y qué toca en cada coche"),
-      figura("img/garaje-4-documentos.webp", "Documentos del vehículo"),
-    ].join("\n"),
-    cap_w1: capturaPaso("windows-1-descarga", "Botón «Descargar para Windows» en esta página"),
-    cap_w2: capturaPaso("windows-2-descargado", "Descarga terminada del instalador"),
-    cap_w3: capturaPaso("windows-3-mas-informacion", "Aviso «Windows protegió su PC»: pulsar «Más información»"),
-    cap_w4: capturaPaso("windows-4-ejecutar", "Pulsar «Ejecutar de todas formas»"),
-    cap_w5: capturaPaso("windows-5-siguiente", "Bienvenida del instalador: pulsar «Siguiente»"),
-    cap_w6: capturaPaso("windows-6-siguiente", "Instalación completada: pulsar «Siguiente»"),
-    cap_w7: capturaPaso("windows-7-terminar", "Final del instalador: pulsar «Terminar»"),
-    // Android (capturas de móvil: se ven más estrechas, clase «movil»)
-    cap_android_1: capturaPaso("android-1-descarga", "Botón «Descargar app Android (.apk)» en esta página", "movil"),
-    cap_android_2: capturaPaso("android-2-descargar", "El navegador pregunta si quieres descargar el archivo: pulsar «Descargar»", "movil"),
-    cap_android_3: capturaPaso("android-3-notificacion", "Aviso de «Archivo descargado»: tocarlo", "movil"),
-    cap_android_4: capturaPaso("android-4-abrir-con", "«Abrir con»: elegir «Instalador de paquetes» y «Solo una vez»", "movil"),
-    cap_android_5: capturaPaso("android-5-instalar", "«¿Instalar esta aplicación?»: pulsar «Instalar»", "movil"),
-    cap_android_6: capturaPaso("android-6-mas-detalles", "Aviso de Google Play Protect: pulsar «Más detalles»", "movil"),
-    cap_android_7: capturaPaso("android-7-instalar-sin-analizar", "Pulsar «Instalar sin analizar»", "movil"),
-    cap_android_8: capturaPaso("android-8-permitir-y-qr", "La app abierta: permitir dispositivos cercanos y pulsar «Leer el QR»", "movil"),
-  }),
-});
-// Tutoriales de Garaje: datos/tutoriales.json + capturas anotadas de estatico/img/tutoriales/ (las hace capturar-tutoriales.mjs + anotar.py)
-const tutoriales = leerJson("tutoriales.json");
-function capturaTutorial(id, alt) {
-  const rel = `img/tutoriales/${id}.webp`;
-  if (existsSync(join(AQUI, "estatico", rel))) return `
-        <figure class="paso-captura"><img src="${rel}" alt="${esc(alt)}" loading="lazy"></figure>`;
-  if (PUBLICAR) { quitado.otros.push("capturas de tutoriales sin generar (se ven solo al existir el archivo)"); return ""; }
-  return `
-        <div class="hueco-foto paso-captura">[Por completar: captura «${esc(alt)}»<br><b>estatico/${rel}</b>]</div>`;
-}
-const ultimaEnNegrita = (titulo) => { const p = titulo.split(" "); const u = p.pop(); return p.length ? `${esc(p.join(" "))} <em>${esc(u)}</em>` : `<em>${esc(u)}</em>`; };
-const pasoTutorial = (p) => {
-  const li = `        <li>${p.texto}${p.captura ? capturaTutorial(p.captura, p.alt ?? "") : ""}</li>`;
-  return p.solo_local ? soloLocal(li) : li;
-};
-pagina({
-  ruta: "tutoriales.html", pagina: "tutoriales", titulo: "Tutoriales de Garaje",
-  descripcion: "Guías paso a paso, con capturas y flechas, para usar el programa Garaje de Rotary&Line.",
-  contenido: usar("tutoriales", {
-    intro: esc(tutoriales.intro),
-    indice: tutoriales.tutoriales.map((x) => `        <li><a href="#${x.id}"><b>${esc(x.titulo)}</b><span>${esc(x.resumen)}</span></a></li>`).join("\n"),
-    tutoriales: tutoriales.tutoriales.map((x, i) => `<section class="seccion tutorial${i % 2 ? " alt" : ""}" id="${x.id}">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial ${i + 1} de ${tutoriales.tutoriales.length}</p>
-    <h2>${ultimaEnNegrita(x.titulo)}</h2>
-    <p class="texto">${esc(x.resumen)}</p>
-    <ol class="pasos pasos-grandes">
-${x.pasos.map(pasoTutorial).filter(Boolean).join("\n")}
-    </ol>${x.cierre ? `
-    <p class="texto cierre-tutorial">${x.cierre}</p>` : ""}
-    <p class="volver-indice"><a href="#indice">&uarr; Volver al índice</a></p>
-  </div>
-</section>`).join("\n\n"),
-  }),
-});
-pagina({
-  ruta: "taller.html", pagina: "taller", titulo: "Programa Taller",
-  contenido: usar("taller", {
-    capturas_talleres: [1, 2, 3].map(() => `      <div class="hueco-foto">[Por completar: captura de Talleres]</div>`).join("\n"),
-  }),
-});
-
-// Contacto
-const r = club.redes;
-const filaContacto = (k) => (redesConEnlace.includes(k) ? `      <li><span>${NOMBRE_RED[k]}</span><a href="${esc(r[k].url)}" rel="noopener">${esc(r[k].texto)}</a></li>` : "");
-pagina({
-  ruta: "contacto.html", pagina: "contacto", titulo: "Contacto",
-  contenido: usar("contacto", {
-    contacto: [
-      PUBLICAR && esHueco(club.correo) ? "" : `      <li><span>Correo</span>${/^\[/.test(club.correo) ? t(club.correo) : `<a href="mailto:${esc(club.correo)}">${esc(club.correo)}</a>`}</li>`,
-      filaContacto("instagram"), filaContacto("youtube"), filaContacto("tiktok"),
-    ].filter(Boolean).join("\n"),
-  }),
-});
-
-// Páginas legales y 404
-const correoLegal = /^\[/.test(club.correo) ? t(club.correo) : `<a href="mailto:${esc(club.correo)}">${esc(club.correo)}</a>`;
-if (legalesPublicadas.includes("aviso-legal")) pagina({ ruta: "aviso-legal.html", pagina: "aviso-legal", titulo: "Aviso legal", contenido: usar("aviso-legal", { correo: correoLegal, dominio: esc(club.dominio) }) });
-if (legalesPublicadas.includes("privacidad")) pagina({ ruta: "privacidad.html", pagina: "privacidad", titulo: "Privacidad", contenido: usar("privacidad", { correo: correoLegal, dominio: esc(club.dominio) }) });
-// La de la app Garaje (programa y app de Android), con su propia URL para la ficha de Google Play (18 nov 2026).
-pagina({ ruta: "privacidad-garaje.html", pagina: "privacidad", titulo: "Privacidad de R&L Garaje", contenido: usar("privacidad-garaje", { correo: correoLegal }) });
-if (legalesPublicadas.includes("cookies")) pagina({ ruta: "cookies.html", pagina: "cookies", titulo: "Cookies", contenido: usar("cookies", { dominio: esc(club.dominio) }) });
-pagina({ ruta: "404.html", pagina: "", titulo: "Página no encontrada", contenido: plantilla("404") });
-
-// Tienda (solo si está activada en club.json)
-if (club.menu.some((m) => m.pagina === "tienda" && m.activo !== false)) {
-  pagina({ ruta: "tienda.html", pagina: "tienda", titulo: "Tienda", contenido: plantilla("tienda") });
+// ---------------------------------------------------------------- una página por persona
+for (const p of gente) {
+  const suyos = susCoches(p), raiz = "../";
+  const [ancho] = medidas(p.foto);
+  // Una foto pequeña no se estira a todo el ancho: va al lado del nombre.
+  const alLado = ancho < 1400;
+  const fila = (f) => `<div><dt>${esc(f.campo)}</dt><dd>${Array.isArray(f.valor) ? `<ul>${f.valor.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : esc(f.valor)}</dd></div>`;
+  const conTexto = suyos.filter((c) => c.texto.length), conFicha = suyos.filter((c) => c.ficha.length);
+  const fotos = suyos.flatMap((c) => c.fotos).filter((f) => f.archivo !== p.foto);
+  const suyosV = videos.filter((v) => v.personas.includes(p.id));
+  const van = vigentes.filter((e) => e.asistentes.some((x) => x.miembro === p.id));
+  const yo = p.nombre.replace(/^El /, "el ");
+  const deQuien = /^el /.test(yo) ? `del ${yo.slice(3)}` : `de ${yo}`;
+  const pares = fotos.map((f) => { const [w, h] = medidas(f.archivo); return `<a href="${raiz}${esc(f.archivo)}"${h > w * 1.05 ? ' class="alta"' : ""}>${imagen(raiz, f.archivo, f.alt)}</a>`; });
+  pagina({
+    ruta: `gente/${p.id}.html`, raiz, titulo: p.nombre, og: p.id,
+    descripcion: p.cita ? `${p.nombre} y su ${juntar(suyos.map(nombreCoche))}: «${p.cita}»` : `${p.nombre} y ${suyos.length > 1 ? "sus coches" : "su coche"}: ${juntar(suyos.map(nombreCoche))}.`,
+    contenido: quitar(usar("persona", {
+      clase: alLado ? " al-lado" : "",
+      foto: imagen(raiz, p.foto, p.alt, { prisa: true }), foco: esc(p.enfoque), foco_movil: esc(p.tira),
+      nombre: esc(p.nombre),
+      coches: suyos.map((c) => `<p class="su-coche">${esc(rotuloCoche(c))}${firma(c)}</p>`).join("\n"),
+      cita: esc(p.cita),
+      foto_cita: p.foto_cita ? imagen(raiz, p.foto_cita.archivo, p.foto_cita.alt) : "",
+      texto: esc(p.texto),
+      instagram: p.instagram ? `<p><a href="${esc(p.instagram)}" rel="noopener">Su Instagram</a></p>` : "",
+      quien: esc(yo),
+      cuenta: conTexto.map((c) => parrafos(c.texto)).join("\n"),
+      ficha: conFicha.map((c) => `<h2>${esc(nombreCoche(c))}</h2>\n<dl class="ficha">${c.ficha.map(fila).join("\n")}</dl>`).join("\n"),
+      titulo_fotos: `Fotos ${esc(deQuien)}`,
+      fotos: pares.join("\n"), clase_fotos: fotos.length % 2 ? " impar" : "",
+      videos: suyosV.length ? [suyosV.find((v) => v.foto), ...suyosV.filter((v) => v !== suyosV.find((x) => x.foto))].filter(Boolean).slice(0, 4).map((v) => (v.foto ? fichaVideo(v, raiz) : "")).join("\n") : "",
+      evento: van.map((e) => `<p class="grande"><a href="${raiz}eventos.html">${esc(e.nombre)}</a>, ${esc(e.fecha_texto)}.</p>`).join("\n"),
+      otros: gente.filter((x) => x.id !== p.id).map((x) => `<li><a href="${x.id}.html">${esc(x.nombre)}</a></li>`).join(""),
+    }), [!p.cita && "cita", !p.foto_cita && "foto-cita", !p.texto && !p.instagram && "texto", !conTexto.length && "cuenta", !conFicha.length && "ficha", !fotos.length && "fotos", !suyosV.some((v) => v.foto) && "videos", !van.length && "evento"].filter(Boolean)),
+  });
+  // Las direcciones de antes (coches/<coche>.html) llevan a la persona.
+  for (const c of suyos) escribir(`coches/${c.id}.html`, `<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<title>${esc(nombreCoche(c))} · ${esc(club.nombre)}</title>\n<meta http-equiv="refresh" content="0; url=../gente/${p.id}.html">\n<link rel="canonical" href="https://${club.dominio}/gente/${p.id}.html">\n</head>\n<body><p><a href="../gente/${p.id}.html">${esc(p.nombre)}</a></p></body>\n</html>\n`);
 }
 
-// ---------------------------------------------------------------- los demás idiomas (idiomas.mjs)
+// ---------------------------------------------------------------- el resto
+pagina({
+  ruta: "como-conducimos.html", clave: "index", titulo: "Cómo conducimos",
+  descripcion: "Nos gusta correr, pero no a costa de los demás. Cómo conducimos y qué entendemos por un proyecto de coche.",
+  contenido: usar("como-conducimos", {
+    video: esc(club.conducimos_video), cartel: esc(club.conducimos_video.replace(/\.mp4$/, ".jpg")),
+    partes: club.conducimos.map((x) => `<section><h2>${esc(x.titulo)}</h2>\n${parrafos(x.parrafos)}</section>`).join("\n"),
+  }),
+});
 {
-  const { faltan, escritas } = escribirIdiomas({ aqui: AQUI, salida: DOCS, paginas: [...paginasEscritas], dominio: club.dominio });
-  paginasEscritas.push(...escritas);
+  const resto = videos.filter((v) => v !== ultimo);
+  pagina({
+    ruta: "redes.html", clave: "redes", titulo: "Vídeos", og: "videos",
+    descripcion: `Mecánica en casa, viajes y circuito. El último: ${ultimo.titulo}.`,
+    contenido: usar("redes", {
+      grande: videoGrande(ultimo), titulo: esc(ultimo.titulo), pie: pieVideo(ultimo), enlace: enlaceVideo(ultimo),
+      fichas: resto.filter((v) => v.foto).map((v) => fichaVideo(v)).join("\n"),
+      filas: resto.filter((v) => !v.foto).map(filaVideo).join("\n"),
+      youtube: esc(club.redes.youtube.url), instagram: esc(club.redes.instagram.url), tiktok: esc(club.redes.tiktok.url),
+    }),
+  });
+}
+pagina({
+  ruta: "eventos.html", clave: "eventos", titulo: "Eventos", og: "eventos",
+  descripcion: vigentes[0] ? `El próximo: ${vigentes[0].nombre}, ${vigentes[0].fecha_texto}, en ${vigentes[0].trazado?.nombre ?? vigentes[0].lugar}.` : "Los eventos a los que vamos.",
+  contenido: usar("eventos", { eventos: vigentes.map(cartel).join("\n"), oculto: vigentes.length ? " hidden" : "", instagram: esc(club.redes.instagram.url) }),
+});
+const descargas = { tienda: esc(club.garaje.descarga_tienda), windows: esc(club.garaje.descarga_windows), android: esc(club.garaje.descarga_android) };
+pagina({
+  ruta: "garaje.html", clave: "garaje", titulo: "Garaje", og: "garaje",
+  descripcion: "El programa gratuito con el que llevamos el mantenimiento de nuestros coches: qué toca, cuándo y qué pieza lleva. Para Windows y Android.",
+  contenido: usar("garaje", {
+    ...descargas, youtube: `https://youtu.be/${videos.find((v) => /Garaje/.test(v.titulo)).id}`,
+    cap_avisos: imagen("", "img/programa/avisos.webp", "Avisos: tres trabajos que ya tocan, tres para pronto y tres con margen", { prisa: true }),
+    cap_historial: imagen("", "img/programa/historial.webp", "Historial de un BMW E39, con la fecha y los kilómetros de cada trabajo"),
+    cap_manual: imagen("", "img/programa/manual.webp", "Manual de un BMW E39: dónde está cada filtro y qué hay que vigilar"),
+  }),
+});
+const paso = (nombre, alt, clase = "dialogo") => (existsSync(join(AQUI, "estatico", "img", "instalar", `${nombre}.webp`)) ? `<figure class="captura${clase ? ` ${clase}` : ""}">${imagen("", `img/instalar/${nombre}.webp`, alt)}</figure>` : "");
+pagina({
+  ruta: "instalar.html", clave: "garaje", titulo: "Cómo instalar Garaje", og: "garaje",
+  descripcion: "Garaje, paso a paso: en Windows, desde la Microsoft Store o con el instalador, y en Android.",
+  contenido: usar("instalar", {
+    ...descargas,
+    w3: paso("windows-3-mas-informacion", "Aviso «Windows protegió su PC», con «Más información» señalado"),
+    w4: paso("windows-4-ejecutar", "El mismo aviso, con «Ejecutar de todas formas» señalado"),
+    w5: paso("windows-5-siguiente", "Bienvenida del instalador, con «Siguiente» señalado"),
+    w6: paso("windows-6-siguiente", "Instalación completada, con «Siguiente» señalado"),
+    w7: paso("windows-7-terminar", "Final del instalador, con «Terminar» señalado"),
+    a2: paso("android-2-descargar", "El navegador pregunta si quieres descargar el archivo", "movil"),
+    a3: paso("android-3-notificacion", "Aviso de «Archivo descargado»", "movil"),
+    a4: paso("android-4-abrir-con", "«Abrir con», con «Instalador de paquetes» elegido", "movil"),
+    a5: paso("android-5-instalar", "«¿Instalar esta aplicación?», con «Instalar» señalado", "movil"),
+    a6: paso("android-6-mas-detalles", "Aviso de Google Play Protect, con «Más detalles» señalado", "movil"),
+    a7: paso("android-7-instalar-sin-analizar", "«Instalar sin analizar» señalado", "movil"),
+    a8: paso("android-8-permitir-y-qr", "La app abierta, con «Leer el QR» señalado", "movil"),
+  }),
+});
+pagina({
+  ruta: "tutoriales.html", clave: "garaje", titulo: "Tutoriales de Garaje", og: "garaje",
+  descripcion: "Guías paso a paso, con capturas, para usar el programa Garaje.",
+  contenido: usar("tutoriales", {
+    tutoriales: tutoriales.tutoriales.map((x) => `<details class="tutorial" id="${x.id}">
+<summary><h2>${esc(x.titulo)}</h2><span>${esc(x.resumen)}</span></summary>
+<ol class="pasos">
+${x.pasos.filter((s) => !s.solo_local).map((s) => {
+  const rel = s.captura && `img/tutoriales/${s.captura}.webp`;
+  return `<li><p>${s.texto}</p>${rel && existsSync(join(AQUI, "estatico", rel)) ? `<figure class="captura">${imagen("", rel, s.alt ?? "")}</figure>` : ""}</li>`;
+}).join("\n")}
+</ol>${x.cierre ? `\n<p>${x.cierre}</p>` : ""}
+</details>`).join("\n"),
+  }),
+});
+{
+  const asunto = encodeURIComponent("Quiero probar Garaje para talleres"), texto = encodeURIComponent("Hola:\r\n\r\nMe gustaría participar en la prueba.\r\n\r\nTaller:\r\nLocalidad:\r\nCuántos somos:\r\nTeléfono (si preferís llamar):\r\n");
+  pagina({
+    ruta: "taller.html", clave: "taller", titulo: "Garaje para talleres", og: "taller",
+    descripcion: "Quién lleva cada coche, qué le falta a cada trabajo y qué pieza está por pedir. Está en pruebas: si tienes un taller, escríbenos.",
+    contenido: usar("taller", {
+      correo: esc(club.correo), escribir: `mailto:${esc(club.correo)}?subject=${asunto}&amp;body=${texto}`,
+      cap_tablero: imagen("", "img/programa/taller.webp", "El tablero del taller: los trabajos sin asignar, los de cada mecánico y los que están parados", { prisa: true }),
+      cap_orden: imagen("", "img/programa/taller-orden.webp", "Una orden de discos y pastillas, con dos pasos hechos y dos críticos por confirmar"),
+    }),
+  });
+}
+const enlaceCorreo = `<a href="mailto:${esc(club.correo)}">${esc(club.correo)}</a>`;
+pagina({
+  ruta: "contacto.html", clave: "contacto", titulo: "Contacto", descripcion: `Escríbenos a ${club.correo} o por Instagram.`,
+  contenido: usar("contacto", {
+    correo: enlaceCorreo,
+    redes: ["instagram", "youtube", "tiktok"].map((k) => `<div><dt>${NOMBRE_RED[k]}</dt><dd><a href="${esc(club.redes[k].url)}" rel="noopener">${k === "youtube" ? "Rotary And Line" : esc(club.redes[k].texto)}</a></dd></div>`).join("\n"),
+  }),
+});
+const legal = (n, titulo) => pagina({ ruta: `${n}.html`, titulo, contenido: usar(n, { correo: enlaceCorreo, dominio: esc(club.dominio) }) });
+for (const [n, titulo] of Object.entries(LEGALES)) legal(n, titulo);
+// La de la app, con su propia dirección para la ficha de Google Play (18 nov 2026).
+legal("privacidad-garaje", "Privacidad de R&L Garaje");
+// La 404 se enseña en cualquier carpeta: al publicar, todo desde la raíz del dominio.
+pagina({ ruta: "404.html", titulo: "Por aquí no era", raiz: PUBLICAR ? "/" : "", contenido: usar("404", { raiz: PUBLICAR ? "/" : "" }) });
+
+// ---------------------------------------------------------------- idiomas y repaso
+if (PUBLICAR) {
+  const { faltan, escritas: otras } = escribirIdiomas({ aqui: AQUI, salida: SALIDA, paginas: [...escritas], dominio: club.dominio });
+  escritas.push(...otras);
   for (const [i, f] of Object.entries(faltan)) {
     if (f.size) console.log(`Idioma ${i}: ${f.size} textos sin traducir (salen en español).`);
-    if (process.argv.includes("--faltan")) { mkdirSync(join(AQUI, "idiomas"), { recursive: true }); writeFileSync(join(AQUI, "idiomas", `faltan-${i}.json`), JSON.stringify([...f], null, 1) + "\n", "utf8"); }
+    if (process.argv.includes("--faltan")) writeFileSync(join(AQUI, "idiomas", `faltan-${i}.json`), JSON.stringify([...f], null, 1) + "\n", "utf8");
   }
 }
-
-// ---------------------------------------------------------------- resumen
-console.log(`Web ${PUBLICAR ? "PUBLICABLE" : "LOCAL"} generada en ${DIR_SALIDA}/: ${paginasEscritas.length} páginas.`);
-if (PUBLICAR) {
-  // Red de seguridad: nada que delate que falta algo
-  const rastro = /Por completar|class="[^"]*\b(hueco|hueco-foto|falta|aviso-hueco|ejemplo)\b|>Ejemplo</i;
-  const fallos = paginasEscritas.filter(([, h]) => rastro.test(h)).map(([n]) => n);
-  const ej = Object.entries(quitado.ejemplos).map(([k, n]) => `${n} de ${k}`);
-  const partes = [
-    ej.length && `ejemplos (${ej.join(", ")})`,
-    `${quitado.huecos} huecos «Por completar» de los datos`,
-    `${quitado.bloques} bloques de plantilla solo-local`,
-    ...quitado.omitidas.map((o) => `página omitida: ${o}`),
-    ...[...new Set(quitado.otros)],
-  ].filter(Boolean);
-  console.log("Quitado: " + partes.join("; ") + ".");
-  if (fallos.length) { console.error("¡OJO! Queda rastro de huecos o ejemplos en: " + fallos.join(", ")); process.exitCode = 1; }
-}
+console.log(`Web generada en ${DIR_SALIDA}/: ${escritas.length} páginas.`);
+const rastro = escritas.filter(([, h]) => /Por completar|\{\{|undefined|NaN/.test(h)).map(([n]) => n);
+if (rastro.length) { console.error("¡OJO! Queda algo sin rellenar en: " + rastro.join(", ")); process.exitCode = 1; }
+const sinTexto = gente.filter((p) => !p.cita).map((p) => p.nombre);
+if (sinTexto.length) console.log(`Solo con fotos, a falta de su texto: ${sinTexto.join(", ")}.`);

@@ -1,35 +1,5 @@
-<section class="cab-pagina rayado">
-  <div class="contenedor">
-    <p class="etiqueta">Ven a vernos</p>
-    <h1><em>EVENTOS</em></h1>
-    <div class="filete"></div>
-    <p class="texto">Quién va a cada evento, con qué coche y si estará en la expo.</p>
-  </div>
-</section>
-<!--sec:lista-->
-<section class="seccion">
-  <div class="contenedor">
-    <div class="filtros" role="group" aria-label="Filtrar por coche">
-{{chips}}
-      <label><input type="checkbox" id="solo-proximos"> Solo los próximos</label>
-    </div>
-    <div id="lista-eventos">
+<div class="ancho">
+<h1>Eventos</h1>
 {{eventos}}
-    </div>
-    <div id="sin-eventos" class="sin-eventos" hidden>
-      <img src="img/eventos-proximamente.svg" alt="Un BMW E39 y un Mazda RX-8 de ruta hacia un evento" width="420" height="420" loading="lazy">
-      <p class="etiqueta">Sin eventos con este filtro</p>
-      <p class="texto">Estamos cuadrando el calendario. Mientras tanto, estos dos ya van de camino.</p>
-    </div>
-  </div>
-</section>
-<!--/sec:lista-->
-<!--sec:proximamente-->
-<section class="seccion">
-  <div class="contenedor" style="text-align:center">
-    <img src="img/eventos-proximamente.svg" alt="Un BMW E39 y un Mazda RX-8 de ruta hacia un evento" width="420" height="420" style="width:min(420px,90%);height:auto;display:block;margin:0 auto">
-    <p class="etiqueta">Eventos · Próximamente</p>
-    <p class="texto" style="margin:0 auto">Estamos cuadrando el calendario. Mientras tanto, estos dos ya van de camino.</p>
-  </div>
-</section>
-<!--/sec:proximamente-->
+<p class="grande sin-eventos"{{oculto}}>Ahora mismo no tenemos ninguno cerrado. En cuanto lo haya, lo contamos aquí y en <a href="{{instagram}}" rel="noopener">Instagram</a>.</p>
+</div>

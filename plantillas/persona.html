@@ -1,0 +1,62 @@
+<section class="persona{{clase}}" style="--foco:{{foco}};--foco-movil:{{foco_movil}}">
+<div class="persona-foto">{{foto}}</div>
+<div class="banda"><div class="ancho">
+<h1>{{nombre}}</h1>
+{{coches}}
+</div></div>
+</section>
+
+<!--si:cita-->
+<section class="ancho cita-fila">
+<blockquote><p>«{{cita}}»</p></blockquote>
+<!--si:foto-cita-->
+{{foto_cita}}
+<!--/si:foto-cita-->
+</section>
+<!--/si:cita-->
+
+<!--si:texto-->
+<section class="ancho sobre">
+<p class="grande">{{texto}}</p>
+{{instagram}}
+</section>
+<!--/si:texto-->
+
+<!--si:cuenta-->
+<section class="ancho cuenta">
+<h2>Lo cuenta {{quien}}</h2>
+<div class="columna">
+{{cuenta}}
+</div>
+</section>
+<!--/si:cuenta-->
+
+<!--si:fotos-->
+<section class="fotos{{clase_fotos}}" aria-label="{{titulo_fotos}}">
+{{fotos}}
+</section>
+<!--/si:fotos-->
+
+<!--si:ficha-->
+<section class="ancho">
+{{ficha}}
+</section>
+<!--/si:ficha-->
+
+<!--si:videos-->
+<section class="ancho">
+<h2>En los vídeos</h2>
+<div class="videos">
+{{videos}}
+</div>
+</section>
+<!--/si:videos-->
+
+<!--si:evento-->
+<section class="ancho">
+<h2>Dónde encontrarnos</h2>
+{{evento}}
+</section>
+<!--/si:evento-->
+
+<nav class="ancho otros" aria-label="Los demás"><ul>{{otros}}</ul></nav>

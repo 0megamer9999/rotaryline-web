@@ -5,52 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titulo}}</title>
 <meta name="description" content="{{descripcion}}">
-<meta name="theme-color" content="#070707">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:image" content="{{og_imagen}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cc0000">
 <link rel="icon" type="image/png" href="{{raiz}}img/favicon.png">
-<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="{{raiz}}css/estilos.css?v={{version}}">
 </head>
-<body>
+<body{{cuerpo}}>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="contenedor">
-    <a class="marca" href="{{raiz}}index.html" aria-label="Rotary&amp;Line, ir al inicio">
-      <img src="{{raiz}}img/logo.webp" width="300" height="300" alt="">
-    </a>
-    <!--idiomas-->
-    <button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">&#9776;</button>
-    <nav aria-label="Principal">
-      <ul class="menu" id="menu">
+<header class="barra">
+<div class="ancho">
+<a class="marca" href="{{raiz}}index.html"><img src="{{raiz}}img/emblema.webp" width="48" height="48" alt=""><span>Rotary&amp;Line</span></a>
+<nav aria-label="Principal">
+<ul class="menu" id="menu">
 {{menu}}
-      </ul>
-    </nav>
-  </div>
+</ul>
+</nav>
+<!--idiomas-->
+<button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+</div>
 </header>
 <main id="contenido">
 {{contenido}}
 </main>
-<footer class="pie-sitio">
-  <div class="contenedor">
-    <div class="cols">
-      <div>
-        <h2>Rotary&amp;Line</h2>
-        <p class="nota" style="max-width:36ch">{{lema}}</p>
-      </div>
-      <div>
-        <h2>Secciones</h2>
-        <ul>
+<footer class="pie">
+<div class="ancho">
+<div class="pie-marca"><img src="{{raiz}}img/emblema.webp" width="72" height="72" alt=""><p>Rotary<span class="et">&amp;</span>Line</p></div>
+<ul>
 {{menu_pie}}
-        </ul>
-      </div>
-      <div>
-        <h2>Síguenos</h2>
-        <ul>
+</ul>
+<ul>
 {{redes_pie}}
-        </ul>
-      </div>
-    </div>
-    <p class="fin">Esta web no usa cookies ni rastreo.{{legal_pie}}</p>
-  </div>
+<li><a href="mailto:{{correo}}">{{correo}}</a></li>
+</ul>
+<p class="pie-legal">Esta web no usa cookies ni te sigue. {{legal_pie}}</p>
+</div>
 </footer>
 <script src="{{raiz}}js/sitio.js?v={{version}}" defer></script>
 </body>

@@ -1,85 +1,34 @@
-<section class="hero" id="portada">
-  {{fondo_hero}}
-  <div class="contenedor hero-cuerpo">
-    <p class="etiqueta">Club de coches</p>
-    <h1 data-parallax>ROTARY<em>&amp;</em>LINE</h1>
-    <p class="lema">{{lema}}</p>
-    <div class="fila-botones">
-      <a class="boton primario" href="#quienes-somos">Conoce el club</a>
-      <a class="boton" href="eventos.html">Dónde vernos</a>
-    </div>
-  </div>
+<section class="portada" style="--foco:{{enfoque}};--foco-movil:{{enfoque_movil}}">
+{{portada}}
+<div class="banda"><div class="ancho"><h1>{{titulo}}</h1><p class="grande">{{texto}}</p></div></div>
 </section>
 
-<section class="qs-pista" id="quienes-somos">
-  <div class="qs-fijo">
-    <div class="qs-fotos" style="--filas:{{filas_fotos}}">
-{{portada_coches}}
-    </div>
-    <div class="qs-velo" aria-hidden="true"></div>
-    <div class="contenedor qs-cuerpo">
-      <div class="qs-texto">
-        <p class="etiqueta">El club</p>
-        <h2 class="gigante">QUIÉNES <em>SOMOS</em></h2>
-        <div class="texto">
-{{texto_club}}
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="gente" id="gente" aria-label="La gente">
+<ul>
+{{gente}}
+</ul>
 </section>
 
-<section class="bloque negro{{clase_fondo}}" id="filosofia">
-{{filosofia_fondo}}
-  <div class="contenedor">
-    <p class="etiqueta" data-anim="titulo">Lo que nos mueve</p>
-    <h2 class="gigante" data-anim="titulo" style="--d:.08s">NUESTRA <em>FILOSOFÍA</em></h2>
-    <div class="filosofia-cuerpo{{clase_filosofia}}">
-{{filosofia_video}}
-      <div class="texto">
-{{filosofia}}
-      </div>
-    </div>
-  </div>
+<section class="ancho ahora">
+<div><h2>El último vídeo</h2>
+{{video}}
+<p><a href="redes.html">Todos los vídeos</a></p></div>
+<!--si:evento-->
+<div class="hueco-evento"><h2>Lo próximo</h2>
+{{evento}}</div>
+<!--/si:evento-->
 </section>
 
-<!--sec:personas-->
-<section class="bloque bloque-personas" id="personas">
-  <div class="contenedor">
-    <p class="etiqueta" data-anim="titulo">La gente y sus coches</p>
-    <h2 class="gigante" data-anim="titulo" style="--d:.08s">LAS <em>PERSONAS</em></h2>
-  </div>
-  <div class="pila-personas">
-{{miembros}}
-  </div>
+<section class="ancho partida" id="quienes-somos">
+<div><h2>Quiénes somos</h2>
+{{quienes}}
+<p><a href="como-conducimos.html">Cómo conducimos</a></p></div>
+<div>{{quienes_foto}}</div>
 </section>
-<!--/sec:personas-->
 
-<!--sec:trabajos-->
-<section class="bloque" id="trabajos">
-  <div class="contenedor">
-    <p class="etiqueta" data-anim="titulo">Lo que hacemos</p>
-    <h2 class="gigante" data-anim="titulo" style="--d:.08s">TODOS LOS <em>TRABAJOS</em></h2>
-    <p class="texto">Proyectos del club y trabajos hechos en los coches.</p>
-    <div class="rejilla">
-{{trabajos}}
-    </div>
-  </div>
-</section>
-<!--/sec:trabajos-->
-
-<!--sec:historias-->
-<section class="bloque roja" id="historias">
-  <div class="contenedor">
-    <p class="etiqueta">Lo que nos ha pasado</p>
-    <h2 class="gigante">LAS <em>HISTORIAS</em></h2>
-    <div class="historias">
-{{historias}}
-    </div>
-  </div>
-</section>
-<!--/sec:historias-->
-
-<section class="accesos">
-{{accesos}}
+<section class="ancho programa">
+<h2>Garaje</h2>
+<p class="grande">Es el programa con el que llevamos el mantenimiento de nuestros coches. Lo hicimos para nosotros y es gratis para quien lo quiera.</p>
+<a class="captura" href="garaje.html">{{captura}}</a>
+<p class="acciones"><a class="boton rojo" href="{{tienda}}" rel="noopener">Bajarlo de la Microsoft Store</a> <a href="garaje.html">Qué trae</a> <a href="instalar.html">También en Android</a></p>
 </section>

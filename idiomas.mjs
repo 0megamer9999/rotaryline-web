@@ -77,7 +77,7 @@ export function recorrer(html, cambiar) {
   for (const [i, x] of trozos.entries()) {
     if (i % 2 === 0) { junto += x; continue; }
     const conAtributos = x.startsWith("<!--") || /^<(script|style|svg)/i.test(x) ? x : x.replace(ATRIBUTO, (todo, n, v) => (conLetras(v) ? ` ${n}="${cambiar(v)}"` : todo))
-      .replace(/^(<meta name="description" content=")([^"]*)/, (_, a, v) => a + cambiar(v));
+      .replace(/^(<meta (?:name="description"|property="og:(?:title|description)") content=")([^"]*)/, (_, a, v) => a + cambiar(v));
     if (esEnLinea(x) && !/^<title/i.test(x)) { junto += conAtributos; continue; }
     soltar(); salida += conAtributos;
   }
@@ -85,7 +85,7 @@ export function recorrer(html, cambiar) {
   return salida;
 }
 
-const GLOBO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.3 7h15.4M4.3 17h15.4"/></svg>';
+export const GLOBO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.3 7h15.4M4.3 17h15.4"/></svg>';
 /** Dirección de una página en un idioma, vista desde otra página. */
 const direccion = (desde, idioma, ruta, deQue) => "../".repeat(ruta.split("/").length - 1 + (desde === "es" ? 0 : 1)) + (idioma === "es" ? "" : `${idioma}/`) + (deQue ?? ruta);
 /** El planetita de la cabecera, con la misma página en cada idioma. Un `details`: funciona sin JavaScript y no guarda nada. */

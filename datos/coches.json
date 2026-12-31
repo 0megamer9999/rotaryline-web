@@ -4,11 +4,8 @@
     "dueno": "pepe",
     "marca": "BMW",
     "modelo": "E39",
-    "apodo": "",
-    "silueta": "berlina",
-    "motor_tipo": "En línea",
-    "resumen": "Un coche para el día a día, para cruzar Europa y para gozarlo en circuito. Con 330.000 km y todo homologado.",
-    "descripcion": [
+    "cilindros": 6,
+    "texto": [
       "Mi primer coche fue un Nissan Almera 1.6, sencillote y gracioso, y el primer coche potente que probé, porque antes conducía un Hyundai de mi padre. Cuando se estropeó, repararlo costaba más del doble que cambiarlo, y yo ya sabía lo que quería.",
       "Quería un coche potente, asentado y cómodo para viajar, porque viajaba mucho. Hasta el control de crucero lo tenía clarísimo. Pero me gustaban los coches viejos, los que dan sensaciones: había probado muchos en el curro y uno demasiado nuevo, con dirección electrónica, no me gustaba. La estética de BMW me encantaba, y la del E39 me parece la línea más bonita de todas: empieza en el faro delantero y acaba en el trasero. Lo probé y me enamoró. Encontré una unidad lo bastante barata como para permitírmela, aunque luego el juego me salió muy caro, y desde entonces estoy con él, mejorándolo.",
       "La filosofía es un coche apto para el día a día, que sabes que no se va a romper y aguanta trote, con el que te puedes hacer toda Europa y que, con la misma comodidad, puedes meter en un circuito y gozártelo. No tiene las prestaciones de un coche de circuito, porque pesa bastante, pero esa es la idea: que sea un placer cogerlo todos los días y que sirva tanto para viajar como para disfrutar.",
@@ -66,7 +63,7 @@
         ]
       }
     ],
-    "galeria": [
+    "fotos": [
       {
         "archivo": "img/fotos/pepe-e39.webp",
         "alt": "Pepe con su BMW E39"
@@ -107,23 +104,17 @@
         "archivo": "img/fotos/galeria/bmw-e39/09.webp",
         "alt": "El E39 al atardecer"
       }
-    ],
-    "foto": "img/fotos/galeria/bmw-e39/04.webp",
-    "foto_enfoque": "62% 60%"
+    ]
   },
   {
     "id": "mazda-rx8",
     "dueno": "mario",
     "marca": "Mazda",
     "modelo": "RX-8",
-    "apodo": "",
-    "silueta": "coupe",
-    "motor_tipo": "Rotativo",
-    "resumen": "El rotativo del club: un RX-8 de 2006, negro brillo, con 149.200 km y una lista de mejoras que no es corta.",
-    "descripcion": [
+    "cilindros": "2r",
+    "texto": [
       "Llegó porque tenía una espinita clavada: tener un rotativo. Y el RX-8 me encantaba desde pequeño.",
-      "La anécdota llegó el mismo día de la compra: casi me quedo tirado sin gasolina de camino a la playa, donde íbamos a comer.",
-      "Su historia se cuenta también en el canal: cómo es vivir con un motor rotativo, sus puntos débiles y cómo cuidarlo."
+      "La anécdota llegó el mismo día de la compra: casi me quedo tirado sin gasolina de camino a la playa, donde íbamos a comer."
     ],
     "ficha": [
       {
@@ -187,7 +178,7 @@
         ]
       }
     ],
-    "galeria": [
+    "fotos": [
       {
         "archivo": "img/fotos/mario-rx8.webp",
         "alt": "Mario con su Mazda RX-8"
@@ -228,20 +219,15 @@
         "archivo": "img/fotos/galeria/mazda-rx8/09.webp",
         "alt": "El morro del RX-8"
       }
-    ],
-    "foto": "img/fotos/galeria/mazda-rx8/06.webp",
-    "foto_enfoque": "60% 55%"
+    ]
   },
   {
     "id": "opel-astra-tt",
     "dueno": "anna",
     "marca": "Opel",
     "modelo": "Astra H TwinTop",
-    "apodo": "",
-    "silueta": "descapotable",
-    "motor_tipo": "En línea",
-    "resumen": "Un descapotable para el día a día, que sorprendió por lo bien que va. Lo mejor: los días de sol, descapotado.",
-    "descripcion": [
+    "cilindros": 4,
+    "texto": [
       "Necesitábamos otro coche y encontramos este Astra. Vimos que era una buena opción. Buscábamos algo asequible, que encajase con nuestra economía en aquel momento. Para mí era importante que me gustase estéticamente y que estuviese en buenas condiciones. No buscábamos nada extraordinario, simplemente un coche que funcionase bien. Después nos sorprendió lo bien que iba, sobre todo por el turbo.",
       "Llevo aproximadamente un año con él y lo uso sobre todo para ir a trabajar y para el día a día. Lo que más disfruto es cuando hace buen tiempo y voy con Pepe descapotada, disfrutando del ambiente, del aire libre y de poder mirar al cielo."
     ],
@@ -283,7 +269,7 @@
         ]
       }
     ],
-    "galeria": [
+    "fotos": [
       {
         "archivo": "img/fotos/galeria/opel-astra-tt/01.webp",
         "alt": "El Astra TwinTop junto al mar, al atardecer"
@@ -300,20 +286,15 @@
         "archivo": "img/fotos/galeria/opel-astra-tt/04.webp",
         "alt": "El Astra TwinTop con el E39 detrás, al anochecer"
       }
-    ],
-    "foto": "img/fotos/galeria/opel-astra-tt/01.webp",
-    "foto_enfoque": "30% 60%"
+    ]
   },
   {
     "id": "hyundai-i20n-dani",
     "dueno": "dani",
     "marca": "Hyundai",
-    "modelo": "i20 azul",
-    "apodo": "",
-    "silueta": "compacto",
-    "motor_tipo": "En línea",
-    "resumen": "Llegó nuevo a casa como coche de diario de la familia. Hoy busca una estética impecable, limpia y deportiva, con buen gusto y sin recargar.",
-    "descripcion": [
+    "modelo": "i20",
+    "cilindros": 3,
+    "texto": [
       "Llegó a mis manos salido directamente del concesionario, cuando mis padres lo compraron nuevo para el uso diario de la familia por Madrid. Elegimos este modelo porque era, sin duda, la opción que mejor equilibraba todo lo que buscábamos: un precio razonable, consumos ajustados y la versatilidad perfecta para movernos por la ciudad sin complicaciones.",
       "La filosofía del proyecto es mantener una estética impecable, limpia y bien cuidada, buscando un toque llamativo y deportivo pero siempre con buen gusto, elegante y huyendo de lo recargado. Cada detalle que le voy haciendo suma para resaltar sus líneas sin perder la coherencia.",
       "Guardo con mucho cariño la escapada que hicimos todos juntos este año para ir a la expo de coches: fue una experiencia de diez rodar en grupo y disfrutar del ambiente del motor en comunidad."
@@ -356,77 +337,36 @@
         ]
       }
     ],
-    "galeria": [
+    "fotos": [
       {
         "archivo": "img/fotos/dani-i20n.webp",
         "alt": "Dani con su Hyundai i20 azul"
       }
-    ],
-    "foto": "img/fotos/dani-i20n.webp",
-    "foto_enfoque": "35% 60%"
+    ]
   },
   {
     "id": "hyundai-i20n-obed",
     "dueno": "obed",
     "marca": "Hyundai",
-    "modelo": "i20 rojo",
-    "apodo": "",
-    "silueta": "compacto",
-    "motor_tipo": "En línea",
-    "resumen": "[Por completar: una frase sobre el coche]",
-    "descripcion": [
-      "[Por completar: historia del coche y lo que se le ha hecho.]"
-    ],
-    "ficha": [
-      {
-        "campo": "Motor",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Año",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Modificaciones",
-        "valor": "[Por completar]"
-      }
-    ],
-    "galeria": [
+    "modelo": "i20",
+    "texto": [],
+    "ficha": [],
+    "fotos": [
       {
         "archivo": "img/fotos/obed-i20n.webp",
         "alt": "El Hyundai i20 rojo de Obed"
       }
-    ],
-    "foto": "img/fotos/obed-i20n.webp",
-    "foto_enfoque": "30% 55%"
+    ]
   },
   {
     "id": "honda-civic",
     "dueno": "obed",
     "marca": "Honda",
     "modelo": "Civic",
-    "apodo": "",
-    "silueta": "compacto",
-    "motor_tipo": "En línea",
-    "resumen": "[Por completar: una frase sobre el coche]",
-    "descripcion": [
-      "[Por completar: historia del coche y lo que se le ha hecho.]"
-    ],
-    "ficha": [
-      {
-        "campo": "Motor",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Año",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Modificaciones",
-        "valor": "[Por completar]"
-      }
-    ],
-    "galeria": [
+    "cilindros": 4,
+    "texto": [],
+    "ficha": [],
+    "fotos": [
       {
         "archivo": "img/fotos/galeria/honda-civic/01.webp",
         "alt": "El Honda Civic de Obed en el lavado, lleno de espuma"
@@ -435,20 +375,15 @@
         "archivo": "img/fotos/galeria/honda-civic/02.webp",
         "alt": "La zaga del Civic con la espuma de colores"
       }
-    ],
-    "foto": "img/fotos/galeria/honda-civic/01.webp",
-    "foto_enfoque": "25% 60%"
+    ]
   },
   {
     "id": "ford-fiesta-st-line",
     "dueno": "barbas",
     "marca": "Ford",
     "modelo": "Fiesta ST-Line",
-    "apodo": "",
-    "silueta": "compacto",
-    "motor_tipo": "En línea",
-    "resumen": "Su primer coche: empezó siendo el de ir a clase y hoy es el de las rutas con el club, los viajes y los eventos. De serie, y así quiere mantenerlo.",
-    "descripcion": [
+    "cilindros": 3,
+    "texto": [
       "Me lo compraron mis padres cuando empecé la universidad, principalmente para poder ir y volver de clase. Lo que empezó siendo simplemente un medio de transporte, con el tiempo se ha convertido en algo mucho más especial para mí.",
       "Con él he viajado por diferentes lugares de España, he hecho rutas con mis amigos del club y he asistido a algunos eventos de coches. Me quedo con esas rutas, los viajes con mi pareja y las escapadas con mis amigos.",
       "De momento no le he hecho ninguna modificación y tampoco tengo intención de transformarlo demasiado. Me gusta mantenerlo bastante de serie, aunque no descarto algún cambio estético para darle un toque más personal y, quizá, que el motor suene un poco más, porque ahora apenas se escucha.",
@@ -489,42 +424,22 @@
         ]
       }
     ],
-    "galeria": [
+    "fotos": [
       {
         "archivo": "img/fotos/barbas-fiesta.webp",
         "alt": "El Ford Fiesta ST-Line del Barbas en la montaña"
       }
-    ],
-    "foto": "img/fotos/barbas-fiesta.webp",
-    "foto_enfoque": "28% 65%"
+    ]
   },
   {
     "id": "honda-s2000",
     "dueno": "javi",
     "marca": "Honda",
     "modelo": "S2000",
-    "apodo": "",
-    "silueta": "descapotable",
-    "motor_tipo": "En línea",
-    "resumen": "[Por completar: una frase sobre el coche]",
-    "descripcion": [
-      "[Por completar: historia del coche y lo que se le ha hecho.]"
-    ],
-    "ficha": [
-      {
-        "campo": "Motor",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Año",
-        "valor": "[Por completar]"
-      },
-      {
-        "campo": "Modificaciones",
-        "valor": "[Por completar]"
-      }
-    ],
-    "galeria": [
+    "cilindros": 4,
+    "texto": [],
+    "ficha": [],
+    "fotos": [
       {
         "archivo": "img/fotos/javi-s2000.webp",
         "alt": "El Honda S2000 de Javi en un evento"
@@ -537,8 +452,6 @@
         "archivo": "img/fotos/galeria/honda-s2000/02.webp",
         "alt": "El S2000 de frente, de noche"
       }
-    ],
-    "foto": "img/fotos/javi-s2000.webp",
-    "foto_enfoque": "78% 60%"
+    ]
   }
 ]

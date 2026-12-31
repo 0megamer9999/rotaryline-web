@@ -1,16 +1,43 @@
 {
   "nombre": "Rotary&Line",
   "dominio": "rotaryline.es",
-  "lema": "Rotativo y motor en línea. Un club, dos formas de entender el motor.",
-  "descripcion": "Rotary&Line es un club de aficionados al motor. El nombre junta dos mecánicas: el rotativo (el Mazda RX-8 de Mario) y el motor en línea (el BMW E39 de Pepe).",
-  "quienes_somos": [
-    "Rotary&Line nace de dos amigos, Pepe y Mario, incluso antes de que llegara el RX-8: Mario todavía tenía un Toledo y quería comprarse un RX-8. Y se lo compró.",
-    "Los dos veníamos de otros clubes, pero nos faltaba algo. O eran muy pasotas o muy estrictos, y ninguno seguía de verdad nuestra forma de entender los coches. Así que decidimos montar nuestro propio club, para quienes compartieran esa filosofía.",
-    "Empezó siendo algo pequeño y crece despacio, y no nos preocupa. Como buen club, lo que buscamos es que quien esté con nosotros comparta de verdad nuestra filosofía. Tiene que ser gente cercana: no puede entrar cualquiera.",
-    "Hoy el club ya está asentado y es cerrado. Lo formamos gente que se conoce y se tiene mucha confianza, y es muy raro que alguien entre. Pero sí queremos compartir con todo el mundo lo que el club significa para nosotros.",
-    "Somos un grupo de amigos con una misma filosofía y pasión por los coches, que disfruta de ir a eventos juntos y de este mundillo de corazón. Ahora que tenemos una base, tenemos muchos proyectos en mente, con los coches y como club, y queremos enseñarlos. De ahí nuestras redes sociales y nuestras aplicaciones."
-  ],
   "correo": "contacto@rotaryline.es",
+  "descripcion": "Somos siete amigos con ocho coches: uno rotativo y los demás, en línea. Aquí están la gente, los vídeos, los eventos y Garaje, el programa gratuito con el que llevamos el mantenimiento.",
+  "portada": {
+    "foto": "img/fotos/galeria/opel-astra-tt/04.webp",
+    "enfoque": "50% 44%",
+    "enfoque_movil": "62% 50%",
+    "alt": "El Opel Astra de Anna y el BMW E39 de Pepe junto al mar, al anochecer",
+    "titulo": "Siete amigos y ocho coches",
+    "texto": "Uno es rotativo y los demás, en línea. De ahí el nombre."
+  },
+  "quienes_somos": [
+    "Rotary&Line lo empezamos Pepe y Mario. Mario todavía tenía un Toledo y quería un RX-8. Se lo compró.",
+    "Veníamos de otros clubes: unos demasiado pasotas, otros demasiado estrictos. Así que montamos el nuestro.",
+    "Hoy somos siete, con ocho coches. Es un grupo de amigos y casi nunca entra nadie nuevo. Lo que hacemos sí lo enseñamos: en los vídeos, en los eventos y en el programa con el que llevamos los coches."
+  ],
+  "quienes_foto": {
+    "archivo": "img/fotos/galeria/bmw-e39/05.webp",
+    "alt": "El E39 de Pepe en el paddock de un circuito, con el tapamatrículas del club"
+  },
+  "conducimos": [
+    {
+      "titulo": "En la carretera",
+      "parrafos": [
+        "Nos gusta correr y disfrutar de la carretera: la montaña, los tramos y, cuando toca, coger cierta velocidad. Pero no verás a nadie del club poniendo en peligro a otros usuarios de la vía.",
+        "No vamos a ir a 200 por una autopista con tráfico, ni a 150 cruzando un pueblo por el que hay que ir a 50."
+      ]
+    },
+    {
+      "titulo": "Con los coches",
+      "parrafos": [
+        "Un respeto profundo por el proyecto personal de cada uno. Si un miembro nos dice que su proyecto es un 50 cc, adelante.",
+        "No buscamos el coche más potente del planeta ni el de mejor gama. Si tuviéramos un M8, le pondríamos unas roscadas, y si tuviéramos un Skyline, le haríamos una repro.",
+        "El i20 de Dani es casi todo estética, con algo práctico como los muelles de la suspensión. El RX-8 de Mario, en cambio, a simple vista cuesta distinguirlo de uno de serie. Y el Fiesta del Barbas está completamente de serie, y así quiere mantenerlo."
+      ]
+    }
+  ],
+  "conducimos_video": "video/filosofia.mp4",
   "redes": {
     "instagram": {
       "texto": "@rotaryinline",
@@ -33,56 +60,31 @@
   },
   "menu": [
     {
-      "texto": "El club",
+      "texto": "La gente",
       "pagina": "index",
-      "desplegable": "club"
+      "ancla": "gente",
+      "desplegable": "gente"
     },
     {
-      "texto": "Redes sociales",
-      "pagina": "redes",
-      "desplegable": "redes"
+      "texto": "Vídeos",
+      "pagina": "redes"
     },
     {
       "texto": "Eventos",
       "pagina": "eventos"
     },
     {
-      "texto": "Aplicación Garaje",
+      "texto": "Garaje",
       "pagina": "garaje",
       "desplegable": "garaje"
     },
     {
-      "texto": "Programa Taller",
+      "texto": "Para talleres",
       "pagina": "taller"
-    },
-    {
-      "texto": "Tienda",
-      "pagina": "tienda",
-      "activo": false
     },
     {
       "texto": "Contacto",
       "pagina": "contacto"
     }
-  ],
-  "filosofia": [
-    {
-      "titulo": "En la carretera",
-      "parrafos": [
-        "Nos gusta correr y disfrutar de la carretera: la montaña, los tramos y, cuando toca, coger cierta velocidad. Pero no verás a nadie del club poniendo en peligro a otros usuarios de la vía.",
-        "No vamos a ir a 200 por una autopista con tráfico, ni a 150 cruzando un pueblo por el que hay que ir a 50. Quien quiera formar parte del club, además de cumplir muchos otros requisitos, tiene que respetar esto."
-      ]
-    },
-    {
-      "titulo": "En el club",
-      "parrafos": [
-        "Un respeto profundo por el proyecto personal de cada uno. Si un miembro nos dice que su proyecto es un 50 cc, adelante. Lo que nos une es la pasión por el coche: tener el tuyo, personalizarlo y dejarlo como a ti te gusta.",
-        "No buscamos el coche más potente del planeta ni el de mejor gama. No aspiramos a tener un BMW M8 o un Nissan Skyline R32 por sí mismos: si tuviéramos un M8, le pondríamos unas roscadas, y si tuviéramos un Skyline, le haríamos una repro. Aceptamos cualquier coche, siempre que haya pasión por el motor y ganas de hacer tuyo un vehículo que podría tener cualquiera.",
-        "Por eso cada coche del club tiene su propia filosofía. El i20 de Dani es casi todo estética, con algo práctico como los muelles de la suspensión. El RX-8 de Mario, en cambio, a simple vista cuesta distinguirlo de uno de serie. Y el Fiesta del Barbas, su primer coche, está completamente de serie: un coche de diario sensato que también se disfruta en curvas, y así quiere mantenerlo.",
-        "Ninguno nos compramos un coche para dejarlo tal cual. Queremos darle alma a ese vehículo que un día compramos de serie."
-      ]
-    }
-  ],
-  "filosofia_video": "",
-  "filosofia_fondo": "video/filosofia.mp4"
+  ]
 }
