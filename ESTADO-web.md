@@ -47,7 +47,7 @@
 - **13 nov (subido):** vídeo de fondo en Filosofía (`estatico/video/filosofia.mp4`, clip de dron del 2:59 al 4:42, 960 px, 4,4 MB, oscurecido; se reproduce solo a la vista; `filosofia_fondo` en `datos/club.json`). En Eventos: coche «preparándose» a la derecha de los eventos futuros, animación de «cuadrando el calendario» cuando el filtro no tiene eventos, y el trazado del circuito de Navarra en la Volrace Ice (de OpenStreetMap, con su crédito; campo `trazado` del evento). Logos de eventos: solo con permiso del organizador.
 
 ## Idiomas (publicados el 31 dic 2026)
-- Publicados el 31 dic con orden de Pepe (`main` c77c52f). Pendiente: rehacer las capturas de los tutoriales con la 0.13 del Garaje.
+- Publicados el 31 dic con orden de Pepe (`main` c77c52f). Las 46 capturas de los tutoriales están rehechas con la 0.13 (31 dic), en local: **se publican cuando salga la 0.13, no antes**. Se hacen con la vista previa de `C:\Users\pepes\Garaje-013\app` en el puerto 1460.
 - 200 páginas en diez idiomas (es, can, ca, val, mll, gl, eu, pt, pl, en), con el globo en la cabecera de todas. `idiomas.mjs` saca cada copia de la página española y de `idiomas/<idioma>.json`; val y mll parten del catalán, y can del español.
 - Al cambiar un texto en español hay que traducirlo: `node construir.mjs --publicar --faltan` escribe `idiomas/faltan-<idioma>.json`, y `node idiomas/comprobar.mjs <idioma>` revisa lo traducido.
 - Comprobado: 0 textos sin traducir, 0 enlaces rotos y nada cortado en cinco anchos.

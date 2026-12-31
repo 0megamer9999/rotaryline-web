@@ -47,7 +47,7 @@
       "pasos": [
         { "texto": "En «Mi garaje» ves cada vehículo con lo próximo que le toca y, debajo, la lista de <b>Próximos trabajos</b>.", "captura": "t4-1-mi-garaje", "alt": "Mi garaje con la lista de próximos trabajos" },
         { "texto": "Para ver todos los avisos, pulsa <b>Avisos</b> en el menú de la izquierda.", "captura": "t4-2-pulsa-recordatorios", "alt": "Pulsar «Avisos» en el menú" },
-        { "texto": "Los avisos van por colores: <b>rojo</b>, ya toca o casi; <b>amarillo</b>, se acerca; <b>verde</b>, aún hay margen.", "captura": "t4-3-recordatorios", "alt": "Avisos agrupados por colores" },
+        { "texto": "Los avisos van por grupos: <b>Toca ya</b>, en naranja, ya toca o casi; <b>Pronto</b>, en amarillo, se acerca; <b>Con margen</b>, en verde, aún queda.", "captura": "t4-3-recordatorios", "alt": "Avisos agrupados por colores" },
         { "texto": "Si un aviso dice <b>«Sin primera anotación»</b>, el programa no sabe cuándo se hizo por última vez y no puede calcular el siguiente. Anótalo en el historial del vehículo, como se explica en el tutorial <a href=\"#anotar-trabajo\">Anotar un trabajo hecho</a>." }
       ]
     },
@@ -70,7 +70,7 @@
       "resumen": "La ITV, el seguro y los demás papeles.",
       "pasos": [
         { "texto": "Entra en tu coche y pulsa <b>Documentos</b> en el menú de la izquierda.", "captura": "t6-1-documentos", "alt": "Pulsar «Documentos» en el menú" },
-        { "texto": "Pulsa <b>Añadir documento</b>.", "captura": "t6-2-anadir", "alt": "Pulsar «Añadir documento»" },
+        { "texto": "Pulsa <b>Añadir</b>. Cuando ya tengas algún papel guardado, el botón se llama <b>Añadir documento</b>.", "captura": "t6-2-anadir", "alt": "Pulsar «Añadir documento»" },
         { "texto": "Elige qué papel es (seguro, ITV, permiso de circulación, ficha técnica, factura u otro), ponle un nombre y, si caduca, la fecha de caducidad.", "captura": "t6-3-tipo-fecha", "alt": "Tipo de documento y fecha de caducidad" },
         { "texto": "Si tienes una foto o un PDF del papel, pulsa <b>Adjuntar foto o PDF</b> y elígelo. Después pulsa <b>Guardar</b>.", "captura": "t6-4-guardar", "alt": "Adjuntar el archivo y guardar" },
         { "texto": "Ya está guardado. Lo que caduca, como el seguro o la ITV, aparece en Avisos: el programa te avisa antes de que venza.", "captura": "t6-5-resultado", "alt": "Documento guardado en la lista" }

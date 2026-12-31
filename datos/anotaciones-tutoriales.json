@@ -6,10 +6,10 @@
     "flechas": [
       {
         "caja": [
-          1702,
-          1115,
+          1746,
+          1169,
           1942,
-          1195
+          1249
         ],
         "texto": "Pulsa «Entendido»"
       }
@@ -23,9 +23,9 @@
       {
         "caja": [
           1196,
-          864,
+          718,
           1524,
-          1345
+          1205
         ],
         "texto": "Pulsa «Añadir perfil»"
       }
@@ -39,18 +39,18 @@
       {
         "caja": [
           1154,
-          585,
+          538,
           1922,
-          669
+          622
         ],
         "texto": "Escribe tu nombre"
       },
       {
         "caja": [
-          1640,
-          1175,
+          1710,
+          1138,
           1922,
-          1255
+          1218
         ],
         "texto": "Pulsa «Crear perfil»"
       }
@@ -64,9 +64,9 @@
       {
         "caja": [
           998,
-          780,
+          650,
           1326,
-          1261
+          1137
         ],
         "texto": "Pulsa tu perfil"
       }
@@ -80,11 +80,11 @@
       {
         "caja": [
           512,
-          251,
+          196,
           1205,
-          651
+          668
         ],
-        "texto": "Pulsa «Añadir vehículo»"
+        "texto": "Pulsa «Añadir coche o moto»"
       }
     ]
   },
@@ -96,18 +96,18 @@
       {
         "caja": [
           512,
-          459,
+          344,
           1196,
-          980
+          854
         ],
         "texto": "Coche"
       },
       {
         "caja": [
           1236,
-          459,
+          344,
           1920,
-          980
+          854
         ],
         "texto": "o moto"
       }
@@ -120,10 +120,10 @@
     "flechas": [
       {
         "caja": [
-          1447,
-          1050,
-          1890,
-          1229
+          1451,
+          1088,
+          1896,
+          1260
         ],
         "texto": "Elige la marca"
       }
@@ -136,10 +136,10 @@
     "flechas": [
       {
         "caja": [
-          512,
-          459,
-          965,
-          638
+          989,
+          344,
+          1443,
+          516
         ],
         "texto": "Elige el modelo"
       }
@@ -153,9 +153,9 @@
       {
         "caja": [
           989,
-          459,
+          576,
           1443,
-          677
+          784
         ],
         "texto": "Elige la generación"
       }
@@ -168,10 +168,10 @@
     "flechas": [
       {
         "caja": [
-          1447,
-          636,
-          1890,
-          839
+          1451,
+          623,
+          1896,
+          823
         ],
         "texto": "Elige tu motor",
         "lado": "der"
@@ -185,10 +185,10 @@
     "flechas": [
       {
         "caja": [
-          2206,
-          1472,
+          2311,
+          1488,
           2656,
-          1552
+          1568
         ],
         "texto": "Pulsa «Siguiente»"
       }
@@ -212,9 +212,9 @@
       {
         "caja": [
           591,
-          503,
+          513,
           890,
-          570
+          580
         ],
         "texto": "Los km que marca ahora"
       }
@@ -227,10 +227,10 @@
     "flechas": [
       {
         "caja": [
-          2305,
-          1472,
+          2395,
+          1488,
           2656,
-          1552
+          1568
         ],
         "texto": "Pulsa «Añadir al garaje»"
       }
@@ -243,10 +243,10 @@
     "flechas": [
       {
         "caja": [
-          860,
+          852,
           215,
-          1680,
-          312
+          1236,
+          287
         ],
         "texto": "Esta es la ficha de tu coche",
         "lado": "der"
@@ -260,12 +260,12 @@
     "flechas": [
       {
         "caja": [
-          2390,
+          2352,
           19,
-          2656,
+          2503,
           91
         ],
-        "texto": "Pulsa «Editar datos»"
+        "texto": "Pulsa «Editar»"
       }
     ]
   },
@@ -285,10 +285,10 @@
       },
       {
         "caja": [
-          619,
-          486,
+          648,
+          491,
           787,
-          550
+          555
         ],
         "texto": "Pulsa «Guardar»"
       }
@@ -301,10 +301,10 @@
     "flechas": [
       {
         "caja": [
-          1047,
-          496,
-          1557,
-          718
+          1276,
+          160,
+          1756,
+          450
         ],
         "texto": "Ya salen los km nuevos"
       }
@@ -318,12 +318,12 @@
       {
         "caja": [
           512,
-          829,
-          2626,
-          868
+          932,
+          2632,
+          980
         ],
         "texto": "Aquí ves lo que toca primero",
-        "lado": "der"
+        "lado": "arriba"
       }
     ]
   },
@@ -335,11 +335,11 @@
       {
         "caja": [
           24,
-          343,
+          324,
           422,
-          426
+          406
         ],
-        "texto": "Pulsa «Recordatorios»",
+        "texto": "Pulsa «Avisos»",
         "lado": "der"
       }
     ]
@@ -352,22 +352,22 @@
       {
         "caja": [
           512,
-          437,
-          1201,
-          916
+          274,
+          2632,
+          322
         ],
-        "texto": "Rojo: ya toca, o casi",
-        "lado": "der"
+        "texto": "Naranja: ya toca, o casi",
+        "lado": "arriba"
       },
       {
         "caja": [
           512,
-          1035,
-          1201,
-          1478
+          1130,
+          2632,
+          1178
         ],
-        "texto": "Amarillo: se acerca",
-        "lado": "der"
+        "texto": "Verde: aún hay margen",
+        "lado": "abajo"
       }
     ]
   },
@@ -379,11 +379,11 @@
       {
         "caja": [
           66,
-          464,
+          448,
           422,
-          526
+          512
         ],
-        "texto": "Pulsa «Registro»",
+        "texto": "Pulsa «Historial»",
         "lado": "der"
       }
     ]
@@ -395,20 +395,20 @@
     "flechas": [
       {
         "caja": [
-          323,
-          251,
-          565,
-          318
+          487,
+          153,
+          779,
+          220
         ],
         "texto": "La fecha",
         "lado": "arriba"
       },
       {
         "caja": [
-          585,
-          251,
-          827,
-          318
+          799,
+          153,
+          1091,
+          220
         ],
         "texto": "Los km",
         "lado": "arriba"
@@ -422,9 +422,9 @@
     "flechas": [
       {
         "caja": [
-          374,
+          487,
           326,
-          569,
+          645,
           377
         ],
         "texto": "Marca lo que hiciste",
@@ -432,9 +432,9 @@
       },
       {
         "caja": [
-          579,
+          654,
           326,
-          776,
+          806,
           377
         ],
         "texto": "Puedes marcar varios",
@@ -449,20 +449,20 @@
     "flechas": [
       {
         "caja": [
-          449,
-          217,
-          691,
-          284
+          487,
+          373,
+          779,
+          440
         ],
         "texto": "Lo que costó",
         "lado": "arriba"
       },
       {
         "caja": [
-          449,
-          440,
-          654,
-          504
+          487,
+          599,
+          630,
+          662
         ],
         "texto": "Aquí va la factura",
         "lado": "abajo"
@@ -476,12 +476,12 @@
     "flechas": [
       {
         "caja": [
-          436,
-          440,
-          714,
-          504
+          649,
+          599,
+          1091,
+          662
         ],
-        "texto": "Pulsa «Guardar entrada»",
+        "texto": "Pulsa «Guardar trabajo»",
         "lado": "arriba"
       }
     ]
@@ -493,10 +493,10 @@
     "flechas": [
       {
         "caja": [
-          207,
-          221,
-          1086,
-          375
+          142,
+          149,
+          1110,
+          253
         ],
         "texto": "Ya está en tu historial",
         "lado": "arriba"
@@ -511,9 +511,9 @@
       {
         "caja": [
           66,
-          530,
+          584,
           422,
-          593
+          648
         ],
         "texto": "Pulsa «Documentos»",
         "lado": "der"
@@ -527,12 +527,12 @@
     "flechas": [
       {
         "caja": [
-          2266,
-          223,
-          2656,
-          303
+          712,
+          264,
+          814,
+          328
         ],
-        "texto": "Pulsa «Añadir documento»",
+        "texto": "Pulsa «Añadir»",
         "lado": "abajo"
       }
     ]
@@ -544,20 +544,20 @@
     "flechas": [
       {
         "caja": [
-          151,
-          300,
-          566,
-          364
+          355,
+          254,
+          795,
+          321
         ],
         "texto": "Qué papel es",
-        "lado": "abajo"
+        "lado": "arriba"
       },
       {
         "caja": [
-          584,
-          300,
-          999,
-          364
+          355,
+          381,
+          795,
+          448
         ],
         "texto": "Cuándo caduca",
         "lado": "abajo"
@@ -573,7 +573,7 @@
         "caja": [
           151,
           302,
-          476,
+          377,
           362
         ],
         "texto": "Aquí va la foto o el PDF",
@@ -581,7 +581,7 @@
       },
       {
         "caja": [
-          841,
+          869,
           302,
           999,
           362
@@ -598,10 +598,10 @@
     "flechas": [
       {
         "caja": [
-          298,
-          217,
-          852,
-          486
+          144,
+          190,
+          1109,
+          216
         ],
         "texto": "El seguro ya está guardado",
         "lado": "abajo"
@@ -615,12 +615,12 @@
     "flechas": [
       {
         "caja": [
-          1227,
-          251,
-          1911,
-          765
+          1229,
+          360,
+          1915,
+          868
         ],
-        "texto": "Pulsa «Añadir vehículo»",
+        "texto": "Pulsa «Añadir coche o moto»",
         "lado": "abajo"
       }
     ]
@@ -632,12 +632,12 @@
     "flechas": [
       {
         "caja": [
-          979,
-          1253,
-          1423,
-          1432
+          981,
+          1284,
+          1427,
+          1456
         ],
-        "texto": "Pulsa «+ Otra marca»",
+        "texto": "Pulsa «Otra marca»",
         "lado": "abajo"
       }
     ]
@@ -650,19 +650,19 @@
       {
         "caja": [
           570,
-          688,
+          587,
           1862,
-          772
+          671
         ],
         "texto": "Escribe la marca",
         "lado": "arriba"
       },
       {
         "caja": [
-          2250,
-          1472,
+          2334,
+          1488,
           2656,
-          1552
+          1568
         ],
         "texto": "Pulsa «Siguiente»",
         "lado": "arriba"
@@ -677,19 +677,19 @@
       {
         "caja": [
           570,
-          688,
+          587,
           1862,
-          772
+          671
         ],
         "texto": "Escribe el modelo",
         "lado": "arriba"
       },
       {
         "caja": [
-          2184,
-          1472,
+          2290,
+          1488,
           2656,
-          1552
+          1568
         ],
         "texto": "Pulsa «Siguiente»",
         "lado": "arriba"
@@ -704,9 +704,9 @@
       {
         "caja": [
           570,
-          725,
+          625,
           1196,
-          809
+          709
         ],
         "texto": "Versión del modelo",
         "lado": "arriba"
@@ -714,9 +714,9 @@
       {
         "caja": [
           1236,
-          725,
+          625,
           1862,
-          809
+          709
         ],
         "texto": "Años de fabricación",
         "lado": "abajo"
@@ -731,9 +731,9 @@
       {
         "caja": [
           570,
-          725,
+          625,
           1196,
-          809
+          709
         ],
         "texto": "Nombre del motor",
         "lado": "arriba"
@@ -741,9 +741,9 @@
       {
         "caja": [
           1236,
-          725,
+          625,
           1862,
-          809
+          709
         ],
         "texto": "Combustible",
         "lado": "abajo"
@@ -758,19 +758,19 @@
       {
         "caja": [
           1074,
-          765,
-          1832,
-          849
+          661,
+          1838,
+          745
         ],
         "texto": "Ponle un nombre",
         "lado": "abajo"
       },
       {
         "caja": [
-          2305,
-          1472,
+          2395,
+          1488,
           2656,
-          1552
+          1568
         ],
         "texto": "Pulsa «Añadir al garaje»",
         "lado": "izq"
@@ -784,10 +784,10 @@
     "flechas": [
       {
         "caja": [
-          1227,
-          251,
-          1911,
-          765
+          1519,
+          445,
+          1881,
+          501
         ],
         "texto": "Ya está en tu garaje",
         "lado": "abajo"
@@ -802,9 +802,9 @@
       {
         "caja": [
           24,
-          506,
+          486,
           422,
-          589
+          566
         ],
         "texto": "Pulsa «Ajustes»",
         "lado": "der"
@@ -818,9 +818,9 @@
     "flechas": [
       {
         "caja": [
-          362,
+          476,
           319,
-          788,
+          674,
           383
         ],
         "texto": "Para hacer la copia",
@@ -835,9 +835,9 @@
     "flechas": [
       {
         "caja": [
-          331,
+          470,
           319,
-          819,
+          680,
           383
         ],
         "texto": "Para recuperarla",
@@ -852,9 +852,9 @@
     "flechas": [
       {
         "caja": [
-          439,
+          470,
           319,
-          711,
+          680,
           383
         ],
         "texto": "Copia automática cada semana",
@@ -869,9 +869,9 @@
     "flechas": [
       {
         "caja": [
-          620,
+          1012,
           625,
-          972,
+          1364,
           977
         ],
         "texto": "Con el móvil, escanea este QR",
@@ -886,10 +886,10 @@
     "flechas": [
       {
         "caja": [
-          596,
-          759,
-          897,
-          839
+          988,
+          760,
+          1225,
+          840
         ],
         "texto": "Pulsa «Enseñar el QR»",
         "lado": "der"
@@ -903,10 +903,10 @@
     "flechas": [
       {
         "caja": [
-          620,
-          520,
-          1180,
-          1080
+          1012,
+          521,
+          1572,
+          1081
         ],
         "texto": "Este QR lo lee la app",
         "lado": "der"
