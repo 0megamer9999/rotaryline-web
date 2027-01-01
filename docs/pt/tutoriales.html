@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutoriais do Garaje · Rotary&amp;Line</title>
-<meta name="description" content="Guias passo a passo, com capturas e setas, para usar o programa Garaje da Rotary&amp;Line.">
-<meta name="theme-color" content="#070707">
+<meta name="description" content="Guias passo a passo, com capturas, para usar o programa Garaje.">
+<meta property="og:title" content="Tutoriais do Garaje · Rotary&amp;Line">
+<meta property="og:description" content="Guias passo a passo, com capturas, para usar o programa Garaje.">
+<meta property="og:image" content="https://rotaryline.es/img/og/garaje.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff1a0a">
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="../css/estilos.css?v=myao7th0">
+<link rel="stylesheet" href="../css/estilos.css?v=mydaxc2g">
 <link rel="alternate" hreflang="es" href="https://rotaryline.es/tutoriales.html">
 <link rel="alternate" hreflang="es-IC" href="https://rotaryline.es/can/tutoriales.html">
 <link rel="alternate" hreflang="ca" href="https://rotaryline.es/ca/tutoriales.html">
@@ -23,298 +29,149 @@
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar para o conteúdo</a>
-<header class="cabecera">
-  <div class="contenedor">
-    <a class="marca" href="index.html" aria-label="Rotary&amp;Line, ir para o início">
-      <img src="../img/logo.webp" width="300" height="300" alt="">
-    </a>
-    <details class="idiomas"><summary aria-label="Idioma / Language: Português"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.3 7h15.4M4.3 17h15.4"/></svg><span>Português</span></summary><ul><li><a href="../tutoriales.html" lang="es" hreflang="es">Español</a></li><li><a href="../can/tutoriales.html" lang="es-IC" hreflang="es-IC">Canario</a></li><li><a href="../ca/tutoriales.html" lang="ca" hreflang="ca">Català</a></li><li><a href="../val/tutoriales.html" lang="ca-ES-valencia" hreflang="ca-ES-valencia">Valencià</a></li><li><a href="../mll/tutoriales.html" lang="ca-ES" hreflang="ca-ES">Mallorquí</a></li><li><a href="../gl/tutoriales.html" lang="gl" hreflang="gl">Galego</a></li><li><a href="../eu/tutoriales.html" lang="eu" hreflang="eu">Euskara</a></li><li><a href="../pt/tutoriales.html" lang="pt-PT" hreflang="pt-PT" aria-current="true">Português</a></li><li><a href="../pl/tutoriales.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../en/tutoriales.html" lang="en" hreflang="en">English</a></li></ul></details>
-    <button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu">&#9776;</button>
-    <nav aria-label="Principal">
-      <ul class="menu" id="menu">
-        <li class="con-sub"><a href="index.html">O clube</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar: O clube">&#9662;</button>
-          <ul class="submenu">
-            <li><a href="index.html#quienes-somos">Quem somos</a></li>
-            <li><a href="index.html#filosofia">Filosofia</a></li>
-            <li class="sep"><a href="coches/bmw-e39.html">BMW E39 – Pepe «Omega»</a></li>
-            <li><a href="coches/mazda-rx8.html">Mazda RX-8 – Mario «Terri»</a></li>
-            <li><a href="coches/opel-astra-tt.html">Opel Astra H TwinTop – Anna</a></li>
-            <li><a href="coches/hyundai-i20n-dani.html">Hyundai i20 azul – Dani</a></li>
-            <li><a href="coches/hyundai-i20n-obed.html">Hyundai i20 vermelho – Obed</a></li>
-            <li><a href="coches/honda-civic.html">Honda Civic – Obed</a></li>
-            <li><a href="coches/ford-fiesta-st-line.html">Ford Fiesta ST-Line – Alejandro «El Barbas»</a></li>
-            <li><a href="coches/honda-s2000.html">Honda S2000 – Javi</a></li>
-            <li class="sep"><a href="index.html#trabajos">Trabalhos</a></li>
-          </ul></li>
-        <li class="con-sub"><a href="redes.html">Redes sociais</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar: Redes sociais">&#9662;</button>
-          <ul class="submenu">
-            <li><a href="redes.html#youtube">YouTube</a></li>
-            <li><a href="redes.html#instagram">Instagram</a></li>
-            <li><a href="redes.html#tiktok">TikTok</a></li>
-          </ul></li>
-        <li><a href="eventos.html">Eventos</a></li>
-        <li class="con-sub"><a href="garaje.html">Aplicação Garaje</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar: Aplicação Garaje">&#9662;</button>
-          <ul class="submenu">
-            <li><a href="garaje.html#que-trae">O que traz</a></li>
-            <li><a href="garaje.html#instalar">Como instalar</a></li>
-            <li><a href="tutoriales.html">Tutoriais</a></li>
-          </ul></li>
-        <li><a href="taller.html">Programa Oficina</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="barra">
+<div class="ancho">
+<a class="marca" href="index.html"><img src="../img/emblema.webp" width="48" height="48" alt=""><span>Rotary&amp;Line</span></a>
+<nav aria-label="Principal">
+<ul class="menu" id="menu">
+<li class="con-sub"><a href="index.html">O clube</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar O clube"><svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+<ul class="submenu"><li><a href="index.html#quienes-somos">Quem somos</a></li><li><a href="index.html#filosofia">A nossa filosofia</a></li><li><a href="gente/pepe.html">Pepe <span>BMW E39</span></a></li><li><a href="gente/mario.html">Mario <span>Mazda RX-8</span></a></li><li><a href="gente/dani.html">Dani <span>Hyundai i20</span></a></li><li><a href="gente/anna.html">Anna <span>Opel Astra H TwinTop</span></a></li><li><a href="gente/barbas.html">El Barbas <span>Ford Fiesta ST-Line</span></a></li><li><a href="gente/obed.html">Obed <span>Hyundai i20 e Honda Civic</span></a></li><li><a href="gente/javi.html">Javi <span>Honda S2000</span></a></li></ul></li>
+<li><a href="redes.html">Vídeos</a></li>
+<li><a href="eventos.html">Eventos</a></li>
+<li class="con-sub"><a href="garaje.html" aria-current="page">Garaje</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar Garaje"><svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+<ul class="submenu"><li><a href="garaje.html#por-que">Porque existe</a></li><li><a href="garaje.html#que-trae">O que traz</a></li><li><a href="garaje.html#instalar">Como instalar</a></li><li><a href="tutoriales.html">Tutoriais</a></li></ul></li>
+<li><a href="taller.html">Para oficinas</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+<details class="idiomas"><summary aria-label="Idioma / Language: Português"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.3 7h15.4M4.3 17h15.4"/></svg><span>Português</span></summary><ul><li><a href="../tutoriales.html" lang="es" hreflang="es">Español</a></li><li><a href="../can/tutoriales.html" lang="es-IC" hreflang="es-IC">Canario</a></li><li><a href="../ca/tutoriales.html" lang="ca" hreflang="ca">Català</a></li><li><a href="../val/tutoriales.html" lang="ca-ES-valencia" hreflang="ca-ES-valencia">Valencià</a></li><li><a href="../mll/tutoriales.html" lang="ca-ES" hreflang="ca-ES">Mallorquí</a></li><li><a href="../gl/tutoriales.html" lang="gl" hreflang="gl">Galego</a></li><li><a href="../eu/tutoriales.html" lang="eu" hreflang="eu">Euskara</a></li><li><a href="../pt/tutoriales.html" lang="pt-PT" hreflang="pt-PT" aria-current="true">Português</a></li><li><a href="../pl/tutoriales.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../en/tutoriales.html" lang="en" hreflang="en">English</a></li></ul></details>
+<button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
+</div>
 </header>
 <main id="contenido">
-<section class="cab-pagina rayado" id="indice">
-  <div class="contenedor">
-    <p class="etiqueta">Aplicação Garaje · Passo a passo</p>
-    <h1>TUTORIAIS <em>GARAJE</em></h1>
-    <div class="filete"></div>
-    <p class="texto">Guias passo a passo do programa Garaje. Cada passo tem uma captura do programa e uma seta vermelha que te diz onde carregar. Segue a ordem e não saltes nenhum. Os carros e os dados que aparecem nas capturas são inventados.</p>
-    <ol class="indice-tutoriales">
-        <li><a href="#primer-arranque"><b>Primeiro arranque</b><span>Aceitar as condições e criar o teu perfil.</span></a></li>
-        <li><a href="#anadir-vehiculo"><b>Adicionar o teu carro ou a tua mota</b><span>Escolher marca, modelo, geração e motor.</span></a></li>
-        <li><a href="#kilometros"><b>Registar os quilómetros</b><span>Manter em dia o que marca o conta-quilómetros.</span></a></li>
-        <li><a href="#que-toca"><b>Ver o que há a fazer e quando</b><span>Os avisos e a próxima manutenção.</span></a></li>
-        <li><a href="#anotar-trabajo"><b>Registar um trabalho feito</b><span>Com a data, os quilómetros e a fatura.</span></a></li>
-        <li><a href="#documentos"><b>Os documentos do veículo</b><span>A inspeção (ITV), o seguro e os restantes papéis.</span></a></li>
-        <li><a href="#otro-vehiculo"><b>Criar um veículo que não está no catálogo</b><span>Com «Outra marca», «+ Outro modelo»…</span></a></li>
-        <li><a href="#copia-seguridad"><b>Fazer e recuperar uma cópia de segurança</b><span>Para não perder nada e para mudar de computador.</span></a></li>
-        <li><a href="#movil"><b>Ligar o telemóvel</b><span>A parte do computador: o QR para instalar e para emparelhar.</span></a></li>
-    </ol>
-    <div class="fila-botones">
-      <a class="boton" href="garaje.html">&larr; Voltar à Aplicação Garaje</a>
-    </div>
-  </div>
-</section>
-
-<section class="seccion tutorial" id="primer-arranque">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 1 de 9</p>
-    <h2>Primeiro <em>arranque</em></h2>
-    <p class="texto">Aceitar as condições e criar o teu perfil.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Abre o programa <b>Rotary&amp;Line Garaje</b>. Na primeira vez mostra-te as condições de utilização. Lê-as e carrega em <b>Percebi</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t1-1-condiciones.webp" alt="Condições de utilização: carregar em «Percebi»" loading="lazy"></figure></li>
-        <li>Estás no ecrã de boas-vindas. Carrega em <b>Adicionar perfil</b>. O perfil é só o teu espaço dentro do programa: não há contas nem palavras-passe, e os teus dados ficam no teu computador.
-        <figure class="paso-captura"><img src="../img/tutoriales/t1-2-anadir-perfil.webp" alt="Ecrã de boas-vindas: carregar em «Adicionar perfil»" loading="lazy"></figure></li>
-        <li>Escreve o teu nome na caixa e carrega em <b>Criar perfil</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t1-3-crear-perfil.webp" alt="Escrever o nome e carregar em «Criar perfil»" loading="lazy"></figure></li>
-        <li>Carrega no teu perfil para entrar na garagem.
-        <figure class="paso-captura"><img src="../img/tutoriales/t1-4-entrar.webp" alt="Carregar no perfil para entrar" loading="lazy"></figure></li>
-    </ol>
-    <p class="texto cierre-tutorial">Já estás dentro. O passo seguinte é <a href="#anadir-vehiculo">adicionar o teu carro ou a tua mota</a>.</p>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial alt" id="anadir-vehiculo">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 2 de 9</p>
-    <h2>Adicionar o teu carro ou a tua <em>mota</em></h2>
-    <p class="texto">Escolher marca, modelo, geração e motor.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Em «A minha garagem», carrega no lugar livre: <b>Adicionar carro ou mota</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-1-anadir-vehiculo.webp" alt="A minha garagem vazia: carregar em «Adicionar carro ou mota»" loading="lazy"></figure></li>
-        <li>Escolhe <b>Carro</b> ou <b>Mota</b>. Aqui vamos com um carro; com uma mota é igual.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-2-clase.webp" alt="Escolher entre carro e mota" loading="lazy"></figure></li>
-        <li>Escolhe a <b>marca</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-3-marca.webp" alt="Lista de marcas" loading="lazy"></figure></li>
-        <li>Escolhe o <b>modelo</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-4-modelo.webp" alt="Lista de modelos" loading="lazy"></figure></li>
-        <li>Escolhe a <b>geração</b>: a versão do teu modelo. Se tiveres dúvidas, vê os anos indicados em cada uma.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-5-generacion.webp" alt="Lista de gerações" loading="lazy"></figure></li>
-        <li>Escolhe o teu <b>motor</b>. Se a lista for longa, escreve em cima a potência ou o código do motor para o encontrares mais depressa.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-6-motor.webp" alt="Lista de motores" loading="lazy"></figure></li>
-        <li>Carrega em <b>Seguinte: os teus dados</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-7-siguiente.webp" alt="Carregar em «Seguinte: os teus dados»" loading="lazy"></figure></li>
-        <li>Dá-lhe um nome (a <b>alcunha</b>) e aponta os <b>quilómetros</b> que marca agora. Se quiseres, põe também a matrícula e a data da primeira matrícula: com ela o programa calcula a inspeção (ITV).
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-8-datos.webp" alt="Dados do veículo: alcunha e quilómetros" loading="lazy"></figure></li>
-        <li>Carrega em <b>Adicionar à garagem</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-9-anadir-garaje.webp" alt="Carregar em «Adicionar à garagem»" loading="lazy"></figure></li>
-        <li>Pronto: esta é a ficha do teu carro, com os dados de oficina (óleo, filtros, intervalos…). O que disser <b>«Por verificar»</b> é indicativo: confirma-o no manual do teu carro antes de o usares.
-        <figure class="paso-captura"><img src="../img/tutoriales/t2-10-ficha.webp" alt="Ficha do veículo acabado de adicionar" loading="lazy"></figure></li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial" id="kilometros">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 3 de 9</p>
-    <h2>Registar os <em>quilómetros</em></h2>
-    <p class="texto">Manter em dia o que marca o conta-quilómetros.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Entra no teu carro e carrega em <b>Editar</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t3-1-editar-datos.webp" alt="Ficha do veículo: carregar em «Editar»" loading="lazy"></figure></li>
-        <li>Muda os <b>quilómetros atuais</b> para os que marca agora o conta-quilómetros e carrega em <b>Guardar</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t3-2-km.webp" alt="Editar os quilómetros atuais e guardar" loading="lazy"></figure></li>
-        <li>Os novos quilómetros já aparecem na ficha. Quanto mais em dia os tiveres, melhor o programa sabe o que há a fazer.
-        <figure class="paso-captura"><img src="../img/tutoriales/t3-3-resultado.webp" alt="Ficha com os quilómetros atualizados" loading="lazy"></figure></li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial alt" id="que-toca">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 4 de 9</p>
-    <h2>Ver o que há a fazer e <em>quando</em></h2>
-    <p class="texto">Os avisos e a próxima manutenção.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Em «A minha garagem» vês cada veículo com o que há a fazer a seguir e, por baixo, a lista de <b>Próximos trabalhos</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t4-1-mi-garaje.webp" alt="A minha garagem com a lista de próximos trabalhos" loading="lazy"></figure></li>
-        <li>Para ver todos os avisos, carrega em <b>Avisos</b> no menu da esquerda.
-        <figure class="paso-captura"><img src="../img/tutoriales/t4-2-pulsa-recordatorios.webp" alt="Carregar em «Avisos» no menu" loading="lazy"></figure></li>
-        <li>Os avisos vão por cores: <b>vermelho</b>, já está na altura ou quase; <b>amarelo</b>, aproxima-se; <b>verde</b>, ainda há margem.
-        <figure class="paso-captura"><img src="../img/tutoriales/t4-3-recordatorios.webp" alt="Avisos agrupados por cores" loading="lazy"></figure></li>
-        <li>Se um aviso disser <b>«Sem primeiro registo»</b>, o programa não sabe quando foi feito pela última vez e não consegue calcular o próximo. Regista-o no histórico do veículo, como se explica no tutorial <a href="#anotar-trabajo">Registar um trabalho feito</a>.</li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial" id="anotar-trabajo">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 5 de 9</p>
-    <h2>Registar um trabalho <em>feito</em></h2>
-    <p class="texto">Com a data, os quilómetros e a fatura.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Entra no teu carro e carrega em <b>Histórico</b> no menu da esquerda.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-1-registro.webp" alt="Carregar em «Histórico» no menu" loading="lazy"></figure></li>
-        <li>Põe a <b>data</b> do trabalho e os <b>quilómetros</b> que o carro tinha nesse dia. Em cima escolhes se foi uma manutenção ou uma reparação.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-2-fecha-km.webp" alt="Data e quilómetros do trabalho" loading="lazy"></figure></li>
-        <li>Marca que trabalho fizeste. Podes marcar vários se foram no mesmo dia.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-3-trabajo.webp" alt="Escolher o tipo de trabalho" loading="lazy"></figure></li>
-        <li>Se quiseres, escreve quanto custou e quem o fez. Para guardar a fatura, carrega em <b>Anexar</b> e escolhe a foto ou o PDF.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-4-coste-factura.webp" alt="Custo e botão para anexar a fatura" loading="lazy"></figure></li>
-        <li>Carrega em <b>Guardar trabalho</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-5-guardar.webp" alt="Carregar em «Guardar trabalho»" loading="lazy"></figure></li>
-        <li>Já está no teu histórico. Cada trabalho atualiza o que há a fazer daqui em diante.
-        <figure class="paso-captura"><img src="../img/tutoriales/t5-6-resultado.webp" alt="O trabalho aparece no histórico" loading="lazy"></figure></li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial alt" id="documentos">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 6 de 9</p>
-    <h2>Os documentos do <em>veículo</em></h2>
-    <p class="texto">A inspeção (ITV), o seguro e os restantes papéis.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Entra no teu carro e carrega em <b>Documentos</b> no menu da esquerda.
-        <figure class="paso-captura"><img src="../img/tutoriales/t6-1-documentos.webp" alt="Carregar em «Documentos» no menu" loading="lazy"></figure></li>
-        <li>Carrega em <b>Adicionar documento</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t6-2-anadir.webp" alt="Carregar em «Adicionar documento»" loading="lazy"></figure></li>
-        <li>Escolhe que papel é (seguro, inspeção (ITV), documento de circulação, ficha técnica, fatura ou outro), dá-lhe um nome e, se expirar, a data de validade.
-        <figure class="paso-captura"><img src="../img/tutoriales/t6-3-tipo-fecha.webp" alt="Tipo de documento e data de validade" loading="lazy"></figure></li>
-        <li>Se tiveres uma foto ou um PDF do papel, carrega em <b>Anexar foto ou PDF</b> e escolhe-o. Depois carrega em <b>Guardar</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t6-4-guardar.webp" alt="Anexar o ficheiro e guardar" loading="lazy"></figure></li>
-        <li>Já está guardado. O que expira, como o seguro ou a inspeção (ITV), aparece em Avisos: o programa avisa-te antes de expirar.
-        <figure class="paso-captura"><img src="../img/tutoriales/t6-5-resultado.webp" alt="Documento guardado na lista" loading="lazy"></figure></li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial" id="otro-vehiculo">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 7 de 9</p>
-    <h2>Criar um veículo que não está no <em>catálogo</em></h2>
-    <p class="texto">Com «Outra marca», «+ Outro modelo»…</p>
-    <ol class="pasos pasos-grandes">
-        <li>Em «A minha garagem», carrega no lugar livre: <b>Adicionar carro ou mota</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-1-anadir-otro.webp" alt="A minha garagem: carregar em «Adicionar carro ou mota»" loading="lazy"></figure></li>
-        <li>Escolhe <b>Carro</b> ou <b>Mota</b>. Se a tua marca não aparecer na lista, carrega em <b>Outra marca</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-2-otra-marca.webp" alt="Carregar em «Outra marca» no fim da lista" loading="lazy"></figure></li>
-        <li>Escreve a marca e carrega em <b>Seguinte</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-3-marca.webp" alt="Escrever a marca" loading="lazy"></figure></li>
-        <li>Escreve o modelo e carrega em <b>Seguinte</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-4-modelo.webp" alt="Escrever o modelo" loading="lazy"></figure></li>
-        <li>Escreve a versão do modelo e os anos em que foi fabricado, e carrega em <b>Seguinte: motor</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-5-generacion.webp" alt="Escrever a geração e os anos" loading="lazy"></figure></li>
-        <li>Escreve o nome do motor e escolhe o combustível. A cilindrada, a potência e o código do motor, se os souberes. Carrega em <b>Seguinte: os teus dados</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-6-motor.webp" alt="Escrever o motor e escolher o combustível" loading="lazy"></figure></li>
-        <li>Dá um nome ao teu veículo e carrega em <b>Adicionar à garagem</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-7-datos.webp" alt="Alcunha e botão «Adicionar à garagem»" loading="lazy"></figure></li>
-        <li>Já está na tua garagem. Como não vem do catálogo, o programa atribui-lhe intervalos de manutenção indicativos que podes alterar; vê sempre o manual do teu veículo.
-        <figure class="paso-captura"><img src="../img/tutoriales/t7-8-resultado.webp" alt="O veículo novo aparece na garagem" loading="lazy"></figure></li>
-    </ol>
-    <p class="texto cierre-tutorial">Se quiseres que o adicionemos ao catálogo, em qualquer passo podes carregar em <b>Pedir</b>: o programa prepara um relatório que vês antes de o enviar, e tu decides se é enviado.</p>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial alt" id="copia-seguridad">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 8 de 9</p>
-    <h2>Fazer e recuperar uma cópia de <em>segurança</em></h2>
-    <p class="texto">Para não perder nada e para mudar de computador.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Carrega em <b>Definições</b> no menu da esquerda.
-        <figure class="paso-captura"><img src="../img/tutoriales/t8-1-ajustes.webp" alt="Carregar em «Definições» no menu" loading="lazy"></figure></li>
-        <li>Em «Cópias e mudança de computador», carrega em <b>Exportar cópia</b>. Escolhe onde guardar o ficheiro, por exemplo uma pen ou uma pasta do Drive. Será um ficheiro com o nome terminado em <b>.rlgaraje</b>, com todos os teus perfis, veículos e registos.
-        <figure class="paso-captura"><img src="../img/tutoriales/t8-2-exportar.webp" alt="Carregar em «Exportar cópia»" loading="lazy"></figure></li>
-        <li>Para a recuperar (ou para passar a tua garagem para outro computador), carrega em <b>Restaurar cópia</b> e escolhe o ficheiro <b>.rlgaraje</b>. O programa mostra-te um aviso: <b>tudo</b> o que há neste computador é substituído pelo que está na cópia. Se concordares, carrega em <b>Restaurar e reiniciar</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t8-3-importar.webp" alt="Carregar em «Restaurar cópia»" loading="lazy"></figure></li>
-        <li>Se não quiseres pensar mais nisso, carrega em <b>Escolher pasta</b> em «Cópia automática semanal». Ao abrir o programa, se a última cópia tiver mais de 7 dias, é feita outra nessa pasta. Com uma pasta do Google Drive ou do OneDrive, a cópia fica também na nuvem.
-        <figure class="paso-captura"><img src="../img/tutoriales/t8-4-automatica.webp" alt="Escolher a pasta da cópia automática" loading="lazy"></figure></li>
-    </ol>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
-
-<section class="seccion tutorial" id="movil">
-  <div class="contenedor">
-    <p class="etiqueta">Tutorial 9 de 9</p>
-    <h2>Ligar o <em>telemóvel</em></h2>
-    <p class="texto">A parte do computador: o QR para instalar e para emparelhar.</p>
-    <ol class="pasos pasos-grandes">
-        <li>Carrega em <b>Definições</b> e desce até à secção <b>Telemóvel</b>. Em «Instalar a app no telemóvel» há um QR: aponta a câmara do teu telemóvel para transferir a app. É só para Android. Na primeira vez, o Android vai pedir-te para permitires ao teu navegador «instalar apps desconhecidas»: aceita só para isto.
-        <figure class="paso-captura"><img src="../img/tutoriales/t9-1-instalar-app.webp" alt="Código QR para instalar a app no telemóvel" loading="lazy"></figure></li>
-        <li>Mais abaixo, em «Emparelhar um telemóvel», carrega em <b>Mostrar o QR</b>.
-        <figure class="paso-captura"><img src="../img/tutoriales/t9-2-emparejar.webp" alt="Carregar em «Mostrar o QR»" loading="lazy"></figure></li>
-        <li>Aparece um QR novo. Na app do telemóvel, escolhe <b>Emparelhar</b> e aponta a câmara para este QR. Tens 10 minutos e o QR só serve uma vez.
-        <figure class="paso-captura"><img src="../img/tutoriales/t9-3-qr.webp" alt="QR de emparelhamento" loading="lazy"></figure></li>
-    </ol>
-    <p class="texto cierre-tutorial">Com o programa aberto, o telemóvel e o computador sincronizam-se pelo teu wifi: nada passa pela internet.</p>
-    <p class="volver-indice"><a href="#indice">&uarr; Voltar ao índice</a></p>
-  </div>
-</section>
+<div class="ancho">
+<h1>Tutoriais do Garaje</h1>
+<p class="grande">Abre o que precisares. A seta vermelha em cada captura diz-te onde carregar. Os carros e os dados que aparecem são inventados.</p>
+<details class="tutorial" id="primer-arranque">
+<summary><h2>Primeiro arranque</h2><span>Aceitar as condições e criar o teu perfil.</span></summary>
+<ol class="pasos">
+<li><p>Abre o programa <b>Rotary&amp;Line Garaje</b>. Na primeira vez mostra-te as condições de utilização. Lê-as e carrega em <b>Percebi</b>.</p><figure class="captura"><img src="../img/tutoriales/t1-1-condiciones.webp" alt="Condições de utilização: carregar em «Percebi»" width="1100" height="654" loading="lazy"></figure></li>
+<li><p>Estás no ecrã de boas-vindas. Carrega em <b>Adicionar perfil</b>. O perfil é só o teu espaço dentro do programa: não há contas nem palavras-passe, e os teus dados ficam no teu computador.</p><figure class="captura"><img src="../img/tutoriales/t1-2-anadir-perfil.webp" alt="Ecrã de boas-vindas: carregar em «Adicionar perfil»" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escreve o teu nome na caixa e carrega em <b>Criar perfil</b>.</p><figure class="captura"><img src="../img/tutoriales/t1-3-crear-perfil.webp" alt="Escrever o nome e carregar em «Criar perfil»" width="1100" height="652" loading="lazy"></figure></li>
+<li><p>Carrega no teu perfil para entrar na garagem.</p><figure class="captura"><img src="../img/tutoriales/t1-4-entrar.webp" alt="Carregar no perfil para entrar" width="1100" height="647" loading="lazy"></figure></li>
+</ol>
+<p>Já estás dentro. O passo seguinte é <a href="#anadir-vehiculo">adicionar o teu carro ou a tua mota</a>.</p>
+</details>
+<details class="tutorial" id="anadir-vehiculo">
+<summary><h2>Adicionar o teu carro ou a tua mota</h2><span>Escolher marca, modelo, geração e motor.</span></summary>
+<ol class="pasos">
+<li><p>Em «A minha garagem», carrega no lugar livre: <b>Adicionar carro ou mota</b>.</p><figure class="captura"><img src="../img/tutoriales/t2-1-anadir-vehiculo.webp" alt="A minha garagem vazia: carregar em «Adicionar carro ou mota»" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe <b>Carro</b> ou <b>Mota</b>. Aqui vamos com um carro; com uma mota é igual.</p><figure class="captura"><img src="../img/tutoriales/t2-2-clase.webp" alt="Escolher entre carro e mota" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe a <b>marca</b>.</p><figure class="captura"><img src="../img/tutoriales/t2-3-marca.webp" alt="Lista de marcas" width="1100" height="669" loading="lazy"></figure></li>
+<li><p>Escolhe o <b>modelo</b>.</p><figure class="captura"><img src="../img/tutoriales/t2-4-modelo.webp" alt="Lista de modelos" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe a <b>geração</b>: a versão do teu modelo. Se tiveres dúvidas, vê os anos indicados em cada uma.</p><figure class="captura"><img src="../img/tutoriales/t2-5-generacion.webp" alt="Lista de gerações" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe o teu <b>motor</b>. Se a lista for longa, escreve em cima a potência ou o código do motor para o encontrares mais depressa.</p><figure class="captura"><img src="../img/tutoriales/t2-6-motor.webp" alt="Lista de motores" width="1117" height="647" loading="lazy"></figure></li>
+<li><p>Carrega em <b>Seguinte: os teus dados</b>.</p><figure class="captura"><img src="../img/tutoriales/t2-7-siguiente.webp" alt="Carregar em «Seguinte: os teus dados»" width="1114" height="793" loading="lazy"></figure></li>
+<li><p>Dá-lhe um nome (a <b>alcunha</b>) e aponta os <b>quilómetros</b> que marca agora. Se quiseres, põe também a matrícula e a data da primeira matrícula: com ela o programa calcula a inspeção (ITV).</p><figure class="captura"><img src="../img/tutoriales/t2-8-datos.webp" alt="Dados do veículo: alcunha e quilómetros" width="1246" height="722" loading="lazy"></figure></li>
+<li><p>Carrega em <b>Adicionar à garagem</b>.</p><figure class="captura"><img src="../img/tutoriales/t2-9-anadir-garaje.webp" alt="Carregar em «Adicionar à garagem»" width="1114" height="793" loading="lazy"></figure></li>
+<li><p>Pronto: esta é a ficha do teu carro, com os dados de oficina (óleo, filtros, intervalos…). O que disser <b>«Por verificar»</b> é indicativo: confirma-o no manual do teu carro antes de o usares.</p><figure class="captura"><img src="../img/tutoriales/t2-10-ficha.webp" alt="Ficha do veículo acabado de adicionar" width="1100" height="647" loading="lazy"></figure></li>
+</ol>
+</details>
+<details class="tutorial" id="kilometros">
+<summary><h2>Registar os quilómetros</h2><span>Manter em dia o que marca o conta-quilómetros.</span></summary>
+<ol class="pasos">
+<li><p>Entra no teu carro e carrega em <b>Editar</b>.</p><figure class="captura"><img src="../img/tutoriales/t3-1-editar-datos.webp" alt="Ficha do veículo: carregar em «Editar»" width="1114" height="647" loading="lazy"></figure></li>
+<li><p>Muda os <b>quilómetros atuais</b> para os que marca agora o conta-quilómetros e carrega em <b>Guardar</b>.</p><figure class="captura"><img src="../img/tutoriales/t3-2-km.webp" alt="Editar os quilómetros atuais e guardar" width="1100" height="699" loading="lazy"></figure></li>
+<li><p>Os novos quilómetros já aparecem na ficha. Quanto mais em dia os tiveres, melhor o programa sabe o que há a fazer.</p><figure class="captura"><img src="../img/tutoriales/t3-3-resultado.webp" alt="Ficha com os quilómetros atualizados" width="1100" height="647" loading="lazy"></figure></li>
+</ol>
+</details>
+<details class="tutorial" id="que-toca">
+<summary><h2>Ver o que há a fazer e quando</h2><span>Os avisos e a próxima manutenção.</span></summary>
+<ol class="pasos">
+<li><p>Em «A minha garagem» vês cada veículo com o que há a fazer a seguir e, por baixo, a lista de <b>Próximos trabalhos</b>.</p><figure class="captura"><img src="../img/tutoriales/t4-1-mi-garaje.webp" alt="A minha garagem com a lista de próximos trabalhos" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Para ver todos os avisos, carrega em <b>Avisos</b> no menu da esquerda.</p><figure class="captura"><img src="../img/tutoriales/t4-2-pulsa-recordatorios.webp" alt="Carregar em «Avisos» no menu" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Os avisos vão por grupos: <b>Está na hora</b>, a laranja, já está na altura ou quase; <b>Em breve</b>, a amarelo, aproxima-se; <b>Com margem</b>, a verde, ainda há tempo.</p><figure class="captura"><img src="../img/tutoriales/t4-3-recordatorios.webp" alt="Avisos agrupados por cores" width="1100" height="695" loading="lazy"></figure></li>
+<li><p>Se um aviso disser <b>«Sem primeiro registo»</b>, o programa não sabe quando foi feito pela última vez e não consegue calcular o próximo. Regista-o no histórico do veículo, como se explica no tutorial <a href="#anotar-trabajo">Registar um trabalho feito</a>.</p></li>
+</ol>
+</details>
+<details class="tutorial" id="anotar-trabajo">
+<summary><h2>Registar um trabalho feito</h2><span>Com a data, os quilómetros e a fatura.</span></summary>
+<ol class="pasos">
+<li><p>Entra no teu carro e carrega em <b>Histórico</b> no menu da esquerda.</p><figure class="captura"><img src="../img/tutoriales/t5-1-registro.webp" alt="Carregar em «Histórico» no menu" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Põe a <b>data</b> do trabalho e os <b>quilómetros</b> que o carro tinha nesse dia. Em cima escolhes se foi uma manutenção ou uma reparação.</p><figure class="captura"><img src="../img/tutoriales/t5-2-fecha-km.webp" alt="Data e quilómetros do trabalho" width="1100" height="674" loading="lazy"></figure></li>
+<li><p>Marca que trabalho fizeste. Podes marcar vários se foram no mesmo dia.</p><figure class="captura"><img src="../img/tutoriales/t5-3-trabajo.webp" alt="Escolher o tipo de trabalho" width="1100" height="672" loading="lazy"></figure></li>
+<li><p>Se quiseres, escreve quanto custou e quem o fez. Para guardar a fatura, carrega em <b>Anexar</b> e escolhe a foto ou o PDF.</p><figure class="captura"><img src="../img/tutoriales/t5-4-coste-factura.webp" alt="Custo e botão para anexar a fatura" width="1100" height="792" loading="lazy"></figure></li>
+<li><p>Carrega em <b>Guardar trabalho</b>.</p><figure class="captura"><img src="../img/tutoriales/t5-5-guardar.webp" alt="Carregar em «Guardar trabalho»" width="1100" height="672" loading="lazy"></figure></li>
+<li><p>Já está no teu histórico. Cada trabalho atualiza o que há a fazer daqui em diante.</p><figure class="captura"><img src="../img/tutoriales/t5-6-resultado.webp" alt="O trabalho aparece no histórico" width="1100" height="391" loading="lazy"></figure></li>
+</ol>
+</details>
+<details class="tutorial" id="documentos">
+<summary><h2>Os documentos do veículo</h2><span>A inspeção (ITV), o seguro e os restantes papéis.</span></summary>
+<ol class="pasos">
+<li><p>Entra no teu carro e carrega em <b>Documentos</b> no menu da esquerda.</p><figure class="captura"><img src="../img/tutoriales/t6-1-documentos.webp" alt="Carregar em «Documentos» no menu" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Carrega em <b>Adicionar</b>. Quando já tiveres algum documento guardado, o botão chama-se <b>Adicionar documento</b>.</p><figure class="captura"><img src="../img/tutoriales/t6-2-anadir.webp" alt="Carregar em «Adicionar documento»" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe que papel é (seguro, inspeção (ITV), documento de circulação, ficha técnica, fatura ou outro), dá-lhe um nome e, se expirar, a data de validade.</p><figure class="captura"><img src="../img/tutoriales/t6-3-tipo-fecha.webp" alt="Tipo de documento e data de validade" width="1100" height="672" loading="lazy"></figure></li>
+<li><p>Se tiveres uma foto ou um PDF do papel, carrega em <b>Anexar foto ou PDF</b> e escolhe-o. Depois carrega em <b>Guardar</b>.</p><figure class="captura"><img src="../img/tutoriales/t6-4-guardar.webp" alt="Anexar o ficheiro e guardar" width="1100" height="635" loading="lazy"></figure></li>
+<li><p>Já está guardado. O que expira, como o seguro ou a inspeção (ITV), aparece em Avisos: o programa avisa-te antes de expirar.</p><figure class="captura"><img src="../img/tutoriales/t6-5-resultado.webp" alt="Documento guardado na lista" width="1100" height="387" loading="lazy"></figure></li>
+</ol>
+</details>
+<details class="tutorial" id="otro-vehiculo">
+<summary><h2>Criar um veículo que não está no catálogo</h2><span>Com «Outra marca», «+ Outro modelo»…</span></summary>
+<ol class="pasos">
+<li><p>Em «A minha garagem», carrega no lugar livre: <b>Adicionar carro ou mota</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-1-anadir-otro.webp" alt="A minha garagem: carregar em «Adicionar carro ou mota»" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escolhe <b>Carro</b> ou <b>Mota</b>. Se a tua marca não aparecer na lista, carrega em <b>Outra marca</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-2-otra-marca.webp" alt="Carregar em «Outra marca» no fim da lista" width="1100" height="737" loading="lazy"></figure></li>
+<li><p>Escreve a marca e carrega em <b>Seguinte</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-3-marca.webp" alt="Escrever a marca" width="1114" height="647" loading="lazy"></figure></li>
+<li><p>Escreve o modelo e carrega em <b>Seguinte</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-4-modelo.webp" alt="Escrever o modelo" width="1114" height="647" loading="lazy"></figure></li>
+<li><p>Escreve a versão do modelo e os anos em que foi fabricado, e carrega em <b>Seguinte: motor</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-5-generacion.webp" alt="Escrever a geração e os anos" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Escreve o nome do motor e escolhe o combustível. A cilindrada, a potência e o código do motor, se os souberes. Carrega em <b>Seguinte: os teus dados</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-6-motor.webp" alt="Escrever o motor e escolher o combustível" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Dá um nome ao teu veículo e carrega em <b>Adicionar à garagem</b>.</p><figure class="captura"><img src="../img/tutoriales/t7-7-datos.webp" alt="Alcunha e botão «Adicionar à garagem»" width="1100" height="663" loading="lazy"></figure></li>
+<li><p>Já está na tua garagem. Como não vem do catálogo, o programa atribui-lhe intervalos de manutenção indicativos que podes alterar; vê sempre o manual do teu veículo.</p><figure class="captura"><img src="../img/tutoriales/t7-8-resultado.webp" alt="O veículo novo aparece na garagem" width="1100" height="647" loading="lazy"></figure></li>
+</ol>
+<p>Se quiseres que o adicionemos ao catálogo, em qualquer passo podes carregar em <b>Pedir</b>: o programa prepara um relatório que vês antes de o enviar, e tu decides se é enviado.</p>
+</details>
+<details class="tutorial" id="copia-seguridad">
+<summary><h2>Fazer e recuperar uma cópia de segurança</h2><span>Para não perder nada e para mudar de computador.</span></summary>
+<ol class="pasos">
+<li><p>Carrega em <b>Definições</b> no menu da esquerda.</p><figure class="captura"><img src="../img/tutoriales/t8-1-ajustes.webp" alt="Carregar em «Definições» no menu" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Em «Cópias e mudança de computador», carrega em <b>Exportar cópia</b>. Escolhe onde guardar o ficheiro, por exemplo uma pen ou uma pasta do Drive. Será um ficheiro com o nome terminado em <b>.rlgaraje</b>, com todos os teus perfis, veículos e registos.</p><figure class="captura"><img src="../img/tutoriales/t8-2-exportar.webp" alt="Carregar em «Exportar cópia»" width="1100" height="672" loading="lazy"></figure></li>
+<li><p>Para a recuperar (ou para passar a tua garagem para outro computador), carrega em <b>Restaurar cópia</b> e escolhe o ficheiro <b>.rlgaraje</b>. O programa mostra-te um aviso: <b>tudo</b> o que há neste computador é substituído pelo que está na cópia. Se concordares, carrega em <b>Restaurar e reiniciar</b>.</p><figure class="captura"><img src="../img/tutoriales/t8-3-importar.webp" alt="Carregar em «Restaurar cópia»" width="1100" height="672" loading="lazy"></figure></li>
+<li><p>Se não quiseres pensar mais nisso, carrega em <b>Escolher pasta</b> em «Cópia automática semanal». Ao abrir o programa, se a última cópia tiver mais de 7 dias, é feita outra nessa pasta. Com uma pasta do Google Drive ou do OneDrive, a cópia fica também na nuvem.</p><figure class="captura"><img src="../img/tutoriales/t8-4-automatica.webp" alt="Escolher a pasta da cópia automática" width="1100" height="672" loading="lazy"></figure></li>
+</ol>
+</details>
+<details class="tutorial" id="movil">
+<summary><h2>Ligar o telemóvel</h2><span>A parte do computador: o QR para instalar e para emparelhar.</span></summary>
+<ol class="pasos">
+<li><p>Carrega em <b>Definições</b> e desce até à secção <b>Telemóvel</b>. Em «Instalar a app no telemóvel» há um QR: aponta a câmara do teu telemóvel para transferir a app. É só para Android. Na primeira vez, o Android vai pedir-te para permitires ao teu navegador «instalar apps desconhecidas»: aceita só para isto.</p><figure class="captura"><img src="../img/tutoriales/t9-1-instalar-app.webp" alt="Código QR para instalar a app no telemóvel" width="1132" height="647" loading="lazy"></figure></li>
+<li><p>Mais abaixo, em «Emparelhar um telemóvel», carrega em <b>Mostrar o QR</b>.</p><figure class="captura"><img src="../img/tutoriales/t9-2-emparejar.webp" alt="Carregar em «Mostrar o QR»" width="1100" height="647" loading="lazy"></figure></li>
+<li><p>Aparece um QR novo. Na app do telemóvel, escolhe <b>Emparelhar</b> e aponta a câmara para este QR. Tens 10 minutos e o QR só serve uma vez.</p><figure class="captura"><img src="../img/tutoriales/t9-3-qr.webp" alt="QR de emparelhamento" width="1100" height="647" loading="lazy"></figure></li>
+</ol>
+<p>Com o programa aberto, o telemóvel e o computador sincronizam-se pelo teu wifi: nada passa pela internet.</p>
+</details>
+<p class="acciones"><a href="garaje.html">O que traz o Garaje</a> <a href="garaje.html#instalar">Como instalar</a></p>
+</div>
 
 </main>
-<footer class="pie-sitio">
-  <div class="contenedor">
-    <div class="cols">
-      <div>
-        <h2>Rotary&amp;Line</h2>
-        <p class="nota" style="max-width:36ch">Rotativo e motor em linha. Um clube, duas formas de entender o motor.</p>
-      </div>
-      <div>
-        <h2>Secções</h2>
-        <ul>
-          <li><a href="index.html">O clube</a></li>
-          <li><a href="redes.html">Redes sociais</a></li>
-          <li><a href="eventos.html">Eventos</a></li>
-          <li><a href="garaje.html">Aplicação Garaje</a></li>
-          <li><a href="taller.html">Programa Oficina</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Segue-nos</h2>
-        <ul>
-          <li><a href="https://www.youtube.com/channel/UCXkvhz3C6DBaeDC0zwlHRAQ" rel="noopener">YouTube</a></li>
-          <li><a href="https://www.instagram.com/rotaryinline/" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@rotaryinline" rel="noopener">TikTok</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="fin">Este site não usa cookies nem rastreio. &middot; <a href="aviso-legal.html">Aviso legal</a> &middot; <a href="privacidad.html">Privacidade</a> &middot; <a href="cookies.html">Cookies</a></p>
-  </div>
+<footer class="pie">
+<div class="ancho">
+<div class="pie-marca"><img src="../img/emblema.webp" width="72" height="72" alt=""><p>Rotary<span class="et">&amp;</span>Line</p></div>
+<ul>
+<li><a href="index.html">O clube</a></li>
+<li><a href="redes.html">Vídeos</a></li>
+<li><a href="eventos.html">Eventos</a></li>
+<li><a href="garaje.html">Garaje</a></li>
+<li><a href="taller.html">Para oficinas</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+<ul>
+<li><a href="https://www.youtube.com/channel/UCXkvhz3C6DBaeDC0zwlHRAQ" rel="noopener">YouTube</a></li>
+<li><a href="https://www.instagram.com/rotaryinline/" rel="noopener">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@rotaryinline" rel="noopener">TikTok</a></li>
+<li><a href="mailto:contacto@rotaryline.es">contacto@rotaryline.es</a></li>
+</ul>
+<p class="pie-legal">Este site não usa cookies nem te segue. <a href="aviso-legal.html">Aviso legal</a> <a href="privacidad.html">Privacidade</a> <a href="cookies.html">Cookies</a></p>
+</div>
 </footer>
-<script src="../js/sitio.js?v=myao7th0" defer></script>
+<dialog class="visor" aria-label="Imagem ampliada"><button type="button" class="boton rojo">Fechar</button><div><img alt=""></div></dialog>
+<script src="../js/sitio.js?v=mydaxc2g" defer></script>
 </body>
 </html>

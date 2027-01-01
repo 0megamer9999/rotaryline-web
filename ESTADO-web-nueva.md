@@ -1,9 +1,9 @@
 # Web nueva del club (segunda vuelta, 1 ene 2027)
 
-Rama `web-nueva`, solo en este equipo. **No está publicada**: rotaryline.es sigue con la de antes. Pepe la revisa junto con Garaje 0.13.
+**Publicada el 1 ene 2027** con Garaje 0.13, por orden de Pepe. Rama `main`.
 
 - Verla: doble clic en `vista/index.html` (o `py -3 servir.py` → http://localhost:4180).
-- Rehacerla: `node construir.mjs` → `vista/` (solo español). `node construir.mjs --publicar` → `docs/` (diez idiomas; **solo con orden de Pepe**).
+- Rehacerla: `node construir.mjs` → `vista/` (solo español). `node construir.mjs --publicar` → `docs/` (diez idiomas; se sube **solo con orden de Pepe**).
 
 ## Lo que pidió Pepe el 1 ene y cómo ha quedado
 - **Barra:** bloque liso con el emblema dentro, en el rojo vivo de la web original (`#ff1a0a`). El primer apartado es «El club».
@@ -28,7 +28,7 @@ Rama `web-nueva`, solo en este equipo. **No está publicada**: rotaryline.es sig
 - La captura del paso 4 de Windows enseña el nombre de archivo de la 0.7.0.
 
 ## Falta
-1. **Se publica a la vez que Garaje 0.13** (decidido por Pepe el 1 ene), cuando él pruebe la 0.13 y dé la orden. El 1 ene dio por buena la web («esta sí me convence»). Entonces: unir `web-nueva` a `main`, `node construir.mjs --publicar`, mirar `docs/` y subir. Si se genera desde el 3 ene, el recap ya sale.
+1. **Desde el 3 ene, cuando salga el recap:** volver a generar y subir, para que salga como último vídeo. Con orden de Pepe.
 2. Traducciones hechas el 1 ene (nueve idiomas, 0 textos sin traducir, también con el recap). Convendría que las leyera un nativo. Para textos nuevos: `--publicar --faltan`, `idiomas/ENCARGO.md` y `idiomas/unir.mjs`.
 3. Las frases de Obed y Javi: se las pedirá Pepe. Al meterlas hay que traducirlas.
 ## Comprobado
