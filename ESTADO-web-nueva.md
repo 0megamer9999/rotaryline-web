@@ -28,9 +28,16 @@
 - La captura del paso 4 de Windows enseña el nombre de archivo de la 0.7.0.
 
 ## Falta
-1. **Desde el 3 ene, cuando salga el recap:** volver a generar y subir, para que salga como último vídeo. Con orden de Pepe.
+1. **Activar la puesta al día automática** (abajo): subirla, con orden de Pepe, y lanzarla una vez a mano para ver que publica.
 2. Traducciones hechas el 1 ene (nueve idiomas, 0 textos sin traducir, también con el recap). Convendría que las leyera un nativo. Para textos nuevos: `--publicar --faltan`, `idiomas/ENCARGO.md` y `idiomas/unir.mjs`.
 3. Las frases de Obed y Javi: se las pedirá Pepe. Al meterlas hay que traducirlas.
+## Se pone al día sola (`.github/workflows/videos.yml`)
+- GitHub mira la lista pública de vídeos largos del canal: los domingos de 12 a 16 h (hora española de invierno) cada cuarto de hora, y el resto cada dos horas. Si hay algo nuevo, rehace `docs/`, lo sube y pide publicar. También quita el evento que ya ha pasado.
+- `mirar-videos.mjs` apunta el vídeo en `datos/videos.json` con su miniatura, duración y quién sale (Pepe siempre; los demás, si el título los nombra). Lo que se corrija ahí a mano se respeta.
+- Un vídeo programado se puede preparar antes con `"pendiente": true`, su foto y su título traducido: sale cuando YouTube lo publica. Así está el recap.
+- En un vídeo que entra solo, el título sale en español en todos los idiomas hasta que se traduzca; la fecha sí se traduce.
+- Una vez al día, si YouTube no responde, GitHub manda un correo. **Antes de tocar la web: `git pull`**, porque puede haber cambios hechos por GitHub.
+
 ## Comprobado
 Las 19 páginas a 375, 1000, 1440 y 1920 px, sin desbordes, imágenes rotas ni enlaces muertos (`W:\Claude\web-informe-ia\mirar-web.mjs`); 21 pruebas de lo que se pulsa y se mueve (`probar-web.mjs`); siete eventos inventados y la versión con idiomas, en una copia aparte.
 Capturas del programa: `servir-garaje.mjs` y `garaje-ejemplo.mjs`, en la misma carpeta.
