@@ -21,6 +21,26 @@ export const IDIOMAS_WEB = [
 ];
 const OTROS = IDIOMAS_WEB.filter((i) => i.id !== "es");
 
+// Las fechas («3 de enero de 2027 · 6:13») se traducen con esta regla, para que un vídeo apuntado solo salga bien en todos los idiomas.
+const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MESES_EN = {
+  ca: "gener febrer març abril maig juny juliol agost setembre octubre novembre desembre",
+  gl: "xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro",
+  pt: "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
+  pl: "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia",
+  eu: "urtarrilaren otsailaren martxoaren apirilaren maiatzaren ekainaren uztailaren abuztuaren irailaren urriaren azaroaren abenduaren",
+  en: "January February March April May June July August September October November December",
+};
+export function fechaEn(idioma, texto) {
+  const m = /^(\d{1,2}) de (\p{L}+) de (\d{4})( · [\d:]+)?$/u.exec(texto), n = m ? MES.indexOf(m[2]) : -1, meses = MESES_EN[idioma]?.split(" ");
+  if (n < 0 || !meses) return undefined;
+  const [, d, , a, resto = ""] = m, mes = meses[n];
+  const fecha = idioma === "en" || idioma === "pl" ? `${d} ${mes} ${a}`
+    : idioma === "eu" ? `${a}${/[1-9]$/.test(a) ? "ko" : "eko"} ${mes} ${d}${/^(11|31)$/.test(d) ? "" : "a"}`
+    : `${d} ${idioma === "ca" && /^[ao]/.test(mes) ? "d'" : "de "}${mes} de ${a}`;
+  return fecha + resto;
+}
+
 const EN_LINEA = "a|b|strong|em|i|br|span|code|small|kbd|abbr|time";
 const TROZO = /(<!--[\s\S]*?-->|<(?:script|style|svg)\b[\s\S]*?<\/(?:script|style|svg)>|<[^>]+>)/i;
 const esEnLinea = (x) => new RegExp(`^</?(?:${EN_LINEA})(?:\\s[^>]*)?/?>$`, "i").test(x);
@@ -112,7 +132,7 @@ export function escribirIdiomas({ aqui, salida, paginas, dominio, soloSacar = fa
       const base = i.sobre && i.sobre !== "es" ? suyos[i.sobre] : {};
       const una = (s) => {
         const clave = s.replace(/\s+/g, " ");
-        const v = suyos[i.id][clave] ?? base[clave];
+        const v = suyos[i.id][clave] ?? base[clave] ?? fechaEn(i.sobre && i.sobre !== "es" ? i.sobre : i.id, clave);
         if (v === undefined) { if (!i.sobre) faltan[i.id].add(clave); return s; }
         return v;
       };

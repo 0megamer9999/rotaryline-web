@@ -1,0 +1,33 @@
+# La web se pone al día sola: mira si hay un vídeo nuevo en el canal, la rehace y la publica. También pasa al evento siguiente.
+# Los domingos a la hora de publicar mira cada cuarto de hora; el resto, cada dos horas. Las horas van en UTC.
+name: Poner al día la web
+on:
+  schedule:
+    - cron: "7,22,37,52 11-14 * * 0"
+    - cron: "23 */2 * * *"
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: web
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Mirar el canal
+        run: node mirar-videos.mjs ${{ github.event.schedule == '41 5 * * *' && '--avisar' || '' }}
+      - name: Rehacer la web
+        run: node construir.mjs --publicar
+      - name: Publicar si ha cambiado algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add datos/videos.json estatico/img/videos docs
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Web al día: vídeos y eventos"
+          git push
+          # un envío hecho con este permiso no publica la web por sí solo: hay que pedirlo
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

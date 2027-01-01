@@ -1,6 +1,7 @@
 // Genera la web estática a partir de datos/*.json y plantillas/*.html. Sin dependencias: solo Node (>= 18).
 //   node construir.mjs             -> vista/  (para revisarla: solo en español; se abre con doble clic en vista/index.html)
 //   node construir.mjs --publicar  -> docs/   (la que se sube, con sus diez idiomas; borra y rehace docs/)
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,8 +18,8 @@ const plantilla = (n) => _plantillas.get(n) ?? _plantillas.set(n, readFileSync(j
 const club = leerJson("club"), gente = leerJson("miembros"), coches = leerJson("coches"), tutoriales = leerJson("tutoriales");
 const eventos = leerJson("eventos").sort((a, b) => a.fecha.localeCompare(b.fecha));
 const HOY = new Date().toISOString().slice(0, 10);
-// Un vídeo con fecha futura (ya programado en YouTube) no sale hasta que se genera la web ese día o después.
-const videos = leerJson("videos").filter((v) => v.fecha <= HOY).sort((a, b) => b.fecha.localeCompare(a.fecha));
+// Un vídeo «pendiente» está programado: mirar-videos.mjs le quita la marca cuando YouTube lo publica.
+const videos = leerJson("videos").filter((v) => !v.pendiente && v.fecha <= HOY).sort((a, b) => b.fecha.localeCompare(a.fecha));
 
 // ---------------------------------------------------------------- utilidades
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -111,7 +112,8 @@ function menuHtml(raiz, actual) {
   }).join("\n");
 }
 
-const VERSION = Date.now().toString(36);
+// Sale del contenido, no de la hora: sin cambios de diseño, la web generada es idéntica y no hay nada que publicar.
+const VERSION = createHash("sha256").update(["css/estilos.css", "js/sitio.js"].map((f) => readFileSync(join(AQUI, "estatico", f), "utf8").replace(/\r/g, "")).join("")).digest("hex").slice(0, 8);
 const escritas = [];
 function pagina({ ruta, clave = "", titulo, descripcion = club.descripcion, og = "club", contenido, raiz = "", cuerpo = "" }) {
   const completo = titulo === club.nombre ? `${club.nombre}, siete amigos y ocho coches` : `${titulo} · ${club.nombre}`;
@@ -143,7 +145,7 @@ writeFileSync(join(SALIDA, ".nojekyll"), "");
 
 // ---------------------------------------------------------------- vídeos
 const enlaceVideo = (v) => `https://youtu.be/${v.id}`;
-const pieVideo = (v) => `${fechaTexto(v.fecha)} · ${v.dura}`;
+const pieVideo = (v) => [fechaTexto(v.fecha), v.dura].filter(Boolean).join(" · ");
 /** Una ficha de vídeo: fotograma, título y fecha. Lleva a YouTube. */
 const fichaVideo = (v, raiz = "") => `<a class="video" href="${enlaceVideo(v)}" rel="noopener">${v.foto ? `<span class="marco">${imagen(raiz, v.foto, v.alt)}</span>` : ""}<b>${esc(v.titulo)}</b><small>${pieVideo(v)}</small></a>`;
 const filaVideo = (v) => `<li><a href="${enlaceVideo(v)}" rel="noopener"><b>${esc(v.titulo)}</b><small>${pieVideo(v)}</small></a></li>`;
