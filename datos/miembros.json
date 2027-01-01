@@ -12,7 +12,8 @@
     "instagram": "https://www.instagram.com/rotaryinline/",
     "coches": [
       "bmw-e39"
-    ]
+    ],
+    "corto": "Omega para el club. En los coches encontró el silencio de la mente."
   },
   {
     "id": "mario",
@@ -31,7 +32,8 @@
     "instagram": "https://www.instagram.com/terrizamario/",
     "coches": [
       "mazda-rx8"
-    ]
+    ],
+    "corto": "Terri para el club. Gran fan de la mecánica."
   },
   {
     "id": "dani",
@@ -45,7 +47,8 @@
     "instagram": "https://www.instagram.com/d_de_anyy/",
     "coches": [
       "hyundai-i20n-dani"
-    ]
+    ],
+    "corto": "De Madrid. De pequeño imaginaba historias con coches a escala."
   },
   {
     "id": "anna",
@@ -59,7 +62,8 @@
     "instagram": "",
     "coches": [
       "opel-astra-tt"
-    ]
+    ],
+    "corto": "Se ha ido interesando por el motor acompañando a Pepe."
   },
   {
     "id": "barbas",
@@ -74,7 +78,8 @@
     "instagram": "https://www.instagram.com/alerf2002/",
     "coches": [
       "ford-fiesta-st-line"
-    ]
+    ],
+    "corto": "No puede evitar quedarse mirando cuando se oye un buen motor."
   },
   {
     "id": "obed",
@@ -89,7 +94,8 @@
     "coches": [
       "hyundai-i20n-obed",
       "honda-civic"
-    ]
+    ],
+    "corto": ""
   },
   {
     "id": "javi",
@@ -103,6 +109,7 @@
     "instagram": "",
     "coches": [
       "honda-s2000"
-    ]
+    ],
+    "corto": ""
   }
 ]

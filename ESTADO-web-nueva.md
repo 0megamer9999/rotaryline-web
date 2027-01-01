@@ -1,30 +1,37 @@
-# Web nueva del club (31 dic 2026)
+# Web nueva del club (segunda vuelta, 1 ene 2027)
 
 Rama `web-nueva`, solo en este equipo. **No está publicada**: rotaryline.es sigue con la de antes. Pepe la revisa junto con Garaje 0.13.
 
 - Verla: doble clic en `vista/index.html` (o `py -3 servir.py` → http://localhost:4180).
 - Rehacerla: `node construir.mjs` → `vista/` (solo español). `node construir.mjs --publicar` → `docs/` (diez idiomas; **solo con orden de Pepe**).
 
-## Qué ha cambiado
-- Páginas por persona (`gente/pepe.html`…) en vez de por coche. Las direcciones antiguas `coches/*.html` llevan a su dueño.
-- Emblema original (el del tapamatrículas) en lugar del cromado.
-- Mismos colores, letra y esquinas rectas que Garaje 0.13. Fuera degradados, brillos, animaciones de entrada y texto encima de las fotos.
-- Dibujo del motor de cada coche: un círculo por cilindro y dos rotores para el RX-8.
-- Vídeos: los 17 del canal con título, fecha y duración exactos. El recap (3 ene) está metido y sale solo al generar la web desde ese día.
-- Eventos como cartel; al pasar la fecha se quita solo.
-- Garaje con tres capturas reales de la 0.13 sobre el garaje de ejemplo. «Cómo instalarlo» tiene su página.
-- Talleres con dos capturas (datos inventados) y botón de correo para apuntarse a la prueba.
-- Al compartir un enlace sale una imagen propia de cada página.
+## Lo que pidió Pepe el 1 ene y cómo ha quedado
+- **Barra:** bloque liso con el emblema dentro, en el rojo vivo de la web original (`#ff1a0a`). El primer apartado es «El club».
+- **Principal = el club:** mosaico de los ocho coches, el nombre, «Quiénes somos» y «Nuestra filosofía» con los textos originales enteros (ya no hay página aparte de cómo conducimos), «Siete amigos y ocho coches» con una frase pequeña bajo cada foto, el último vídeo y «Próximo evento». Garaje ya no sale en la principal.
+- **Personas:** la ficha del coche y las modificaciones van antes de las fotos; después, los vídeos y dónde encontrarnos.
+- **Eventos:** «Siguiente evento» o «Siguientes eventos» según los que haya. El primero sale en grande y los demás en lista; al pasar uno, sube el siguiente solo.
+- **Garaje:** primero por qué existe (texto original) con su vídeo, luego qué trae con seis capturas que se agrandan, y cómo instalarlo en la misma página.
+- **Talleres:** franjas separadas y «¿Quieres probarlo?» al final.
+- **Vídeos y Contacto:** sin tocar.
+
+## Animaciones (le gustan: no quitarlas)
+- Dos rotores girando y seis pistones en la portada; al lado de cada coche, su motor en pequeño (1-5-3-6-2-4, 1-3-4-2 o 1-2-3), que acelera al pasar por encima.
+- El circuito, con un coche por cada uno que va, de su color (`pintura` en `datos/coches.json`); frenan en las curvas. Vale para cualquier evento con `trazado`.
+- Fotos de la portada que entran y respiran, vídeo de la carretera detrás de la filosofía, y textos que entran al bajar.
+- Todo se para con «reducir movimiento» y sin JavaScript la web se lee entera.
 
 ## Provisional
-- **Foto de portada:** `portada` en `datos/club.json`. Cuando esté la de grupo, se copia a `estatico/img/fotos/` y se cambia ahí la ruta (y `enfoque`, `enfoque_movil`, `alt`).
+- **Foto de grupo:** cuando la haya, sustituye al mosaico en `plantillas/inicio.html`. Las del mosaico salen de `mosaico` en `datos/coches.json` (`py -3 material/preparar.py mosaico`).
 - **Retratos de Obed, el Barbas y Javi:** ahora sale su coche. Se cambia `foto` en `datos/miembros.json`.
-- **Obed y Javi** no tienen texto: su página solo lleva fotos. Se rellenan `texto` y `cita`, y `texto` y `ficha` de su coche en `datos/coches.json`.
+- **Obed y Javi** no tienen texto: se rellenan `corto`, `texto` y `cita`, y `texto` y `ficha` de su coche.
+- **i20 de Obed:** sin dibujo de motor hasta aclarar cuál lleva (Pepe dijo «4 cilindros, microhíbrido», y el microhíbrido que conocemos del i20 es el 1.0 de tres). Se pone en `cilindros`.
+- La captura del paso 4 de Windows enseña el nombre de archivo de la 0.7.0.
 
 ## Falta
-1. Que Pepe dé por buenos los textos en español.
-2. Traducir unos 238 textos a los otros idiomas: `node construir.mjs --publicar --faltan` deja la lista en `idiomas/faltan-*.json`.
-3. Publicar: unir `web-nueva` a `main`, generar `docs/` y subir. Las descargas de Garaje apuntan siempre a la última versión.
+1. Que Pepe dé por buena la web.
+2. Traducir unos 245 textos: `node construir.mjs --publicar --faltan` deja la lista en `idiomas/faltan-*.json`. Los de «Quiénes somos» y la filosofía ya estaban traducidos.
+3. Publicar: unir `web-nueva` a `main`, generar `docs/` y subir, con su orden.
 
 ## Comprobado
-Las 21 páginas a 375, 1000, 1440 y 1920 px: sin desbordes, imágenes rotas ni enlaces internos muertos (`W:\Claude\web-informe-ia\mirar-web.mjs`). Menús, reproductor, tutoriales, redirecciones y eventos pasados (`probar-web.mjs`). La versión con idiomas se probó en una copia aparte, con los textos nuevos aún en español.
+Las 19 páginas a 375, 1000, 1440 y 1920 px, sin desbordes, imágenes rotas ni enlaces muertos (`W:\Claude\web-informe-ia\mirar-web.mjs`); 21 pruebas de lo que se pulsa y se mueve (`probar-web.mjs`); siete eventos inventados y la versión con idiomas, en una copia aparte.
+Capturas del programa: `servir-garaje.mjs` y `garaje-ejemplo.mjs`, en la misma carpeta.

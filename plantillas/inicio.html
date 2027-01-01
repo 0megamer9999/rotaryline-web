@@ -1,34 +1,47 @@
-<section class="portada" style="--foco:{{enfoque}};--foco-movil:{{enfoque_movil}}">
-{{portada}}
-<div class="banda"><div class="ancho"><h1>{{titulo}}</h1><p class="grande">{{texto}}</p></div></div>
+<section class="cubierta">
+<div class="mosaico">
+{{mosaico}}
+</div>
+<div class="banda"><div class="ancho nombre">
+<div><h1>{{titulo}}</h1><p class="grande">{{lema}}</p></div>
+<div class="motores">{{rotativo}}{{en_linea}}</div>
+</div></div>
 </section>
 
-<section class="gente" id="gente" aria-label="La gente">
+<section class="tramo" id="quienes-somos">
+<div class="ancho historia">
+<h2 class="gigante">Quiénes somos</h2>
+<div class="relato">
+{{quienes}}
+</div>
+</div>
+</section>
+
+<section class="tramo filosofia" id="filosofia">
+<video src="{{video_fondo}}" poster="{{cartel_fondo}}" muted loop playsinline preload="none" data-fondo aria-hidden="true" tabindex="-1"></video>
+<div class="ancho">
+<h2 class="gigante" data-anim>Nuestra filosofía</h2>
+<div class="credo">
+{{filosofia}}
+</div>
+</div>
+</section>
+
+<section class="tramo gente" id="gente">
+<div class="ancho"><h2 class="gigante" data-anim>{{gente_titulo}}</h2></div>
 <ul>
 {{gente}}
 </ul>
 </section>
 
-<section class="ancho ahora">
-<div><h2>El último vídeo</h2>
+<section class="tramo claro">
+<div class="ancho ahora">
+<div data-anim><h2>El último vídeo</h2>
 {{video}}
 <p><a href="redes.html">Todos los vídeos</a></p></div>
 <!--si:evento-->
-<div class="hueco-evento"><h2>Lo próximo</h2>
+<div class="hueco-evento" data-anim><h2>Próximo evento</h2>
 {{evento}}</div>
 <!--/si:evento-->
-</section>
-
-<section class="ancho partida" id="quienes-somos">
-<div><h2>Quiénes somos</h2>
-{{quienes}}
-<p><a href="como-conducimos.html">Cómo conducimos</a></p></div>
-<div>{{quienes_foto}}</div>
-</section>
-
-<section class="ancho programa">
-<h2>Garaje</h2>
-<p class="grande">Es el programa con el que llevamos el mantenimiento de nuestros coches. Lo hicimos para nosotros y es gratis para quien lo quiera.</p>
-<a class="captura" href="garaje.html">{{captura}}</a>
-<p class="acciones"><a class="boton rojo" href="{{tienda}}" rel="noopener">Bajarlo de la Microsoft Store</a> <a href="garaje.html">Qué trae</a> <a href="instalar.html">También en Android</a></p>
+</div>
 </section>

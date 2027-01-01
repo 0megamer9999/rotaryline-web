@@ -49,6 +49,9 @@ const imagen = (raiz, ruta, alt, { enfoque, prisa = false, clase = "" } = {}) =>
   return `<img src="${raiz}${esc(ruta)}" alt="${esc(alt)}" width="${w}" height="${h}"${clase ? ` class="${clase}"` : ""}${enfoque ? ` style="object-position:${esc(enfoque)}"` : ""}${prisa ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 };
 
+/** Una imagen pequeña que al pulsarla se abre grande (sin JavaScript, se abre el archivo). */
+const ampliable = (raiz, ruta, alt, clase = "mini") => `<a class="${clase}" href="${raiz}${esc(ruta)}" data-ampliar>${imagen(raiz, ruta, alt)}</a>`;
+
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const partir = (f) => f.split("-").map(Number);
 const fechaTexto = (f) => { const [a, m, d] = partir(f); return `${d} de ${MESES[m - 1]} de ${a}`; };
@@ -65,21 +68,29 @@ function rotuloCoche(c) {
   const ano = /\d{4}/.exec(dato(c, "Año"))?.[0], km = dato(c, "Kilómetros");
   return [nombreCoche(c) + (ano ? ` de ${ano}` : ""), km && (/aprox/.test(km) ? `unos ${km.split(",")[0]} km` : `${km} km`)].filter(Boolean).join(" · ");
 }
-/** La firma de motor: un círculo por cilindro o un rotor por cámara. */
-const NUMEROS = ["", "un", "dos", "tres", "cuatro", "cinco", "seis"];
+/** La firma de motor: un círculo por cilindro, que se enciende en su orden de encendido, o un rotor girando por cámara. */
+const NUMEROS = ["", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete"];
+const ORDEN = { 3: [1, 2, 3], 4: [1, 3, 4, 2], 6: [1, 5, 3, 6, 2, 4] };
+/** Cámara de verdad: epitrocoide con R/e = 7, como la del 13B; el rotor gira sobre su centro un tercio de lo que gira el eje. */
+function camara(x, y, R, fase) {
+  const e = R / 7, n2 = (v) => v.toFixed(2);
+  const caja = Array.from({ length: 73 }, (_, k) => { const a = (k / 72) * 2 * Math.PI; return `${n2(x + R * Math.cos(a) + e * Math.cos(3 * a))} ${n2(y + R * Math.sin(a) + e * Math.sin(3 * a))}`; }).join("L");
+  const v = [0, 1, 2].map((k) => `${n2(R * .985 * Math.cos((k * 2 * Math.PI) / 3))} ${n2(R * .985 * Math.sin((k * 2 * Math.PI) / 3))}`), r = n2(R * 2.25);
+  return `<path d="M${caja}Z"/><g transform="translate(${x} ${y})"><g class="eje" style="--fase:${fase}"><g transform="translate(${n2(e)} 0)"><g class="rotor" style="--fase:${fase}"><path class="macizo" d="M${v[0]}A${r} ${r} 0 0 1 ${v[1]}A${r} ${r} 0 0 1 ${v[2]}A${r} ${r} 0 0 1 ${v[0]}Z"/><circle class="hueco" r="${n2(R * .3)}"/></g></g></g></g>`;
+}
 function firma(c) {
   if (!c?.cilindros) return "";
-  const rotor = String(c.cilindros).endsWith("r"), n = parseInt(c.cilindros, 10), paso = rotor ? 33 : 24;
+  const rotor = String(c.cilindros).endsWith("r"), n = parseInt(c.cilindros, 10), paso = rotor ? 30 : 24;
   const dibujo = Array.from({ length: n }, (_, i) => {
-    const x = (rotor ? 16 : 12) + i * paso;
-    if (!rotor) return `<circle cx="${x}" cy="12" r="9.5"/>`;
-    const camara = Array.from({ length: 49 }, (_, k) => { const t = (k / 48) * 2 * Math.PI; return `${(x + 12.2 * Math.cos(t) + 1.9 * Math.cos(3 * t)).toFixed(1)} ${(12 + 9.2 * Math.sin(t) + 1.2 * Math.sin(3 * t)).toFixed(1)}`; }).join("L");
-    const v = [0, 1, 2].map((k) => { const t = (i ? Math.PI : 0) + (k * 2 * Math.PI) / 3; return `${(x + 8.2 * Math.cos(t)).toFixed(1)} ${(12 + 8.2 * Math.sin(t)).toFixed(1)}`; });
-    return `<path d="M${camara}Z"/><path class="macizo" d="M${v[0]}A14.2 14.2 0 0 1 ${v[1]}A14.2 14.2 0 0 1 ${v[2]}A14.2 14.2 0 0 1 ${v[0]}Z"/>`;
+    const x = (rotor ? 14 : 12) + i * paso;
+    return rotor ? camara(x, 12, 11, i / 2) : `<circle cx="${x}" cy="12" r="9.5"/><circle class="chispa" cx="${x}" cy="12" r="6" style="--fase:${(ORDEN[n].indexOf(i + 1) / n).toFixed(3)}"/>`;
   }).join("");
-  const w = rotor ? n * paso - 1 : n * paso;
+  const w = rotor ? n * paso - 2 : n * paso;
   return `<svg class="firma" viewBox="0 0 ${w} 24" width="${w}" height="24" role="img" aria-label="Motor de ${NUMEROS[n]} ${rotor ? "rotores" : "cilindros en línea"}">${dibujo}</svg>`;
 }
+/** Los dos motores del nombre, en la portada: dos rotores y seis cilindros con sus pistones (1-5-3-6-2-4). */
+const motorRotativo = `<svg class="motor" viewBox="0 0 124 60" role="img" aria-label="Motor rotativo de dos rotores, girando">${camara(31, 30, 25, 0)}${camara(93, 30, 25, .5)}</svg>`;
+const motorEnLinea = `<svg class="motor" viewBox="0 0 150 60" role="img" aria-label="Motor de seis cilindros en línea, con los pistones subiendo y bajando">${[0, 1, 2, 3, 4, 5].map((i) => { const x = 3 + i * 24.6, f = (ORDEN[6].indexOf(i + 1) / 6).toFixed(3); return `<g style="--fase:${f}"><rect class="explosion" x="${x + 1}" y="5" width="19" height="24"/><g class="piston"><path class="macizo" d="M${x + 1.6} 9h17.8v14h-17.8z"/><path class="aros" d="M${x + 1.6} 12.4h17.8M${x + 1.6} 15.6h17.8"/><path class="biela" d="M${x + 10.5} 23v12"/></g><path d="M${x} 57V4h21v53"/></g>`; }).join("")}</svg>`;
 
 // ---------------------------------------------------------------- piezas comunes
 const NOMBRE_RED = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
@@ -90,9 +101,9 @@ function menuHtml(raiz, actual) {
     const aqui = m.pagina === actual ? ' aria-current="page"' : "";
     const href = `${raiz}${m.pagina}.html${m.ancla ? `#${m.ancla}` : ""}`;
     if (!m.desplegable) return `<li><a href="${href}"${aqui}>${esc(m.texto)}</a></li>`;
-    const partes = m.desplegable === "gente"
-      ? [...gente.map((p) => [`gente/${p.id}.html`, p.nombre, juntar(susCoches(p).map(nombreCoche))]), ["como-conducimos.html", "Cómo conducimos", ""]]
-      : [["garaje.html", "Qué trae", ""], ["instalar.html", "Cómo instalarlo", ""], ["tutoriales.html", "Tutoriales", ""]];
+    const partes = m.desplegable === "club"
+      ? [["index.html#quienes-somos", "Quiénes somos", ""], ["index.html#filosofia", "Nuestra filosofía", ""], ...gente.map((p) => [`gente/${p.id}.html`, p.nombre, juntar(susCoches(p).map(nombreCoche))])]
+      : [["garaje.html#por-que", "Por qué existe", ""], ["garaje.html#que-trae", "Qué trae", ""], ["garaje.html#instalar", "Cómo instalarlo", ""], ["tutoriales.html", "Tutoriales", ""]];
     return `<li class="con-sub"><a href="${href}"${aqui}>${esc(m.texto)}</a><button class="abre-sub" type="button" aria-expanded="false" aria-label="Mostrar ${esc(m.texto)}"><svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
 <ul class="submenu">${partes.map(([h, a, b]) => `<li><a href="${raiz}${h}">${esc(a)}${b ? ` <span>${esc(b)}</span>` : ""}</a></li>`).join("")}</ul></li>`;
   }).join("\n");
@@ -139,45 +150,57 @@ const videoGrande = (v) => `<button class="fachada" type="button" data-marco="ht
 const ultimo = videos.find((v) => v.foto);
 
 // ---------------------------------------------------------------- eventos
-const trazado = (e) => (e.trazado?.d ? `<svg class="trazado" viewBox="${esc(e.trazado.caja)}" fill="none" role="img" aria-label="Trazado del ${esc(e.trazado.nombre)}"><path d="${esc(e.trazado.d)}"/></svg>` : "");
+/** Un coche visto desde arriba, mirando a la derecha y centrado en 0,0. */
+const cochecito = (color) => `<path class="chapa" fill="${esc(color)}" d="M-4 -1.35Q-4.1 -1.75 -3.5 -1.8L-1 -1.9L2.6 -1.75Q4 -1.6 4.2 -.7V.7Q4 1.6 2.6 1.75L-1 1.9L-3.5 1.8Q-4.1 1.75 -4 1.35Z"/><path class="luna" d="M1.7 -1.35Q2.3 0 1.7 1.35L.7 1.1Q1 0 .7 -1.1ZM-2.9 -1.25L-2.1 -1.05V1.05L-2.9 1.25Z"/><path class="faros" d="M3.35 -1.45l.6 .35v.5M3.35 1.45l.6 -.35v-.5"/><path class="pilotos" d="M-3.95 -1.3v.7M-3.95 1.3v-.7"/>`;
+const iconoCoche = (c) => (c.pintura ? `<svg class="cochecito" viewBox="-4.8 -2.4 9.6 4.8" aria-hidden="true">${cochecito(c.pintura)}</svg>` : "");
+const vanA = (e) => e.asistentes.map((x) => [personaDe(x.miembro), cocheDe(x.coche)]).filter(([p, c]) => p && c);
+/** El circuito, con los coches de los que van. Aquí quedan en fila; sitio.js los pone a rodar. */
+function trazado(e) {
+  if (!e.trazado?.d) return "";
+  const pts = [...e.trazado.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const suyos = vanA(e).map(([, c]) => c).filter((c) => c.pintura), largo = pts.map((p, i) => { const q = pts[(i + 1) % pts.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); });
+  const en = (s) => { let i = 0; while (s > largo[i] && i < pts.length - 1) s -= largo[i++]; const p = pts[i], q = pts[(i + 1) % pts.length], k = s / (largo[i] || 1); return `translate(${(p[0] + (q[0] - p[0]) * k).toFixed(1)} ${(p[1] + (q[1] - p[1]) * k).toFixed(1)}) rotate(${((Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI).toFixed(1)})`; };
+  const d = esc(e.trazado.d), total = largo.reduce((a, b) => a + b, 0);
+  return `<svg class="trazado" viewBox="${esc(e.trazado.caja)}" fill="none" role="img" aria-label="Trazado del ${esc(e.trazado.nombre)}, con los coches que van dando vueltas"><path class="borde" d="${d}"/><path class="asfalto" d="${d}"/>${suyos.map((c, i) => `<g class="rueda" transform="${en(total * .36 - i * 11)}">${cochecito(c.pintura)}</g>`).join("")}</svg>`;
+}
 function diasEvento(e) {
   const [a, m, d] = partir(e.fecha), [, m2, d2] = partir(e.fecha_fin ?? e.fecha);
   return { dias: d === d2 && m === m2 ? `${d}` : m === m2 ? `${d}–${d2}` : `${d}`, mes: MESES[m - 1], ano: a };
 }
 const vigentes = eventos.filter((e) => (e.fecha_fin ?? e.fecha) >= HOY);
-const cartel = (e) => {
-  const { dias, mes, ano } = diasEvento(e);
-  const van = e.asistentes.map((x) => [personaDe(x.miembro), cocheDe(x.coche)]).filter(([p, c]) => p && c);
-  return `<article class="cartel" data-hasta="${esc(e.fecha_fin ?? e.fecha)}">
-<div class="cartel-texto">
+const cartel = (e, i) => {
+  const { dias, mes, ano } = diasEvento(e), van = vanA(e);
+  return `<article class="cartel${i ? "" : " primero"}" data-hasta="${esc(e.fecha_fin ?? e.fecha)}">
 <p class="cartel-fecha"><b>${dias}</b> <span>${mes} ${ano}</span></p>
+<div class="cartel-texto">
 <h2>${esc(e.nombre)}</h2>
 <p class="grande">${esc(e.trazado?.nombre ?? e.lugar)}</p>
-<p>${esc(e.nota)}</p>
+${e.nota ? `<p>${esc(e.nota)}</p>` : ""}
 ${e.enlace ? `<p><a href="${esc(e.enlace)}" rel="noopener">La web del evento</a></p>` : ""}
 </div>
 ${trazado(e)}
-<div class="van"><h3>Vamos ${NUMEROS[van.length] ?? van.length}</h3><ul>${van.map(([p, c]) => `<li><a href="gente/${p.id}.html">${imagen("", p.foto, "", { enfoque: p.tira })}<b>${esc(p.nombre)}</b><small>${esc(nombreCoche(c))}</small></a></li>`).join("")}</ul></div>
+${van.length ? `<div class="van"><h3>${van.length > 1 ? `Vamos ${NUMEROS[van.length] ?? van.length}` : "Va uno"}</h3><ul>${van.map(([p, c]) => `<li><a href="gente/${p.id}.html">${imagen("", p.foto, "", { enfoque: p.tira })}<b>${esc(p.nombre)}</b><small>${esc(nombreCoche(c))}</small>${iconoCoche(c)}</a></li>`).join("")}</ul></div>` : ""}
 ${e.trazado?.credito ? `<p class="credito">${esc(e.trazado.credito)}</p>` : ""}
 </article>`;
 };
+/** «Siguiente evento» o «Siguientes eventos», según los que queden; sitio.js lo repasa con la fecha del día. */
+const tituloEventos = (n) => [["0", "Eventos"], ["1", "Siguiente evento"], ["2", "Siguientes eventos"]].map(([k, x]) => `<span data-cuantos="${k}"${String(Math.min(n, 2)) === k ? "" : " hidden"}>${x}</span>`).join("");
 
 // ---------------------------------------------------------------- inicio
 {
-  const p = club.portada, sig = vigentes[0];
+  const sig = vigentes[0];
   pagina({
     ruta: "index.html", clave: "index", titulo: club.nombre,
     contenido: quitar(usar("inicio", {
-      portada: imagen("", p.foto, p.alt, { prisa: true }),
-      enfoque: esc(p.enfoque), enfoque_movil: esc(p.enfoque_movil),
-      titulo: esc(p.titulo), texto: esc(p.texto),
-      gente: gente.map((m) => `<li><a href="gente/${m.id}.html"><span class="marco">${imagen("", m.foto, m.alt, { enfoque: m.tira })}</span><b>${esc(m.nombre)}</b><small>${esc(juntar(susCoches(m).map(nombreCoche)))}</small>${susCoches(m).every((c) => c.cilindros) ? susCoches(m).map(firma).join("") : ""}</a></li>`).join("\n"),
+      mosaico: coches.map((c, i) => { const p = personaDe(c.dueno); return `<a href="gente/${p.id}.html" style="--i:${i}">${imagen("", c.mosaico.foto, `${nombreCoche(c)} de ${p.nombre}`.replace("de El ", "del "), { enfoque: c.mosaico.enfoque, prisa: true })}<span><b>${esc(p.nombre)}</b> ${esc(nombreCoche(c))}</span></a>`; }).join("\n"),
+      titulo: conMarca(club.portada.titulo), lema: esc(club.portada.lema), rotativo: motorRotativo, en_linea: motorEnLinea,
+      quienes: club.quienes_somos.map((x, i) => `<p${i ? "" : ' class="entradilla"'} data-anim>${conMarca(x)}</p>`).join("\n"),
+      video_fondo: esc(club.filosofia_video), cartel_fondo: esc(club.filosofia_video.replace(/\.mp4$/, ".jpg")),
+      filosofia: club.filosofia.map((x) => `<div><h3 data-anim>${esc(x.titulo)}</h3>\n${x.parrafos.map((y) => `<p data-anim>${esc(y)}</p>`).join("\n")}</div>`).join("\n"),
+      gente_titulo: esc(club.gente_titulo),
+      gente: gente.map((m, i) => `<li data-anim style="--i:${i}"><a href="gente/${m.id}.html"><span class="marco">${imagen("", m.foto, m.alt, { enfoque: m.tira })}</span><b>${esc(m.nombre)}</b><small>${esc(juntar(susCoches(m).map(nombreCoche)))}</small>${susCoches(m).every((c) => c.cilindros) ? susCoches(m).map(firma).join("") : ""}${m.corto ? `<span class="corto">${esc(m.corto)}</span>` : ""}</a></li>`).join("\n"),
       video: fichaVideo(ultimo),
       evento: sig ? (() => { const { dias, mes, ano } = diasEvento(sig); return `<a class="prox" href="eventos.html" data-hasta="${esc(sig.fecha_fin ?? sig.fecha)}">${trazado(sig)}<span><b class="prox-fecha">${dias} ${mes}</b><b class="prox-nombre">${esc(sig.nombre)}</b><small>${esc(sig.trazado?.nombre ?? sig.lugar)}, ${ano}. Vamos ${esc(juntar(sig.asistentes.map((x) => personaDe(x.miembro)?.nombre).filter(Boolean)))}.</small></span></a>`; })() : "",
-      quienes: club.quienes_somos.map((x) => `<p>${conMarca(x)}</p>`).join("\n"),
-      quienes_foto: imagen("", club.quienes_foto.archivo, club.quienes_foto.alt),
-      captura: imagen("", "img/programa/avisos.webp", "La pantalla de avisos de Garaje, ordenada por lo que antes toca"),
-      tienda: esc(club.garaje.descarga_tienda),
     }), [!sig && "evento"].filter(Boolean)),
   });
 }
@@ -195,7 +218,7 @@ for (const p of gente) {
   const van = vigentes.filter((e) => e.asistentes.some((x) => x.miembro === p.id));
   const yo = p.nombre.replace(/^El /, "el ");
   const deQuien = /^el /.test(yo) ? `del ${yo.slice(3)}` : `de ${yo}`;
-  const pares = fotos.map((f) => { const [w, h] = medidas(f.archivo); return `<a href="${raiz}${esc(f.archivo)}"${h > w * 1.05 ? ' class="alta"' : ""}>${imagen(raiz, f.archivo, f.alt)}</a>`; });
+  const pares = fotos.map((f) => { const [w, h] = medidas(f.archivo); return ampliable(raiz, f.archivo, f.alt, h > w * 1.05 ? "alta" : ""); });
   pagina({
     ruta: `gente/${p.id}.html`, raiz, titulo: p.nombre, og: p.id,
     descripcion: p.cita ? `${p.nombre} y su ${juntar(suyos.map(nombreCoche))}: «${p.cita}»` : `${p.nombre} y ${suyos.length > 1 ? "sus coches" : "su coche"}: ${juntar(suyos.map(nombreCoche))}.`,
@@ -223,14 +246,6 @@ for (const p of gente) {
 }
 
 // ---------------------------------------------------------------- el resto
-pagina({
-  ruta: "como-conducimos.html", clave: "index", titulo: "Cómo conducimos",
-  descripcion: "Nos gusta correr, pero no a costa de los demás. Cómo conducimos y qué entendemos por un proyecto de coche.",
-  contenido: usar("como-conducimos", {
-    video: esc(club.conducimos_video), cartel: esc(club.conducimos_video.replace(/\.mp4$/, ".jpg")),
-    partes: club.conducimos.map((x) => `<section><h2>${esc(x.titulo)}</h2>\n${parrafos(x.parrafos)}</section>`).join("\n"),
-  }),
-});
 {
   const resto = videos.filter((v) => v !== ultimo);
   pagina({
@@ -247,37 +262,44 @@ pagina({
 pagina({
   ruta: "eventos.html", clave: "eventos", titulo: "Eventos", og: "eventos",
   descripcion: vigentes[0] ? `El próximo: ${vigentes[0].nombre}, ${vigentes[0].fecha_texto}, en ${vigentes[0].trazado?.nombre ?? vigentes[0].lugar}.` : "Los eventos a los que vamos.",
-  contenido: usar("eventos", { eventos: vigentes.map(cartel).join("\n"), oculto: vigentes.length ? " hidden" : "", instagram: esc(club.redes.instagram.url) }),
+  contenido: usar("eventos", { titulo: tituloEventos(vigentes.length), eventos: vigentes.map(cartel).join("\n"), oculto: vigentes.length ? " hidden" : "", instagram: esc(club.redes.instagram.url) }),
 });
 const descargas = { tienda: esc(club.garaje.descarga_tienda), windows: esc(club.garaje.descarga_windows), android: esc(club.garaje.descarga_android) };
+const videoGaraje = videos.find((v) => /Garaje/.test(v.titulo) && v.foto);
+const pasoI = (sistema, lista) => lista.map(([texto, captura, alt]) => {
+  const ruta = `img/instalar/${sistema}-${captura}.webp`;
+  return `<li><p>${texto}</p>${captura ? ampliable("", ruta, alt) : ""}</li>`;
+}).join("\n");
 pagina({
   ruta: "garaje.html", clave: "garaje", titulo: "Garaje", og: "garaje",
-  descripcion: "El programa gratuito con el que llevamos el mantenimiento de nuestros coches: qué toca, cuándo y qué pieza lleva. Para Windows y Android.",
+  descripcion: "El programa del club, gratuito, para llevar el mantenimiento de tus coches y motos: qué toca, cuándo y qué pieza lleva. Para Windows y Android.",
   contenido: usar("garaje", {
-    ...descargas, youtube: `https://youtu.be/${videos.find((v) => /Garaje/.test(v.titulo)).id}`,
-    cap_avisos: imagen("", "img/programa/avisos.webp", "Avisos: tres trabajos que ya tocan, tres para pronto y tres con margen", { prisa: true }),
-    cap_historial: imagen("", "img/programa/historial.webp", "Historial de un BMW E39, con la fecha y los kilómetros de cada trabajo"),
-    cap_manual: imagen("", "img/programa/manual.webp", "Manual de un BMW E39: dónde está cada filtro y qué hay que vigilar"),
-  }),
-});
-const paso = (nombre, alt, clase = "dialogo") => (existsSync(join(AQUI, "estatico", "img", "instalar", `${nombre}.webp`)) ? `<figure class="captura${clase ? ` ${clase}` : ""}">${imagen("", `img/instalar/${nombre}.webp`, alt)}</figure>` : "");
-pagina({
-  ruta: "instalar.html", clave: "garaje", titulo: "Cómo instalar Garaje", og: "garaje",
-  descripcion: "Garaje, paso a paso: en Windows, desde la Microsoft Store o con el instalador, y en Android.",
-  contenido: usar("instalar", {
-    ...descargas,
-    w3: paso("windows-3-mas-informacion", "Aviso «Windows protegió su PC», con «Más información» señalado"),
-    w4: paso("windows-4-ejecutar", "El mismo aviso, con «Ejecutar de todas formas» señalado"),
-    w5: paso("windows-5-siguiente", "Bienvenida del instalador, con «Siguiente» señalado"),
-    w6: paso("windows-6-siguiente", "Instalación completada, con «Siguiente» señalado"),
-    w7: paso("windows-7-terminar", "Final del instalador, con «Terminar» señalado"),
-    a2: paso("android-2-descargar", "El navegador pregunta si quieres descargar el archivo", "movil"),
-    a3: paso("android-3-notificacion", "Aviso de «Archivo descargado»", "movil"),
-    a4: paso("android-4-abrir-con", "«Abrir con», con «Instalador de paquetes» elegido", "movil"),
-    a5: paso("android-5-instalar", "«¿Instalar esta aplicación?», con «Instalar» señalado", "movil"),
-    a6: paso("android-6-mas-detalles", "Aviso de Google Play Protect, con «Más detalles» señalado", "movil"),
-    a7: paso("android-7-instalar-sin-analizar", "«Instalar sin analizar» señalado", "movil"),
-    a8: paso("android-8-permitir-y-qr", "La app abierta, con «Leer el QR» señalado", "movil"),
+    ...descargas, video: videoGrande(videoGaraje), video_titulo: esc(videoGaraje.titulo), youtube: esc(club.redes.youtube.url),
+    c_inicio: ampliable("", "img/programa/inicio.webp", "Mi garaje, con dos coches y los próximos trabajos de los dos"),
+    c_avisos: ampliable("", "img/programa/avisos.webp", "Avisos: tres trabajos que ya tocan, tres para pronto y tres con margen"),
+    c_manual: ampliable("", "img/programa/manual.webp", "Manual de un BMW E39: dónde está cada filtro y qué hay que vigilar"),
+    c_historial: ampliable("", "img/programa/historial.webp", "Historial de un BMW E39, con la fecha y los kilómetros de cada trabajo"),
+    c_ficha: ampliable("", "img/programa/ficha.webp", "Ficha de un BMW E39: kilómetros, próximos trabajos y lo que hace falta comprar"),
+    c_documentos: ampliable("", "img/programa/documentos.webp", "Documentos de un coche, con la fecha en que caduca cada uno"),
+    pasos_windows: pasoI("windows", [
+      [`Baja <a href="${esc(club.garaje.descarga_windows)}" rel="noopener">el instalador</a>.`],
+      ["Cuando termine, haz doble clic en el archivo. Está en la carpeta Descargas."],
+      ["Windows puede avisarte con una ventana azul. Es normal en programas pequeños que aún no tienen firma digital de pago. Pulsa <b>Más información</b>.", "3-mas-informacion", "Aviso «Windows protegió su PC», con «Más información» señalado"],
+      ["Pulsa <b>Ejecutar de todas formas</b>.", "4-ejecutar", "El mismo aviso, con «Ejecutar de todas formas» señalado"],
+      ["Se abre el instalador. Pulsa <b>Siguiente</b>.", "5-siguiente", "Bienvenida del instalador, con «Siguiente» señalado"],
+      ["Cuando ponga «Instalación completada», pulsa <b>Siguiente</b> otra vez.", "6-siguiente", "Instalación completada, con «Siguiente» señalado"],
+      ["Pulsa <b>Terminar</b> y el programa se abre solo.", "7-terminar", "Final del instalador, con «Terminar» señalado"],
+    ]),
+    pasos_android: pasoI("android", [
+      [`Desde el móvil, baja <a href="${esc(club.garaje.descarga_android)}" rel="noopener">la app (.apk)</a>. También puedes leer el QR que te enseña el programa del ordenador.`],
+      ["El navegador pregunta si quieres descargar el archivo: pulsa <b>Descargar</b>.", "2-descargar", "El navegador pregunta si quieres descargar el archivo"],
+      ["Toca el aviso de <b>Archivo descargado</b>. Si se te ha ido, está en la carpeta Descargas.", "3-notificacion", "Aviso de «Archivo descargado»"],
+      ["Si te pregunta con qué abrirlo, elige <b>Instalador de paquetes</b>. Si Android te pide permiso para instalar desde el navegador, dáselo.", "4-abrir-con", "«Abrir con», con «Instalador de paquetes» elegido"],
+      ["Pulsa <b>Instalar</b>.", "5-instalar", "«¿Instalar esta aplicación?», con «Instalar» señalado"],
+      ["Google Play Protect avisa de que no conoce la app. Pulsa <b>Más detalles</b>.", "6-mas-detalles", "Aviso de Google Play Protect, con «Más detalles» señalado"],
+      ["Pulsa <b>Instalar sin analizar</b>, o <b>Analizar app</b> si prefieres que Google la revise antes.", "7-instalar-sin-analizar", "«Instalar sin analizar» señalado"],
+      ["Abre la app y pulsa <b>Permitir</b>. En el ordenador ve a <b>Ajustes → Móvil → Enseñar el QR</b> y, en el móvil, pulsa <b>Leer el QR</b>.", "8-permitir-y-qr", "La app abierta, con «Leer el QR» señalado"],
+    ]),
   }),
 });
 pagina({
@@ -302,8 +324,8 @@ ${x.pasos.filter((s) => !s.solo_local).map((s) => {
     descripcion: "Quién lleva cada coche, qué le falta a cada trabajo y qué pieza está por pedir. Está en pruebas: si tienes un taller, escríbenos.",
     contenido: usar("taller", {
       correo: esc(club.correo), escribir: `mailto:${esc(club.correo)}?subject=${asunto}&amp;body=${texto}`,
-      cap_tablero: imagen("", "img/programa/taller.webp", "El tablero del taller: los trabajos sin asignar, los de cada mecánico y los que están parados", { prisa: true }),
-      cap_orden: imagen("", "img/programa/taller-orden.webp", "Una orden de discos y pastillas, con dos pasos hechos y dos críticos por confirmar"),
+      cap_tablero: ampliable("", "img/programa/taller.webp", "El tablero del taller: los trabajos sin asignar, los de cada mecánico y los que están parados", "captura"),
+      cap_orden: ampliable("", "img/programa/taller-orden.webp", "Una orden de discos y pastillas, con dos pasos hechos y dos críticos por confirmar", "captura"),
     }),
   });
 }

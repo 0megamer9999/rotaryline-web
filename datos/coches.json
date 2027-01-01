@@ -104,7 +104,13 @@
         "archivo": "img/fotos/galeria/bmw-e39/09.webp",
         "alt": "El E39 al atardecer"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/bmw-e39.webp",
+      "de": "img/fotos/galeria/bmw-e39/04.webp",
+      "enfoque": "62% 60%"
+    },
+    "pintura": "#0c0c0c"
   },
   {
     "id": "mazda-rx8",
@@ -219,7 +225,13 @@
         "archivo": "img/fotos/galeria/mazda-rx8/09.webp",
         "alt": "El morro del RX-8"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/mazda-rx8.webp",
+      "de": "img/fotos/galeria/mazda-rx8/06.webp",
+      "enfoque": "60% 55%"
+    },
+    "pintura": "#0c0c0c"
   },
   {
     "id": "opel-astra-tt",
@@ -286,7 +298,13 @@
         "archivo": "img/fotos/galeria/opel-astra-tt/04.webp",
         "alt": "El Astra TwinTop con el E39 detrás, al anochecer"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/opel-astra-tt.webp",
+      "de": "img/fotos/galeria/opel-astra-tt/01.webp",
+      "enfoque": "30% 60%"
+    },
+    "pintura": "#9dbdd3"
   },
   {
     "id": "hyundai-i20n-dani",
@@ -342,7 +360,13 @@
         "archivo": "img/fotos/dani-i20n.webp",
         "alt": "Dani con su Hyundai i20 azul"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/hyundai-i20n-dani.webp",
+      "de": "img/fotos/dani-i20n.webp",
+      "enfoque": "35% 60%"
+    },
+    "pintura": "#1f5be0"
   },
   {
     "id": "hyundai-i20n-obed",
@@ -356,7 +380,13 @@
         "archivo": "img/fotos/obed-i20n.webp",
         "alt": "El Hyundai i20 rojo de Obed"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/hyundai-i20n-obed.webp",
+      "de": "img/fotos/obed-i20n.webp",
+      "enfoque": "30% 55%"
+    },
+    "pintura": "#d0141a"
   },
   {
     "id": "honda-civic",
@@ -375,7 +405,12 @@
         "archivo": "img/fotos/galeria/honda-civic/02.webp",
         "alt": "La zaga del Civic con la espuma de colores"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/honda-civic.webp",
+      "de": "img/fotos/galeria/honda-civic/01.webp",
+      "enfoque": "25% 60%"
+    }
   },
   {
     "id": "ford-fiesta-st-line",
@@ -429,7 +464,13 @@
         "archivo": "img/fotos/barbas-fiesta.webp",
         "alt": "El Ford Fiesta ST-Line del Barbas en la montaña"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/ford-fiesta-st-line.webp",
+      "de": "img/fotos/barbas-fiesta.webp",
+      "enfoque": "28% 65%"
+    },
+    "pintura": "#f4f4f2"
   },
   {
     "id": "honda-s2000",
@@ -452,6 +493,12 @@
         "archivo": "img/fotos/galeria/honda-s2000/02.webp",
         "alt": "El S2000 de frente, de noche"
       }
-    ]
+    ],
+    "mosaico": {
+      "foto": "img/mosaico/honda-s2000.webp",
+      "de": "img/fotos/javi-s2000.webp",
+      "enfoque": "78% 60%"
+    },
+    "pintura": "#1c3f9c"
   }
 ]

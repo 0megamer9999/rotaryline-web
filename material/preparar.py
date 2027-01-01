@@ -27,6 +27,9 @@ FOTOGRAMAS = {
     "videos/rx8": (V / "RX-8/MONTAJE/FINAL_largo_4K.mp4", 580, 1280, None, 1),
 }
 CAPTURAS = {
+    "programa/inicio": r"W:\Claude\web-informe-ia\garaje\inicio.png",
+    "programa/documentos": r"W:\Claude\web-informe-ia\garaje\documentos.png",
+    "programa/ficha": r"W:\Claude\web-informe-ia\garaje\ficha.png",
     "programa/avisos": r"W:\Claude\web-informe-ia\garaje\avisos.png",
     "programa/historial": r"W:\Claude\web-informe-ia\garaje\historial.png",
     "programa/manual": r"W:\Claude\web-informe-ia\garaje\manual.png",
@@ -66,6 +69,12 @@ def emblema():
     im.resize((512, 512), Image.LANCZOS).save(IMG / "emblema.webp", "WEBP", quality=90, method=6)
     return "emblema.webp"
 
+def mosaico():
+    """Las ocho fotos de la portada, una por coche, a un tamaño que cargue rápido (datos/coches.json, «mosaico»)."""
+    import json
+    coches = json.loads((IMG.parent.parent / "datos" / "coches.json").read_text(encoding="utf-8"))
+    return [guardar(Image.open(IMG.parent / c["mosaico"]["de"]), f"mosaico/{c['id']}", 1000, 80) for c in coches]
+
 def compartir():
     """Imágenes de 1200 × 630 para cuando se pega un enlace (JPG: WhatsApp no siempre enseña WebP)."""
     out = IMG / "og"; out.mkdir(exist_ok=True)
@@ -92,4 +101,5 @@ if __name__ == "__main__":
         with ThreadPoolExecutor(4) as ex:
             for r in ex.map(captura, CAPTURAS.items()): print(r)
         print(emblema())
+    if not solo or "mosaico" in solo: print(*mosaico(), sep="\n")
     if not solo or "compartir" in solo: print(compartir())

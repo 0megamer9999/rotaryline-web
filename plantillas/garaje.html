@@ -1,33 +1,64 @@
+<section class="tramo cabeza">
 <div class="ancho">
 <h1>Garaje</h1>
-<p class="grande">El programa con el que llevamos el mantenimiento de nuestros coches: qué toca, cuándo y qué pieza lleva cada uno. Gratis, sin anuncios y sin cuentas.</p>
-<p class="acciones"><a class="boton rojo" href="{{tienda}}" rel="noopener">Bajarlo de la Microsoft Store</a> <a href="{{android}}" rel="noopener">App de Android (.apk)</a> <a href="instalar.html" id="instalar">Cómo instalarlo</a></p>
-
-<section class="funcion" id="que-trae">
-<h2>Te dice qué toca y cuánto falta</h2>
-<p>Por kilómetros, por fecha o por lo que llegue antes. También la ITV y el seguro.</p>
-<div class="captura">{{cap_avisos}}</div>
-</section>
-<section class="funcion">
-<h2>Guarda todo lo que le has hecho</h2>
-<p>Cada trabajo, con su fecha, sus kilómetros y su factura. Lo puedes sacar en PDF.</p>
-<div class="captura">{{cap_historial}}</div>
-</section>
-<section class="funcion">
-<h2>Sabe qué lleva tu coche</h2>
-<p>Aceite, filtros, bujías y pares de apriete por motor, con el manual de cada trabajo. Si tu coche no está, lo añades tú o nos lo pides.</p>
-<div class="captura">{{cap_manual}}</div>
-</section>
-<p class="ademas"><b>Además:</b> los papeles del coche, con aviso cuando caducan; una app de Android que se sincroniza por tu wifi, sin pasar por internet; copias de seguridad en un archivo; y diez idiomas.</p>
-
-<section class="partida" id="por-que">
-<div><h2>Por qué lo hicimos</h2></div>
-<div>
-<p>Nos pidieron un manual de taller para hacer un trabajo y, investigando, nos dimos cuenta de que faltaba una forma de tener todos esos datos a mano.</p>
-<p>El aceite te lo sabes, porque es lo de siempre. Pero ¿cuándo cambiaste las bujías? Si tocan cada 60.000 km, pueden haber pasado tres años; en un coche de proyecto, hasta nueve. Y cuando llegas a esos kilómetros, ya ni te acuerdas.</p>
-<p>Iba a ser solo para nosotros, pero es tan práctico que puede usarlo cualquiera.</p>
-<p><a href="{{youtube}}" rel="noopener">El vídeo donde lo enseñamos</a></p>
+<p class="grande">El programa del club para llevar el mantenimiento de tus coches y motos: qué toca hacer y cuándo, todo lo que ya se le ha hecho y sus papeles, en un solo sitio. Con app de móvil para anotar sobre la marcha.</p>
+<p class="acciones"><a class="boton rojo" href="{{tienda}}" rel="noopener">Bajarlo de la Microsoft Store</a> <a class="boton" href="{{android}}" rel="noopener">App de Android (.apk)</a> <a href="#instalar">Cómo instalarlo</a></p>
 </div>
 </section>
-<p class="ademas">¿Tienes un taller? Estamos haciendo <a href="taller.html">una versión para talleres</a>.</p>
+
+<section class="tramo claro" id="por-que">
+<div class="ancho porque">
+<div class="columna">
+<h2 data-anim>Por qué existe</h2>
+<p data-anim>Garaje nació casi por casualidad. Nos pidieron un manual de taller para hacer un trabajo y, investigando, nos dimos cuenta de que faltaba una forma de tener todos esos datos a mano. Tirando del hilo salieron la aplicación y el programa.</p>
+<p data-anim>Cualquier amante del motor tiene el mismo problema. Cada vez que toca cambiar el aceite o una bujía, o tienes una libreta donde lo apuntas todo, o acabas perdiendo las referencias: no sabes qué tienes que poner y lo investigas diecisiete veces hasta que te lo aprendes de memoria.</p>
+<p data-anim>El aceite te lo sabes, porque es lo de siempre. Pero ¿cuándo cambiaste las bujías? Si tocan cada 60.000 km (depende del coche), pueden haber pasado tres años; en un coche de proyecto, hasta nueve. Y cuando llegas a esos 200.000 km en los que tocaba, ya ni te acuerdas.</p>
+<p data-anim>Así que pensamos: con las herramientas que hay hoy, ¿por qué no un programa donde tener tus referencias y los datos importantes, saber qué lleva tu coche y cuándo hiciste cada cosa, y que además te recuerde lo que toca en cada momento? En el club tenemos capacidad para desarrollarlo, así que lo hicimos. Iba a ser solo para nosotros, pero es tan práctico que puede usarlo cualquiera. Por eso lo publicamos, y <b>Garaje es gratis</b>.</p>
 </div>
+<div class="porque-video" data-anim>{{video}}
+<p><b>{{video_titulo}}</b></p>
+<p><a href="{{youtube}}" rel="noopener">Con cada versión subimos un vídeo al canal</a></p></div>
+</div>
+</section>
+
+<section class="tramo" id="que-trae">
+<div class="ancho">
+<h2 data-anim>Qué trae</h2>
+<p class="nota">Pulsa una captura para verla grande.</p>
+<ul class="funciones">
+<li data-anim>{{c_inicio}}<h3>Tu garaje</h3><p>Todos tus coches y motos en un sitio, cada uno con su silueta. Si el tuyo no está en el catálogo, lo creas tú o nos lo pides.</p></li>
+<li data-anim>{{c_avisos}}<h3>Qué toca y cuándo</h3><p>Avisos por kilómetros y por tiempo: aceite, filtros, frenos, distribución… Lo primero, lo que menos margen tiene. También la ITV y el seguro.</p></li>
+<li data-anim>{{c_manual}}<h3>Datos de taller</h3><p>Para cada motor: qué aceite lleva y cuánto, filtros, bujías, intervalos y pares de apriete, para que sepas qué pedir.</p></li>
+<li data-anim>{{c_historial}}<h3>Historial de trabajos</h3><p>Cada trabajo que se le hace al vehículo, con sus kilómetros, su fecha y sus facturas. Lo puedes sacar en PDF.</p></li>
+<li data-anim>{{c_ficha}}<h3>La ficha de cada coche</h3><p>Los kilómetros, los próximos trabajos y lo que tienes que comprar para hacerlos.</p></li>
+<li data-anim>{{c_documentos}}<h3>Documentos</h3><p>Los papeles del vehículo a mano, con aviso cuando algo caduca.</p></li>
+</ul>
+<ul class="funciones sin-foto">
+<li data-anim><h3>App de móvil</h3><p>Anota en el momento desde el móvil y se sincroniza con el programa por tu wifi, sin pasar por internet.</p></li>
+<li data-anim><h3>Copias de seguridad</h3><p>Guarda todo en un archivo y recupéralo cuando quieras, también en otro ordenador.</p></li>
+<li data-anim><h3>Sin cuentas y sin anuncios</h3><p>Se actualiza solo y está en diez idiomas.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="tramo claro" id="instalar">
+<div class="ancho">
+<h2 data-anim>Cómo instalarlo</h2>
+<h3>En el ordenador (Windows)</h3>
+<p class="grande">Lo más fácil es <a href="{{tienda}}" rel="noopener">la Microsoft Store</a>: pulsa «Obtener» y ya está. Se instala sin avisos.</p>
+<details class="tutorial otra-via"><summary><span>¿No puedes usar la Microsoft Store? Con el instalador, en siete pasos</span></summary>
+<ol class="pasos-rejilla">
+{{pasos_windows}}
+</ol></details>
+<h3 id="android">En el móvil (Android)</h3>
+<p class="grande">La app no está todavía en Google Play: se instala desde aquí. Android avisa varias veces porque no la conoce; es normal.</p>
+<ol class="pasos-rejilla movil">
+{{pasos_android}}
+</ol>
+<p>A partir de ahí se sincronizan solos cuando el móvil está en la misma wifi que el ordenador, con el programa abierto. Para empezar a usarlo, tienes los <a href="tutoriales.html">tutoriales paso a paso</a>.</p>
+</div>
+</section>
+
+<section class="tramo">
+<div class="ancho"><p class="grande">¿Tienes un taller? Estamos haciendo <a href="taller.html">una versión para talleres</a>.</p></div>
+</section>

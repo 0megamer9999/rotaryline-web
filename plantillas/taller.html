@@ -1,22 +1,35 @@
+<section class="tramo cabeza">
 <div class="ancho">
 <h1>Garaje para talleres</h1>
 <p class="grande">Quién lleva cada coche, qué le falta a cada trabajo y qué pieza está por pedir. El jefe lo ve en el ordenador y cada mecánico, en su tablet.</p>
-<div class="captura">{{cap_tablero}}</div>
-
-<section class="partida probar" id="probar">
-<div><h2>¿Quieres probarlo?</h2></div>
-<div>
-<p class="grande">Está en pruebas. Si tienes un taller y quieres participar, mándanos un correo y te contactaremos lo antes posible.</p>
-<p class="acciones"><a class="boton rojo" href="{{escribir}}">Quiero participar en la prueba</a></p>
-<p>O escríbenos directamente a <a href="mailto:{{correo}}">{{correo}}</a>.</p>
 </div>
 </section>
 
-<section class="partida orden">
-<div class="captura">{{cap_orden}}</div>
-<div><h2>Cada trabajo, por pasos</h2>
+<section class="tramo claro">
+<div class="ancho partida ancha">
+<div data-anim><h2>El taller, de un vistazo</h2>
+<p>Lo que está sin asignar, lo que lleva cada mecánico y lo que está parado esperando una pieza.</p></div>
+<div data-anim>{{cap_tablero}}</div>
+</div>
+</section>
+
+<section class="tramo">
+<div class="ancho partida ancha vuelta">
+<div data-anim><h2>Cada trabajo, por pasos</h2>
 <p>Los delicados, como un apriete o la prueba de frenos, los confirma el mecánico uno a uno.</p>
 <p>Si le surge una duda, la manda desde la tablet y al jefe le sale en el tablero.</p>
 <p class="nota">Los coches y los clientes de las capturas son inventados. Las tablets, por ahora, solo Android.</p></div>
-</section>
+<div data-anim>{{cap_orden}}</div>
 </div>
+</section>
+
+<section class="tramo rojo" id="probar">
+<div class="ancho partida">
+<h2 class="gigante">¿Quieres probarlo?</h2>
+<div>
+<p class="grande">Está en pruebas. Si tienes un taller y quieres participar, mándanos un correo y te contactaremos lo antes posible.</p>
+<p class="acciones"><a class="boton negro" href="{{escribir}}">Quiero participar en la prueba</a></p>
+<p>O escríbenos directamente a <a href="mailto:{{correo}}">{{correo}}</a>.</p>
+</div>
+</div>
+</section>
