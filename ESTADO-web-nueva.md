@@ -24,14 +24,13 @@ Rama `web-nueva`, solo en este equipo. **No está publicada**: rotaryline.es sig
 - **Foto de grupo:** cuando la haya, sustituye al mosaico en `plantillas/inicio.html`. Las del mosaico salen de `mosaico` en `datos/coches.json` (`py -3 material/preparar.py mosaico`).
 - **Retratos de Obed, el Barbas y Javi:** ahora sale su coche. Se cambia `foto` en `datos/miembros.json`.
 - **Obed y Javi** no tienen texto: se rellenan `corto`, `texto` y `cita`, y `texto` y `ficha` de su coche.
-- **i20 de Obed:** sin dibujo de motor hasta aclarar cuál lleva (Pepe dijo «4 cilindros, microhíbrido», y el microhíbrido que conocemos del i20 es el 1.0 de tres). Se pone en `cilindros`.
+- **i20 de Obed:** tres cilindros con un rayo (`microhibrido` en `datos/coches.json`). Pepe lo supone; falta que Obed lo confirme.
 - La captura del paso 4 de Windows enseña el nombre de archivo de la 0.7.0.
 
 ## Falta
-1. Que Pepe dé por buena la web.
-2. Traducir unos 245 textos: `node construir.mjs --publicar --faltan` deja la lista en `idiomas/faltan-*.json`. Los de «Quiénes somos» y la filosofía ya estaban traducidos.
-3. Publicar: unir `web-nueva` a `main`, generar `docs/` y subir, con su orden.
-
+1. **La orden de Pepe para publicar.** El 1 ene dio por buena la web («esta sí me convence»). Entonces: unir `web-nueva` a `main`, `node construir.mjs --publicar`, mirar `docs/` y subir. Si se genera desde el 3 ene, el recap ya sale.
+2. Traducciones hechas el 1 ene (nueve idiomas, 0 textos sin traducir, también con el recap). Convendría que las leyera un nativo. Para textos nuevos: `--publicar --faltan`, `idiomas/ENCARGO.md` y `idiomas/unir.mjs`.
+3. Las frases de Obed y Javi: se las pedirá Pepe. Al meterlas hay que traducirlas.
 ## Comprobado
 Las 19 páginas a 375, 1000, 1440 y 1920 px, sin desbordes, imágenes rotas ni enlaces muertos (`W:\Claude\web-informe-ia\mirar-web.mjs`); 21 pruebas de lo que se pulsa y se mueve (`probar-web.mjs`); siete eventos inventados y la versión con idiomas, en una copia aparte.
 Capturas del programa: `servir-garaje.mjs` y `garaje-ejemplo.mjs`, en la misma carpeta.

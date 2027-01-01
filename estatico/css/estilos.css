@@ -5,6 +5,11 @@
 @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../fuentes/barlow-condensed-latin-600.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Barlow"; font-weight: 400; src: url("../fuentes/barlow-latin-400.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Barlow"; font-weight: 600; src: url("../fuentes/barlow-latin-600.woff2") format("woff2"); font-display: swap; }
+/* letras del polaco: el navegador solo las baja si la página las usa */
+@font-face { font-family: "Bebas Neue"; font-weight: 400; src: url("../fuentes/bebas-neue-latin-ext-400.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../fuentes/barlow-condensed-latin-ext-600.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url("../fuentes/barlow-latin-ext-400.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url("../fuentes/barlow-latin-ext-600.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   --fondo: #0d0d0d; --s1: #181818; --linea: #2a2a2a;
@@ -99,6 +104,8 @@ a:hover .firma, .su-coche:hover .firma { --ciclo: 1.6s; }
 .aros { stroke: #000; stroke-width: 1.2; }
 .biela { stroke-width: 3; }
 .explosion, .chispa { fill: var(--rojo); stroke: none; opacity: 0; animation: enciende var(--ciclo) linear infinite; animation-delay: calc(var(--fase) * var(--ciclo) - var(--ciclo)); }
+.rayo { fill: #ffd21f; stroke: none; animation: destella 2.4s steps(1) infinite; }
+@keyframes destella { 0%, 100% { opacity: 1; } 62% { opacity: .25; } 66% { opacity: 1; } 72% { opacity: .25; } 78% { opacity: 1; } }
 @keyframes enciende { 0% { opacity: 1; } 26% { opacity: 0; } 100% { opacity: 0; } }
 
 /* ---------- el club ---------- */
@@ -242,7 +249,9 @@ iframe.marco { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .primero .cartel-fecha span { font-size: clamp(38px, 4.2vw, 56px); }
 .primero h2 { font-size: clamp(56px, 7vw, 96px); }
 .primero .grande { margin-bottom: 20px; }
-.primero .trazado { max-height: 720px; align-self: center; }
+h1:has([data-cuantos]) { font-size: clamp(48px, 6.4vw, 92px); }
+/* el circuito arranca a la altura del título y cabe entero en la primera pantalla */
+.primero .trazado { align-self: start; margin-top: calc(-24px - .95 * clamp(48px, 6.4vw, 92px)); max-height: clamp(420px, calc(100vh - 150px), 820px); }
 .primero .van h3 { margin: 24px 0 12px; }
 .primero .van ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
 .primero .van a { display: grid; grid-template-columns: 1fr auto; }
@@ -388,7 +397,7 @@ h1 + .grande { margin-top: 18px; }
   .primero .van ul { grid-template-columns: 1fr 1fr; gap: 24px 3px; }
   .primero .van b { font-size: 30px; }
   .primero .cochecito { width: 52px; height: 26px; margin-right: 6px; }
-  .primero .trazado { max-height: 460px; }
+  .primero .trazado { max-height: 460px; margin-top: 0; }
   .acciones .boton { width: 100%; text-align: center; }
   .pasos > li { grid-template-columns: 44px minmax(0, 1fr); }
   .pasos .captura { grid-column: 1 / -1; }

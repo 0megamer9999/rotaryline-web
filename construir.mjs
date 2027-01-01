@@ -85,8 +85,10 @@ function firma(c) {
     const x = (rotor ? 14 : 12) + i * paso;
     return rotor ? camara(x, 12, 11, i / 2) : `<circle cx="${x}" cy="12" r="9.5"/><circle class="chispa" cx="${x}" cy="12" r="6" style="--fase:${(ORDEN[n].indexOf(i + 1) / n).toFixed(3)}"/>`;
   }).join("");
-  const w = rotor ? n * paso - 2 : n * paso;
-  return `<svg class="firma" viewBox="0 0 ${w} 24" width="${w}" height="24" role="img" aria-label="Motor de ${NUMEROS[n]} ${rotor ? "rotores" : "cilindros en línea"}">${dibujo}</svg>`;
+  // el rayo: microhíbrido
+  const rayo = c.microhibrido ? `<path class="rayo" d="M${n * paso + 11} 1.5L${n * paso + 3} 13.5h6l-2 9 8.5-12.5h-6.2z"/>` : "";
+  const w = (rotor ? n * paso - 2 : n * paso) + (rayo ? 18 : 0);
+  return `<svg class="firma" viewBox="0 0 ${w} 24" width="${w}" height="24" role="img" aria-label="Motor de ${NUMEROS[n]} ${rotor ? "rotores" : "cilindros en línea"}${rayo ? ", microhíbrido" : ""}">${dibujo}${rayo}</svg>`;
 }
 /** Los dos motores del nombre, en la portada: dos rotores y seis cilindros con sus pistones (1-5-3-6-2-4). */
 const motorRotativo = `<svg class="motor" viewBox="0 0 124 60" role="img" aria-label="Motor rotativo de dos rotores, girando">${camara(31, 30, 25, 0)}${camara(93, 30, 25, .5)}</svg>`;

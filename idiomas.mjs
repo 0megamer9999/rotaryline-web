@@ -76,7 +76,7 @@ export function recorrer(html, cambiar) {
   };
   for (const [i, x] of trozos.entries()) {
     if (i % 2 === 0) { junto += x; continue; }
-    const conAtributos = x.startsWith("<!--") || /^<(script|style|svg)/i.test(x) ? x : x.replace(ATRIBUTO, (todo, n, v) => (conLetras(v) ? ` ${n}="${cambiar(v)}"` : todo))
+    const conAtributos = x.startsWith("<!--") || /^<(script|style)/i.test(x) ? x : x.replace(ATRIBUTO, (todo, n, v) => (conLetras(v) ? ` ${n}="${cambiar(v)}"` : todo))
       .replace(/^(<meta (?:name="description"|property="og:(?:title|description)") content=")([^"]*)/, (_, a, v) => a + cambiar(v));
     if (esEnLinea(x) && !/^<title/i.test(x)) { junto += conAtributos; continue; }
     soltar(); salida += conAtributos;

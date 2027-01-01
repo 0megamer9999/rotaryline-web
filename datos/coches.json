@@ -386,7 +386,9 @@
       "de": "img/fotos/obed-i20n.webp",
       "enfoque": "30% 55%"
     },
-    "pintura": "#d0141a"
+    "pintura": "#d0141a",
+    "cilindros": 3,
+    "microhibrido": true
   },
   {
     "id": "honda-civic",

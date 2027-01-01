@@ -2,3 +2,4 @@ node_modules/
 local/
 vista/
 idiomas/faltan-*.json
+idiomas/nuevo-*.json
