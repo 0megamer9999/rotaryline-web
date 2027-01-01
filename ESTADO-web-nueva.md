@@ -28,7 +28,7 @@ Rama `web-nueva`, solo en este equipo. **No está publicada**: rotaryline.es sig
 - La captura del paso 4 de Windows enseña el nombre de archivo de la 0.7.0.
 
 ## Falta
-1. **La orden de Pepe para publicar.** El 1 ene dio por buena la web («esta sí me convence»). Entonces: unir `web-nueva` a `main`, `node construir.mjs --publicar`, mirar `docs/` y subir. Si se genera desde el 3 ene, el recap ya sale.
+1. **Se publica a la vez que Garaje 0.13** (decidido por Pepe el 1 ene), cuando él pruebe la 0.13 y dé la orden. El 1 ene dio por buena la web («esta sí me convence»). Entonces: unir `web-nueva` a `main`, `node construir.mjs --publicar`, mirar `docs/` y subir. Si se genera desde el 3 ene, el recap ya sale.
 2. Traducciones hechas el 1 ene (nueve idiomas, 0 textos sin traducir, también con el recap). Convendría que las leyera un nativo. Para textos nuevos: `--publicar --faltan`, `idiomas/ENCARGO.md` y `idiomas/unir.mjs`.
 3. Las frases de Obed y Javi: se las pedirá Pepe. Al meterlas hay que traducirlas.
 ## Comprobado
